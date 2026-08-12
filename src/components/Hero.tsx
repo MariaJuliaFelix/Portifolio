@@ -4,8 +4,8 @@ import { PixelatedCanvas } from "./ui/pixelated-canvas";
 import { AnimatedSpan, Terminal, TypingAnimation } from "./ui/terminal";
 
 const links = [
-  { icon: "/links/github.svg", label: "GitHub", href: "https://github.com/seu-user", external: true, gradient: "from-gray-700 to-gray-900 dark:from-gray-600 dark:to-gray-800" },
-  { icon: "/links/linkedin.svg", label: "LinkedIn", href: "https://linkedin.com/in/seu-perfil", external: true, gradient: "from-blue-500 to-blue-700" },
+  { icon: "/links/github.svg", label: "GitHub", href: "https://github.com/MariaJuliaFelix", external: true, gradient: "from-gray-700 to-gray-900 dark:from-gray-600 dark:to-gray-800" },
+  { icon: "/links/linkedin.svg", label: "LinkedIn", href: "www.linkedin.com/in/maria-julia-felix", external: true, gradient: "from-blue-500 to-blue-700" },
   { icon: "/links/download.svg", label: "Currículo", href: "/cv.pdf", external: true, gradient: "from-cyan-500 to-blue-500" },
 ];
 

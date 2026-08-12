@@ -66,7 +66,7 @@ const testimonials = [
 
 function TestimonialCard({ name, role, text }: { name: string; role: string; text: string }) {
   return (
-    <figure className="relative w-56 cursor-pointer overflow-hidden rounded-xl border border-border/50 bg-card/8 p-4 m-1 hover:bg-card transition-colors">
+    <figure className="relative w-56 cursor-pointer overflow-hidden rounded-xl border border-border/50 bg-card/80 p-4 my-2 mx-1 hover:bg-card transition-colors">
       <div className="flex flex-row items-center gap-2">
         <div className="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center text-xs font-bold text-blue-400">
           {name.charAt(0)}
@@ -146,7 +146,7 @@ export function About() {
           </div>
 
           {/* Testimonials - right column */}
-          <div className="relative lg:col-span-2 flex h-[400px] lg:h-[800px] flex-row items-center justify-center overflow-hidden rounded-2xl">
+          <div className="relative lg:col-span-2 flex h-[400px] lg:h-[800px] flex-row items-center justify-center gap-4 overflow-hidden rounded-2xl">
             <Marquee pauseOnHover vertical className="[--duration:25s]">
               {testimonials.slice(0, Math.ceil(testimonials.length / 2)).map((t) => (
                 <TestimonialCard key={t.name} {...t} />
