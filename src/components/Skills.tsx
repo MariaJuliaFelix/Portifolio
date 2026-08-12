@@ -42,7 +42,6 @@ const skillGroups = [
     skills: [
       { name: "Python", icon: "🐍" },
       { name: "FastAPI", icon: "⚡" },
-      { name: "Node.js", icon: "💚" },
       { name: "APIs REST", icon: "🔌" },
       { name: "gRPC", icon: "📡" },
       { name: "MongoDB", icon: "🍃" },

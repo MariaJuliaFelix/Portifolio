@@ -12,7 +12,7 @@ const experiences = [
   },
   {
     period: "Abr 2024 - Dez 2025",
-    title: "Estagiária de Desenvolvimento",
+    title: "Estagiária de Desenvolvimento | IA",
     company: "Fulltime Gestora de Dados",
     description: "Sistemas com IA para reconhecimento de objetos, curadoria de datasets, treinamento de modelos e redes neurais.",
   },
@@ -37,6 +37,16 @@ const education = [
 ];
 
 const testimonials = [
+  {
+    name: "Colega de equipe",
+    role: "Fulltime Gestora de Dados",
+    text: "Maria Julia é extremamente dedicada e aprende rápido. Sempre entrega além do esperado.",
+  },
+  {
+    name: "Colega de equipe",
+    role: "Fulltime Gestora de Dados",
+    text: "Maria Julia é extremamente dedicada e aprende rápido. Sempre entrega além do esperado.",
+  },
   {
     name: "Colega de equipe",
     role: "Fulltime Gestora de Dados",
@@ -89,7 +99,7 @@ export function About() {
       <div className="absolute top-1/2 left-0 w-[300px] h-[300px] bg-blue-500/5 rounded-full blur-3xl" />
 
       <div className="max-w-6xl mx-auto relative">
-        <h2 className="text-3xl md:text-4xl font-bold mb-10 mt-3">
+        <h2 className="text-3xl md:text-4xl font-bold mb-5">
           Sobre <span className="gradient-text">Mim</span>
         </h2>
         

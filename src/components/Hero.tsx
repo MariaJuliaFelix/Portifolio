@@ -2,6 +2,7 @@
 
 import { PixelatedCanvas } from "./ui/pixelated-canvas";
 import { AnimatedSpan, Terminal, TypingAnimation } from "./ui/terminal";
+import { HyperText } from "./ui/hyper-text";
 
 const links = [
   { icon: "/links/github.svg", label: "GitHub", href: "https://github.com/MariaJuliaFelix", external: true, gradient: "from-gray-700 to-gray-900 dark:from-gray-600 dark:to-gray-800" },
@@ -11,21 +12,22 @@ const links = [
 
 export function Hero() {
   return (
-    <section id="hero" className="relative min-h-screen flex items-center justify-center px-4 overflow-hidden">
+    <section id="hero" className="relative min-h-screen flex items-center justify-center px-4 overflow-hidden bg-gradient-to-br from-blue-950/40 via-background to-cyan-950/20">
       {/* Background blobs */}
-      <div className="absolute top-1/4 -left-32 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl" />
+      <div className="absolute top-1/4 -left-32 w-[500px] h-[500px] bg-blue-500/30 rounded-full blur-[100px]" />
+      <div className="absolute bottom-1/4 -right-32 w-[400px] h-[400px] bg-cyan-500/25 rounded-full blur-[100px]" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[120px]" />
 
       <div className="relative flex flex-col md:flex-row items-center max-w-6xl mx-auto w-full gap-8 lg:gap-12">
         {/* Left content */}
         <div className="z-10 flex-1">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-blue-500/30 bg-blue-500/5 mb-6">
-            <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-            <span className="text-xs text-foreground/70">Disponível para oportunidades</span>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-green-500/40 bg-green-500/10 mb-6 shadow-sm shadow-green-500/10">
+            <span className="w-2.5 h-2.5 rounded-full bg-green-600 animate-pulse shadow-lg shadow-green-400/50" />
+            <span className="text-sm font-medium text-green-600 dark:text-green-400">Disponível para oportunidades</span>
           </div>
 
           <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold leading-[1.1]">
-            <span className="block">Hello World!</span>
+            <span className="block"><HyperText text="Hello World!" duration={1000} /></span>
             <span className="gradient-text glow-text">I&apos;m Maria Felix</span>
           </h1>
 

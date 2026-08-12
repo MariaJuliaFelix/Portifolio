@@ -17,14 +17,25 @@ const projects = [
   },
   {
     title: "Burg Go",
-    tags: ["React", "Node.js", "MongoDB", "Express"],
+    tags: ["HTML", "CSS/SASS", "API REST"],
     description: "Aplicação completa de cardápio digital com sistema de pedidos, carrinho de compras, interface responsiva e painel administrativo para o restaurante.",
     github: "https://github.com/MariaJuliaFelix/BurgGo",
-    site: "",
+    site: "https://mariajuliafelix.github.io/BurgGo/",
     image: "/projects/burggo.png",
     gradient: "from-orange-500 to-amber-500",
     bgGradient: "from-orange-500/10 via-amber-500/5 to-transparent",
     accent: "orange",
+  },
+   {
+    title: "Portifolio",
+    tags: ["NextJS", "TypeScript"],
+    description: "",
+    github: "https://github.com/MariaJuliaFelix/Portifolio",
+    site: "https://portifolio-pdny20cl3-maria-julia-felixs-projects.vercel.app/#hero",
+    image: "/projects/portifolio.png",
+    gradient: "from-blue-500 to-blue-500",
+    bgGradient: "from-blue-500/10 via-blue-500/5 to-transparent",
+    accent: "blue",
   },
   // {
   //   title: "Partida",
@@ -144,7 +155,7 @@ function ProjectContent({ project }: { project: typeof projects[number] }) {
 
 export function Projects() {
   return (
-    <section id="projects" className="relative">
+    <section id="projects" className="relative pt-10">
       <FlickeringGrid
         squareSize={4}
         gridGap={6}
@@ -156,10 +167,10 @@ export function Projects() {
         <ContainerScroll
           key={project.title}
           titleComponent={
-            <div className="mb-20">
+            <div className="mb-10 ">
               {i === 0 && (
                 <>
-                  <h2 className="text-3xl md:text-4xl font-bold mb-2">
+                  <h2 className="text-3xl md:text-4xl font-bold mb-2 ">
                     Meus <span className="gradient-text">Projetos</span>
                   </h2>
                   <p className="text-foreground/60 max-w-lg mx-auto">
