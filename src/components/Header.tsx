@@ -29,7 +29,7 @@ export function Header() {
     >
       <nav className="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
         <a href="#hero" className="font-bold text-lg">
-          <span className="gradient-text">FELIX</span>
+          <span className="gradient-text">MARIAJULIAFELIX</span>
           <span className="text-muted-foreground font-normal">.dev</span>
         </a>
 

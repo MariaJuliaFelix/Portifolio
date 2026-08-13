@@ -34,43 +34,38 @@ const education = [
     title: "Técnico em Informática",
     institution: "ETEC Monsenhor Antônio Magliano — Garça/SP",
   },
+  {
+    period: "2020 - Dez 2025",
+    title: "Inglês Avançado (C1)",
+    institution: "CCI — Centro de Comunicação Inglesa — Garça/SP",
+  },
 ];
 
 const testimonials = [
   {
-    name: "Colega de equipe",
+    name: "Gestora de equipe - Yara Leodoro",
     role: "Fulltime Gestora de Dados",
-    text: "Maria Julia é extremamente dedicada e aprende rápido. Sempre entrega além do esperado.",
+    text: "Tive a oportunidade de trabalhar no mesmo time que a Maria Júlia durante um ano e pude acompanhar de perto seu desenvolvimento profissional. Desde o início, ela sempre se destacou pela eficiência, proatividade e comprometimento com suas atividades, sempre demonstrava iniciativa e frequentemente buscava ir além das demandas propostas. Também sempre teve uma postura muito dedicada ao aprendizado, realizando cursos relacionados à sua área de atuação e a outros temas de seu interesse, demonstrando curiosidade e vontade constante de se desenvolver. Foi muito gratificante acompanhar sua evolução profissional e certamente a considero uma pessoa  dedicada, responsável e com grande potencial para seguir crescendo em sua carreira.",
   },
   {
-    name: "Colega de equipe",
+    name: "Colega de equipe - Bruna Pelloso",
     role: "Fulltime Gestora de Dados",
-    text: "Maria Julia é extremamente dedicada e aprende rápido. Sempre entrega além do esperado.",
+    text: "Trabalhar com a Maria Júlia foi uma experiência muito positiva. Ela é muito dedicada, organizada e está sempre buscando aprender e entender melhor as coisas antes de colocá-las em prática. Acho muito interessante a forma como registra seus aprendizados e transforma esse conhecimento em projetos bem pensados, alguns bastante complexos e com grande utilidade. É uma pessoa que admiro pela dedicação e pela constante vontade de evoluir.",
   },
   {
-    name: "Colega de equipe",
+    name: "Líder de equipe - Larissa Freitas",
     role: "Fulltime Gestora de Dados",
-    text: "Maria Julia é extremamente dedicada e aprende rápido. Sempre entrega além do esperado.",
+    text: "Ela é uma datalabeler ótima, eu amava passar essa demanda pra ela. Ela também incentivou outras pessoas a serem datalabelers, que foram treinadas e aprenderam sobre visão computacional. Mas o sonho dela mesmo era ser FrontEnd e depois de um tempo trabalhando no setor de Inteligencia de Dados ela conseguiu realizar o sonho por mérito. É uma colega de trabalho excepcional, talentosa e criativa, além de ser muito inteligente e uma pessoa querida!",
   },
   {
-    name: "Professor",
-    role: "ETEC",
-    text: "Uma aluna excepcional, curiosa e proativa. Destaque em todos os projetos que participou.",
+    name: "Coordenadora do curso AMS - Luciana Akemi",
+    role: "Etec Monsenhor Antônio Magliano",
+    text: "....... ",
   },
   {
-    name: "Líder técnico",
-    role: "Fulltime Gestora de Dados",
-    text: "Impressionante como ela absorve tecnologias novas. Em semanas já estava contribuindo com IA no projeto.",
-  },
-  {
-    name: "Colega de classe",
-    role: "ETEC",
-    text: "Sempre disposta a ajudar, explica conceitos complexos de forma simples. Referência na turma.",
-  },
-  {
-    name: "Mentor",
-    role: "Comunidade dev",
-    text: "Maria tem o perfil ideal: curiosa, persistente e não tem medo de desafios grandes.",
+    name: "Professor - Douglas Rodrigues",
+    role: "Unimar | Universidade de Marília",
+    text: "....... ",
   },
 ];
 
@@ -95,23 +90,23 @@ function TestimonialCard({ name, role, text }: { name: string; role: string; tex
 
 export function About() {
   return (
-    <section id="about" className="relative py-24 px-4 overflow-hidden">
+    <section id="about" className="relative py-20 px-4 overflow-hidden">
       <div className="absolute top-1/2 left-0 w-[300px] h-[300px] bg-blue-500/5 rounded-full blur-3xl" />
 
       <div className="max-w-6xl mx-auto relative">
-        <h2 className="text-3xl md:text-4xl font-bold mb-5">
+        <h2 className="text-3xl md:text-4xl font-bold mb-7">
           Sobre <span className="gradient-text">Mim</span>
         </h2>
         
 
 
         {/* Experience & Education + Testimonials */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-14">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-5">
           {/* Experience & Education stacked - 2 cols */}
-          <div className="lg:col-span-2 space-y-6">
+          <div className="lg:col-span-2 space-y-3">
             {/* Experience */}
             <div className="p-7 rounded-2xl border border-blue-500/20 bg-gradient-to-br from-blue-500/5 to-transparent backdrop-blur-sm hover:border-blue-500/40 transition-colors">
-              <h3 className="text-xl font-bold mb-6 flex items-center gap-3">
+              <h3 className="text-xl font-bold mb-3 flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center">
                   <Briefcase className="w-5 h-5 text-blue-500" />
                 </div>
@@ -134,7 +129,7 @@ export function About() {
 
             {/* Education */}
             <div className="p-7 rounded-2xl border border-cyan-500/20 bg-gradient-to-br from-cyan-500/5 to-transparent backdrop-blur-sm hover:border-cyan-500/40 transition-colors">
-              <h3 className="text-xl font-bold mb-6 flex items-center gap-3">
+              <h3 className="text-xl font-bold mb-3 flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center">
                   <GraduationCap className="w-5 h-5 text-cyan-500" />
                 </div>
@@ -156,7 +151,7 @@ export function About() {
           </div>
 
           {/* Testimonials - right column */}
-          <div className="relative lg:col-span-2 flex h-[600px] w-auto lg:h-[800px] flex-row items-center justify-center  overflow-hidden rounded-2xl">
+          <div className="relative lg:col-span-2 flex h-[700px] w-auto lg:h-[850px] flex-row items-center justify-center  overflow-hidden rounded-2xl">
             <Marquee pauseOnHover vertical className="[--duration:25s]">
               {testimonials.slice(0, Math.ceil(testimonials.length / 2)).map((t) => (
                 <TestimonialCard key={t.name} {...t} />

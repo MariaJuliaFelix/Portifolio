@@ -6,7 +6,7 @@ import { FlickeringGrid } from "./ui/flickering-grid";
 const projects = [
   {
     title: "Plate Detection",
-    tags: ["Python", "EasyOCR", "Protobuf", "OpenCV", "gRPC"],
+    tags: ["Python", "EasyOCR", "Protobuffer", "OpenCV", "gRPC"],
     description: "Sistema de detecção e registro de placas veiculares em tempo real usando visão computacional. Arquitetura Server-Client com comunicação via gRPC/Protobuf.",
     github: "https://github.com/MariaJuliaFelix/Plate_Detection",
     site: "",
@@ -28,7 +28,7 @@ const projects = [
   },
    {
     title: "Portifolio",
-    tags: ["NextJS", "TypeScript"],
+    tags: ["NextJS", "TypeScript", "TailwindCSS"],
     description: "",
     github: "https://github.com/MariaJuliaFelix/Portifolio",
     site: "https://portifolio-pdny20cl3-maria-julia-felixs-projects.vercel.app/#hero",

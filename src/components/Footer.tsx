@@ -5,7 +5,7 @@ export function Footer() {
     <footer className="py-8 px-4 border-t border-border/50">
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
         <div className="flex items-center gap-2">
-          <span className="font-bold gradient-text">FELIX</span>
+          <span className="font-bold gradient-text">MARIAJULIAFELIX</span>
           <span className="text-sm text-foreground/50">
             © {new Date().getFullYear()}
           </span>
@@ -13,7 +13,7 @@ export function Footer() {
        
         <div className="flex gap-4">
           <a
-            href="https://github.com/seu-user"
+            href="https://github.com/MariaJuliaFelix"
             target="_blank"
             rel="noopener noreferrer"
             className="text-sm text-foreground/50 hover:text-foreground transition-colors"
@@ -21,7 +21,7 @@ export function Footer() {
             GitHub
           </a>
           <a
-            href="https://linkedin.com/in/seu-perfil"
+            href="https://www.linkedin.com/in/maria-julia-felix"
             target="_blank"
             rel="noopener noreferrer"
             className="text-sm text-foreground/50 hover:text-foreground transition-colors"

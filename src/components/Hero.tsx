@@ -5,9 +5,9 @@ import { AnimatedSpan, Terminal, TypingAnimation } from "./ui/terminal";
 import { HyperText } from "./ui/hyper-text";
 
 const links = [
-  { icon: "/links/github.svg", label: "GitHub", href: "https://github.com/MariaJuliaFelix", external: true, gradient: "from-gray-700 to-gray-900 dark:from-gray-600 dark:to-gray-800" },
-  { icon: "/links/linkedin.svg", label: "LinkedIn", href: "www.linkedin.com/in/maria-julia-felix", external: true, gradient: "from-blue-500 to-blue-700" },
-  { icon: "/links/download.svg", label: "Currículo", href: "/cv.pdf", external: true, gradient: "from-cyan-500 to-blue-500" },
+  { icon: "/links/github.svg", label: "GitHub", href: "https://github.com/MariaJuliaFelix", external: true, gradient: "from-gray-700 to-gray-900 dark:from-gray-600 dark:to-gray-800", primary: false },
+  { icon: "/links/linkedin.svg", label: "LinkedIn", href: "https://www.linkedin.com/in/maria-julia-felix", external: true, gradient: "from-blue-500 to-blue-700", primary: false },
+  { icon: "/links/download.svg", label: "Currículo", href: "/cv.pdf", external: true, gradient: "from-cyan-500 to-blue-500", primary: true },
 ];
 
 export function Hero() {
@@ -31,22 +31,26 @@ export function Hero() {
             <span className="gradient-text glow-text">I&apos;m Maria Felix</span>
           </h1>
 
-          <div className="flex flex-wrap gap-2 sm:gap-3 mt-8">
+          <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 mt-8">
             {links.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 target={link.external ? "_blank" : undefined}
                 rel={link.external ? "noopener noreferrer" : undefined}
-                className={`group relative px-5 sm:px-6 gap-2.5 flex items-center py-3 rounded-xl overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-500/10 active:scale-95`}
+                className={`group relative flex items-center justify-center gap-2.5 rounded-xl overflow-hidden transition-all duration-300 hover:scale-105 active:scale-95 ${
+                  link.primary
+                    ? "px-6 py-3.5 shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/30"
+                    : "px-5 py-3 hover:shadow-lg hover:shadow-blue-500/10"
+                }`}
               >
                 {/* Background gradient */}
-                <div className={`absolute inset-0 bg-gradient-to-r ${link.gradient} opacity-10 group-hover:opacity-100 transition-opacity duration-300`} />
+                <div className={`absolute inset-0 bg-gradient-to-r ${link.gradient} ${link.primary ? "opacity-100" : "opacity-10 group-hover:opacity-100"} transition-opacity duration-300`} />
                 {/* Border */}
-                <div className="absolute inset-0 rounded-xl border border-border/50 group-hover:border-transparent transition-colors duration-300" />
+                <div className={`absolute inset-0 rounded-xl border ${link.primary ? "border-transparent" : "border-border/50 group-hover:border-transparent"} transition-colors duration-300`} />
                 {/* Content */}
-                <img src={link.icon} alt="" className="w-5 h-5 relative z-10 opacity-70 group-hover:opacity-100 group-hover:invert transition-all duration-300 dark:invert" aria-hidden="true" />
-                <span className="text-sm font-medium relative z-10 group-hover:text-white transition-colors duration-300">{link.label}</span>
+                <img src={link.icon} alt="" className={`w-5 h-5 relative z-10 transition-all duration-300 ${link.primary ? "invert opacity-100" : "opacity-70 group-hover:opacity-100 group-hover:invert dark:invert"}`} aria-hidden="true" />
+                <span className={`font-medium relative z-10 transition-colors duration-300 ${link.primary ? "text-white text-base" : "text-sm group-hover:text-white"}`}>{link.label}</span>
               </a>
             ))}
           </div>
