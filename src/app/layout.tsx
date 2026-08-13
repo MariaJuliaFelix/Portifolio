@@ -5,8 +5,8 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Maria Julia Felix | Desenvolvedora Full-Stack & IA",
-  description: "Portfólio de Maria Julia Siqueira Felix — Desenvolvedora Full-Stack e Inteligência Artificial. Experiência com visão computacional, chatbots, deep learning e desenvolvimento web.",
+  title: "Maria Julia Felix",
+  description: "Portfólio de Maria Julia Felix — Desenvolvedora Full-Stack e IA.",
   keywords: ["desenvolvedora", "full-stack", "inteligência artificial", "react", "next.js", "python", "yolo", "opencv", "maria julia felix"],
 };
 

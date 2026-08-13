@@ -3,6 +3,7 @@
 import { PixelatedCanvas } from "./ui/pixelated-canvas";
 import { AnimatedSpan, Terminal, TypingAnimation } from "./ui/terminal";
 import { HyperText } from "./ui/hyper-text";
+import { FadeIn } from "./ui/motion-wrapper";
 
 const links = [
   { icon: "/links/github.svg", label: "GitHub", href: "https://github.com/MariaJuliaFelix", external: true, gradient: "from-gray-700 to-gray-900 dark:from-gray-600 dark:to-gray-800", primary: false },
@@ -20,7 +21,7 @@ export function Hero() {
 
       <div className="relative flex flex-col md:flex-row items-center max-w-6xl mx-auto w-full gap-8 lg:gap-12">
         {/* Left content */}
-        <div className="z-10 flex-1">
+        <FadeIn className="z-10 flex-1" direction="up" duration={0.8}>
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-green-500/40 bg-green-500/10 mb-6 shadow-sm shadow-green-500/10">
             <span className="w-2.5 h-2.5 rounded-full bg-green-600 animate-pulse shadow-lg shadow-green-400/50" />
             <span className="text-sm font-medium text-green-600 dark:text-green-400">Disponível para oportunidades</span>
@@ -54,10 +55,10 @@ export function Hero() {
               </a>
             ))}
           </div>
-        </div>
+        </FadeIn>
 
         {/* Terminal + Photo composition */}
-        <div className="flex-1 flex justify-center md:justify-end relative z-10 mt-10 md:mt-0">
+        <FadeIn className="flex-1 flex justify-center md:justify-end relative z-10 mt-10 md:mt-0" direction="right" delay={0.3} duration={0.8}>
           <div className="relative">
             {/* Terminal behind */}
             <div className="w-[300px] sm:w-[320px] lg:w-[420px]">
@@ -135,7 +136,7 @@ export function Hero() {
               />
             </div>
           </div>
-        </div>
+        </FadeIn>
       </div>
 
       {/* Scroll indicator */}

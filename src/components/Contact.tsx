@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { OrbitingCircles } from "./ui/orbiting-circles";
 import { Mail, MapPin } from "lucide-react";
+import { FadeIn } from "./ui/motion-wrapper";
 
 export function Contact() {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
@@ -18,16 +19,19 @@ export function Contact() {
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-blue-500/5 rounded-full blur-3xl" />
 
       <div className="max-w-6xl mx-auto relative">
-        <h2 className="text-3xl md:text-4xl font-bold mb-2">
-          Vamos <span className="gradient-text">conversar</span>?
-        </h2>
-        <p className="text-foreground/60 mb-12 max-w-lg">
-          Tem um projeto, uma vaga ou só quer trocar uma ideia? Me chama!
-        </p>
+        <FadeIn>
+          <h2 className="text-3xl md:text-4xl font-bold mb-2">
+            Vamos <span className="gradient-text">conversar</span>?
+          </h2>
+          <p className="text-foreground/60 mb-12 max-w-lg">
+            Tem um projeto, uma vaga ou só quer trocar uma ideia? Me chama!
+          </p>
+        </FadeIn>
 
         <div className="grid md:grid-cols-2 gap-8 items-center">
           {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-4 p-6 rounded-2xl border border-border/50 bg-card/50 backdrop-blur-sm">
+          <FadeIn direction="left" delay={0.2}>
+            <form onSubmit={handleSubmit} className="space-y-4 p-6 rounded-2xl border border-border/50 bg-card/50 backdrop-blur-sm">
             <div>
               <label htmlFor="name" className="block text-sm font-medium mb-2">
                 Nome
@@ -77,9 +81,10 @@ export function Contact() {
               Enviar mensagem 
             </button>
           </form>
+          </FadeIn>
 
           {/* Orbiting circles */}
-          <div className="hidden md:flex items-center justify-center">
+          <FadeIn direction="right" delay={0.4} className="hidden md:flex items-center justify-center">
             <div className="relative h-[400px] w-[400px]">
               {/* Orbit lines */}
               <div className="absolute inset-0 flex items-center justify-center">
@@ -122,7 +127,7 @@ export function Contact() {
                 </div>
               </OrbitingCircles>
             </div>
-          </div>
+          </FadeIn>
         </div>
       </div>
     </section>

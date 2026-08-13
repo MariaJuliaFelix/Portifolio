@@ -9,6 +9,7 @@ import {
   GitBranch, Container, Terminal, PenTool
 } from "lucide-react";
 import { type LucideIcon } from "lucide-react";
+import { FadeIn, Stagger, StaggerItem } from "./ui/motion-wrapper";
 
 const slugs = [
   "typescript",
@@ -109,12 +110,14 @@ export function Skills() {
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-blue-500/5 rounded-full blur-3xl" />
 
       <div className="max-w-6xl mx-auto relative">
-        <h2 className="text-3xl pt-36 md:text-4xl font-bold mb-2">
-          Minhas <span className="gradient-text">Skills</span>
-        </h2>
-        <p className="text-foreground/60 mb-12 max-w-lg">
-          Tecnologias e ferramentas que uso para dar vida aos projetos.
-        </p>
+        <FadeIn>
+          <h2 className="text-3xl pt-36 md:text-4xl font-bold mb-2">
+            Minhas <span className="gradient-text">Skills</span>
+          </h2>
+          <p className="text-foreground/60 mb-12 max-w-lg">
+            Tecnologias e ferramentas que uso para dar vida aos projetos.
+          </p>
+        </FadeIn>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Skill cards - 2 cols */}

@@ -2,6 +2,7 @@
 
 import { Marquee } from "./ui/marquee";
 import { Briefcase, GraduationCap } from "lucide-react";
+import { FadeIn } from "./ui/motion-wrapper";
 
 const experiences = [
   {
@@ -94,9 +95,11 @@ export function About() {
       <div className="absolute top-1/2 left-0 w-[300px] h-[300px] bg-blue-500/5 rounded-full blur-3xl" />
 
       <div className="max-w-6xl mx-auto relative">
-        <h2 className="text-3xl md:text-4xl font-bold mb-7">
-          Sobre <span className="gradient-text">Mim</span>
-        </h2>
+        <FadeIn>
+          <h2 className="text-3xl md:text-4xl font-bold mb-7">
+            Sobre <span className="gradient-text">Mim</span>
+          </h2>
+        </FadeIn>
         
 
 
