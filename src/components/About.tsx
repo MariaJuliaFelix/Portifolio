@@ -44,7 +44,7 @@ const education = [
 
 const testimonials = [
   {
-    name: "Gestora de equipe - Yara Leodoro",
+    name: "Gestora de IA - Yara Leodoro",
     role: "Fulltime Gestora de Dados",
     text: "Tive a oportunidade de trabalhar no mesmo time que a Maria Júlia durante um ano e pude acompanhar de perto seu desenvolvimento profissional. Desde o início, ela sempre se destacou pela eficiência, proatividade e comprometimento com suas atividades, sempre demonstrava iniciativa e frequentemente buscava ir além das demandas propostas. Também sempre teve uma postura muito dedicada ao aprendizado, realizando cursos relacionados à sua área de atuação e a outros temas de seu interesse, demonstrando curiosidade e vontade constante de se desenvolver. Foi muito gratificante acompanhar sua evolução profissional e certamente a considero uma pessoa  dedicada, responsável e com grande potencial para seguir crescendo em sua carreira.",
   },
@@ -66,6 +66,16 @@ const testimonials = [
   {
     name: "Professor - Douglas Rodrigues",
     role: "Unimar | Universidade de Marília",
+    text: "....... ",
+  },
+  {
+    name: "Professora de inglês - Poliana Petrel",
+    role: "CCI - Centro de comunicação Inglêsa",
+    text: "....... ",
+  },
+  {
+    name: "Gestor de Inteligência de Dados - Daniel Miranda",
+    role: "Fulltime Gestora de Dados",
     text: "....... ",
   },
 ];

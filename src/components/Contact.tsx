@@ -24,7 +24,7 @@ export function Contact() {
             Vamos <span className="gradient-text">conversar</span>?
           </h2>
           <p className="text-foreground/60 mb-12 max-w-lg">
-            Tem um projeto, uma vaga ou só quer trocar uma ideia? Me chama!
+            Tem um projeto ou só quer trocar uma ideia? Me chama!
           </p>
         </FadeIn>
 
