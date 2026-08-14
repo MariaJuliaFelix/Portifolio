@@ -16,7 +16,7 @@ function LinkedinIcon({ className }: { className?: string }) {
 const experiences = [
   {
     period: "Jan 2026 - Presente",
-    title: "Trainee Desenvolvimento Full-Stack",
+    title: "Trainee Desenvolvimento Full-Stack | IA",
     company: "Fulltime Gestora de Dados",
     description: "Interfaces responsivas, APIs, integração com Git/GitHub, desenvolvimento de Agentes de IA e Chatbots com IA Generativa.",
   },
@@ -35,13 +35,18 @@ const education = [
     institution: "UNIMAR — Marília/SP",
   },
   {
-    period: "2023 - Dez 2025",
-    title: "Técnico em Desenvolvimento de Sistemas",
-    institution: "ETEC Monsenhor Antônio Magliano — Garça/SP",
+    period: "Jul 2026",
+    title: "Espanhol Básico",
+    institution: "CCI — Centro de Comunicação Inglesa — Garça/SP",
   },
   {
     period: "2024 - Jun 2025",
     title: "Técnico em Informática",
+    institution: "ETEC Monsenhor Antônio Magliano — Garça/SP",
+  },
+  {
+    period: "2023 - Dez 2025",
+    title: "Técnico em Desenvolvimento de Sistemas",
     institution: "ETEC Monsenhor Antônio Magliano — Garça/SP",
   },
   {
@@ -92,6 +97,13 @@ const testimonials = [
     role: "Fulltime Gestora de Dados",
     image: "/testimonials/daniel.jpg",
     linkedin: "https://www.linkedin.com/in/daniel-miranda",
+    text: "....... ",
+  },
+  {
+    name: "Professor - Douglas Rodrigues",
+    role: "UNIMAR - Universidade de Marilia",
+    image: "/testimonials/daniel.jpg",
+    linkedin: "https://www.linkedin.com/in/d",
     text: "....... ",
   },
 ];
@@ -194,7 +206,7 @@ export function About() {
           </div>
 
           {/* Testimonials - right column */}
-          <div className="relative lg:col-span-2 flex h-[700px] w-auto lg:h-[850px] flex-row items-center justify-center  overflow-hidden rounded-2xl">
+          <div className="relative lg:col-span-2  flex h-[700px] w-auto lg:h-[900px] flex-row items-center justify-center  overflow-hidden rounded-2xl">
             <Marquee pauseOnHover vertical className="[--duration:25s]">
               {testimonials.slice(0, Math.ceil(testimonials.length / 2)).map((t) => (
                 <TestimonialCard key={t.name} {...t} />

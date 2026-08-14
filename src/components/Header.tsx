@@ -68,23 +68,42 @@ export function Header() {
       </nav>
 
       {/* Mobile menu */}
-      {mobileOpen && (
-        <div className="md:hidden border-t border-border/50 bg-background/95 backdrop-blur-xl">
-          <ul className="flex flex-col px-4 py-4 gap-1">
-            {navItems.map((item) => (
+      <div
+        className={`md:hidden fixed inset-0 top-[65px] z-40 transition-all duration-300 ${
+          mobileOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        }`}
+      >
+        {/* Backdrop */}
+        <div
+          className="absolute inset-0 bg-background/60 backdrop-blur-sm"
+          onClick={() => setMobileOpen(false)}
+        />
+
+        {/* Menu panel */}
+        <div
+          className={`relative mx-4 mt-4 rounded-2xl border border-border/50 bg-card/95 backdrop-blur-xl shadow-2xl shadow-black/20 overflow-hidden transition-all duration-300 ${
+            mobileOpen ? "translate-y-0 scale-100" : "-translate-y-4 scale-95"
+          }`}
+        >
+          <ul className="flex flex-col p-3 gap-1">
+            {navItems.map((item, i) => (
               <li key={item.label}>
                 <a
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="block py-3 px-4 rounded-lg text-sm text-muted-foreground hover:text-foreground hover:bg-card transition-all"
+                  className="flex items-center gap-3 py-3.5 px-4 rounded-xl text-base font-medium text-muted-foreground hover:text-foreground hover:bg-blue-500/10 transition-all duration-200"
+                  style={{ transitionDelay: mobileOpen ? `${i * 50}ms` : "0ms" }}
                 >
                   {item.label}
                 </a>
               </li>
             ))}
           </ul>
+
+          {/* Decorative gradient */}
+          <div className="h-1 bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-500" />
         </div>
-      )}
+      </div>
     </header>
   );
 }

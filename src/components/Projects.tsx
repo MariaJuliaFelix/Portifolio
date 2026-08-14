@@ -10,7 +10,7 @@ const projects = [
     description: "Sistema de detecção e registro de placas veiculares em tempo real usando visão computacional. Arquitetura Server-Client com comunicação via gRPC/Protobuf.",
     github: "https://github.com/MariaJuliaFelix/Plate_Detection",
     site: "",
-    image: "/projects/image.png",
+    image: "/projects/plate.png",
     gradient: "from-blue-600 to-indigo-600",
     bgGradient: "from-blue-500/10 via-indigo-500/5 to-transparent",
     accent: "blue",

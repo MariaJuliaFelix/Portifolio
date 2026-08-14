@@ -1,5 +1,6 @@
 "use client"
 
+import { useState, useRef, useEffect } from "react";
 import { PixelatedCanvas } from "./ui/pixelated-canvas";
 import { AnimatedSpan, Terminal, TypingAnimation } from "./ui/terminal";
 import { HyperText } from "./ui/hyper-text";
@@ -8,10 +9,22 @@ import { FadeIn } from "./ui/motion-wrapper";
 const links = [
   { icon: "/links/github.svg", label: "GitHub", href: "https://github.com/MariaJuliaFelix", external: true, gradient: "from-gray-700 to-gray-900 dark:from-gray-600 dark:to-gray-800", primary: false },
   { icon: "/links/linkedin.svg", label: "LinkedIn", href: "https://www.linkedin.com/in/maria-julia-felix", external: true, gradient: "from-blue-500 to-blue-700", primary: false },
-  { icon: "/links/download.svg", label: "Currículo", href: "/cv.pdf", external: true, gradient: "from-cyan-500 to-blue-500", primary: true },
 ];
 
 export function Hero() {
+  const [cvOpen, setCvOpen] = useState(false);
+  const cvRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (cvRef.current && !cvRef.current.contains(e.target as Node)) {
+        setCvOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
   return (
     <section id="hero" className="relative min-h-screen flex items-center justify-center px-4 overflow-hidden bg-gradient-to-br from-blue-950/40 via-background to-cyan-950/20">
       {/* Background blobs */}
@@ -22,9 +35,9 @@ export function Hero() {
       <div className="relative flex flex-col md:flex-row items-center max-w-6xl mx-auto w-full gap-8 lg:gap-12">
         {/* Left content */}
         <FadeIn className="z-10 flex-1" direction="up" duration={0.8}>
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-green-500/40 bg-green-500/10 mb-6 shadow-sm shadow-green-500/10">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-green-500/40 bg-green-500/10 mb-6 shadow-sm shadow-green-500/10">
             <span className="w-2.5 h-2.5 rounded-full bg-green-600 animate-pulse shadow-lg shadow-green-400/50" />
-            <span className="text-sm font-medium text-green-600 dark:text-green-400">Disponível para oportunidades</span>
+            <span className="text-sm font-medium text-green-600 dark:text-green-400">Transformando desafios em código!</span>
           </div>
 
           <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold leading-[1.1]">
@@ -39,21 +52,55 @@ export function Hero() {
                 href={link.href}
                 target={link.external ? "_blank" : undefined}
                 rel={link.external ? "noopener noreferrer" : undefined}
-                className={`group relative flex items-center justify-center gap-2.5 rounded-xl overflow-hidden transition-all duration-300 hover:scale-105 active:scale-95 ${
-                  link.primary
-                    ? "px-6 py-3.5 shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/30"
-                    : "px-5 py-3 hover:shadow-lg hover:shadow-blue-500/10"
-                }`}
+                className="group relative flex items-center justify-center gap-2.5 rounded-xl overflow-hidden transition-all duration-300 hover:scale-105 active:scale-95 px-5 py-3 hover:shadow-lg hover:shadow-blue-500/10"
               >
-                {/* Background gradient */}
-                <div className={`absolute inset-0 bg-gradient-to-r ${link.gradient} ${link.primary ? "opacity-100" : "opacity-10 group-hover:opacity-100"} transition-opacity duration-300`} />
-                {/* Border */}
-                <div className={`absolute inset-0 rounded-xl border ${link.primary ? "border-transparent" : "border-border/50 group-hover:border-transparent"} transition-colors duration-300`} />
-                {/* Content */}
-                <img src={link.icon} alt="" className={`w-5 h-5 relative z-10 transition-all duration-300 ${link.primary ? "invert opacity-100" : "opacity-70 group-hover:opacity-100 group-hover:invert dark:invert"}`} aria-hidden="true" />
-                <span className={`font-medium relative z-10 transition-colors duration-300 ${link.primary ? "text-white text-base" : "text-sm group-hover:text-white"}`}>{link.label}</span>
+                <div className={`absolute inset-0 bg-gradient-to-r ${link.gradient} opacity-10 group-hover:opacity-100 transition-opacity duration-300`} />
+                <div className="absolute inset-0 rounded-xl border border-border/50 group-hover:border-transparent transition-colors duration-300" />
+                <img src={link.icon} alt="" className="w-5 h-5 relative z-10 transition-all duration-300 opacity-70 group-hover:opacity-100 group-hover:invert dark:invert" aria-hidden="true" />
+                <span className="font-medium relative z-10 transition-colors duration-300 text-sm group-hover:text-white">{link.label}</span>
               </a>
             ))}
+
+            {/* Currículo com dropdown */}
+            <div ref={cvRef} className="relative w-full sm:w-auto">
+              <button
+                onClick={() => setCvOpen(!cvOpen)}
+                className="group relative w-full sm:w-auto flex items-center justify-center gap-2.5 rounded-xl overflow-hidden transition-all duration-300 hover:scale-105 active:scale-95 px-6 py-3.5 shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/30"
+              >
+                <div className="absolute inset-0 bg-gradient-to-r from-cyan-500 to-blue-500 opacity-100 transition-opacity duration-300" />
+                <div className="absolute inset-0 rounded-xl border border-transparent transition-colors duration-300" />
+                <img src="/links/download.svg" alt="" className="w-5 h-5 relative z-10 invert opacity-100" aria-hidden="true" />
+                <span className="font-medium relative z-10 text-white text-base">Currículo</span>
+                <svg className={`w-4 h-4 relative z-10 text-white transition-transform duration-200 ${cvOpen ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+
+              {cvOpen && (
+                <div className="absolute text-center top-full mt-2 left-0 min-w-[170px] rounded-xl border border-border/50 bg-card/95 backdrop-blur-md shadow-2xl shadow-blue-500/10 overflow-hidden z-50">
+                  <a
+                    href="/cv-pt.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 px-4 py-3 text-sm font-medium hover:bg-blue-500/10 transition-colors border-b border-border/30"
+                    onClick={() => setCvOpen(false)}
+                  >
+                    
+                    <span>Português</span>
+                  </a>
+                  <a
+                    href="/cv-en.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 px-4 py-3 text-sm font-medium hover:bg-blue-500/10 transition-colors"
+                    onClick={() => setCvOpen(false)}
+                  >
+                    
+                    <span>English</span>
+                  </a>
+                </div>
+              )}
+            </div>
           </div>
         </FadeIn>
 
