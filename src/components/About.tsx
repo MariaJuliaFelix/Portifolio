@@ -3,6 +3,15 @@
 import { Marquee } from "./ui/marquee";
 import { Briefcase, GraduationCap } from "lucide-react";
 import { FadeIn } from "./ui/motion-wrapper";
+import Image from "next/image";
+
+function LinkedinIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+    </svg>
+  );
+}
 
 const experiences = [
   {
@@ -44,52 +53,73 @@ const education = [
 
 const testimonials = [
   {
-    name: "Gestora de IA - Yara Leodoro",
+    name: "Gestora de IA - Iara Leodoro",
     role: "Fulltime Gestora de Dados",
+    image: "/testimonials/yara.png",
+    linkedin: "https://www.linkedin.com/in/iara-leodoro/",
     text: "Tive a oportunidade de trabalhar no mesmo time que a Maria Júlia durante um ano e pude acompanhar de perto seu desenvolvimento profissional. Desde o início, ela sempre se destacou pela eficiência, proatividade e comprometimento com suas atividades, sempre demonstrava iniciativa e frequentemente buscava ir além das demandas propostas. Também sempre teve uma postura muito dedicada ao aprendizado, realizando cursos relacionados à sua área de atuação e a outros temas de seu interesse, demonstrando curiosidade e vontade constante de se desenvolver. Foi muito gratificante acompanhar sua evolução profissional e certamente a considero uma pessoa  dedicada, responsável e com grande potencial para seguir crescendo em sua carreira.",
   },
   {
     name: "Colega de equipe - Bruna Pelloso",
     role: "Fulltime Gestora de Dados",
+    image: "/testimonials/bruna.png",
+    linkedin: "https://www.linkedin.com/in/bruna-pelloso/",
     text: "Trabalhar com a Maria Júlia foi uma experiência muito positiva. Ela é muito dedicada, organizada e está sempre buscando aprender e entender melhor as coisas antes de colocá-las em prática. Acho muito interessante a forma como registra seus aprendizados e transforma esse conhecimento em projetos bem pensados, alguns bastante complexos e com grande utilidade. É uma pessoa que admiro pela dedicação e pela constante vontade de evoluir.",
   },
   {
     name: "Líder de equipe - Larissa Freitas",
     role: "Fulltime Gestora de Dados",
+    image: "/testimonials/larissa.png",
+    linkedin: "https://www.linkedin.com/in/larissa-freitas-da-silva/",
     text: "Ela é uma datalabeler ótima, eu amava passar essa demanda pra ela. Ela também incentivou outras pessoas a serem datalabelers, que foram treinadas e aprenderam sobre visão computacional. Mas o sonho dela mesmo era ser FrontEnd e depois de um tempo trabalhando no setor de Inteligencia de Dados ela conseguiu realizar o sonho por mérito. É uma colega de trabalho excepcional, talentosa e criativa, além de ser muito inteligente e uma pessoa querida!",
   },
   {
     name: "Coordenadora do curso AMS - Luciana Akemi",
     role: "Etec Monsenhor Antônio Magliano",
-    text: "....... ",
-  },
-  {
-    name: "Professor - Douglas Rodrigues",
-    role: "Unimar | Universidade de Marília",
+    image: "/testimonials/luciana.jpg",
+    linkedin: "https://www.linkedin.com/in/luciana-akemi",
     text: "....... ",
   },
   {
     name: "Professora de inglês - Poliana Petrel",
     role: "CCI - Centro de comunicação Inglêsa",
-    text: "....... ",
+    image: "/testimonials/poliana.png",
+    linkedin: "https://www.linkedin.com/in/poliana-petrel-b7093218a/",
+    text: "Maria Júlia é inteligente, dedicada e determinada, que demonstra empenho constante em suas atividades e busca sempre alcançar seus objetivos. Menina de bom coração, é comunicativa, carinhosa, delicada e mantém uma relação de cooperação e respeito com todos que a cercam. Está sempre dispostas a aprender e enfrentar novos desafios.",
   },
   {
     name: "Gestor de Inteligência de Dados - Daniel Miranda",
     role: "Fulltime Gestora de Dados",
+    image: "/testimonials/daniel.jpg",
+    linkedin: "https://www.linkedin.com/in/daniel-miranda",
     text: "....... ",
   },
 ];
 
-function TestimonialCard({ name, role, text }: { name: string; role: string; text: string }) {
+function TestimonialCard({ name, role, text, image, linkedin }: { name: string; role: string; text: string; image: string; linkedin: string }) {
   return (
     <figure className="relative w-36 sm:w-56 cursor-pointer overflow-hidden rounded-xl border border-border/50 bg-card/80 p-2.5 sm:p-4 my-2 mx-1 hover:bg-card transition-colors">
-      <div className="flex flex-row items-center gap-2">
-        <div className="hidden sm:flex w-8 h-8 rounded-full bg-blue-500/20 items-center justify-center text-xs font-bold text-blue-400">
-          {name.charAt(0)}
-        </div>
+      <div className="flex flex-row items-start gap-2">
+        <Image
+          src={image}
+          alt={name}
+          width={32}
+          height={32}
+          className="w-8 h-8 rounded-full object-cover hidden sm:block shrink-0 mt-0.5"
+        />
         <div className="flex flex-col">
-          <figcaption className="text-xs sm:text-sm font-medium">{name}</figcaption>
-          <p className="text-[10px] sm:text-xs text-foreground/40">{role}</p>
+          <figcaption className="text-xs sm:text-sm font-medium leading-tight">{name}</figcaption>
+          <p className="text-[10px] sm:text-xs text-foreground/40 mt-0.5">{role}</p>
+          <a
+            href={linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex mt-1.5 w-fit items-center gap-1 text-[10px] text-blue-500 hover:text-blue-400 transition-colors"
+            aria-label={`LinkedIn de ${name}`}
+          >
+            <LinkedinIcon className="w-3 h-3" />
+            LinkedIn
+          </a>
         </div>
       </div>
       <blockquote className="mt-2 text-xs sm:text-sm text-foreground/70 leading-relaxed">
