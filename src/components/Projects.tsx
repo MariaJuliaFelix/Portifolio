@@ -11,9 +11,9 @@ const projects = [
     github: "https://github.com/MariaJuliaFelix/Plate_Detection",
     site: "",
     image: "/projects/plate.png",
-    gradient: "from-blue-600 to-indigo-600",
-    bgGradient: "from-blue-500/10 via-indigo-500/5 to-transparent",
-    accent: "blue",
+    gradient: "from-purple-600 to-violet-600",
+    bgGradient: "from-purple-400/10 via-violet-500/5 to-transparent",
+    accent: "purple",
   },
   {
     title: "Burg Go",
