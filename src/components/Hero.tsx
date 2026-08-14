@@ -26,7 +26,7 @@ export function Hero() {
   }, []);
 
   return (
-    <section id="hero" className="relative min-h-screen flex items-center justify-center px-4 overflow-hidden bg-gradient-to-br from-blue-950/40 via-background to-cyan-950/20">
+    <section id="hero" className="relative min-h-screen flex items-center justify-center px-4 pt-20 md:pt-0 overflow-hidden bg-gradient-to-br from-blue-950/40 via-background to-cyan-950/20">
       {/* Background blobs */}
       <div className="absolute top-1/4 -left-32 w-[500px] h-[500px] bg-blue-500/30 rounded-full blur-[100px]" />
       <div className="absolute bottom-1/4 -right-32 w-[400px] h-[400px] bg-cyan-500/25 rounded-full blur-[100px]" />
@@ -77,25 +77,25 @@ export function Hero() {
               </button>
 
               {cvOpen && (
-                <div className="absolute text-center top-full mt-2 left-0 min-w-[170px] rounded-xl border border-border/50 bg-card/95 backdrop-blur-md shadow-2xl shadow-blue-500/10 overflow-hidden z-50">
+                <div className="absolute bottom-full mb-2 sm:bottom-auto sm:top-full sm:mt-2 left-0 right-0 sm:right-auto sm:min-w-[170px] rounded-xl border border-border/50 bg-card/95 backdrop-blur-md shadow-2xl shadow-blue-500/10 overflow-hidden z-50">
                   <a
                     href="/cv-pt.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 px-4 py-3 text-sm font-medium hover:bg-blue-500/10 transition-colors border-b border-border/30"
+                    className="flex items-center justify-center sm:justify-start gap-3 px-4 py-3.5 text-sm font-medium hover:bg-blue-500/10 transition-colors border-b border-border/30"
                     onClick={() => setCvOpen(false)}
                   >
-                    
+                    <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-gradient-to-r from-green-500 via-yellow-400 to-blue-500 text-white">PT</span>
                     <span>Português</span>
                   </a>
                   <a
                     href="/cv-en.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 px-4 py-3 text-sm font-medium hover:bg-blue-500/10 transition-colors"
+                    className="flex items-center justify-center sm:justify-start gap-3 px-4 py-3.5 text-sm font-medium hover:bg-blue-500/10 transition-colors"
                     onClick={() => setCvOpen(false)}
                   >
-                    
+                    <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-gradient-to-r from-red-500 via-white to-blue-600 text-blue-900">EN</span>
                     <span>English</span>
                   </a>
                 </div>
