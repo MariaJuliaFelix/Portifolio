@@ -85,7 +85,7 @@ export function Hero() {
                     className="flex items-center justify-center sm:justify-start gap-3 px-4 py-3.5 text-sm font-medium hover:bg-blue-500/10 transition-colors border-b border-border/30"
                     onClick={() => setCvOpen(false)}
                   >
-                    <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-gradient-to-r from-green-500 via-yellow-400 to-blue-500 text-white">PT</span>
+                    <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-400">PT</span>
                     <span>Português</span>
                   </a>
                   <a
@@ -95,7 +95,7 @@ export function Hero() {
                     className="flex items-center justify-center sm:justify-start gap-3 px-4 py-3.5 text-sm font-medium hover:bg-blue-500/10 transition-colors"
                     onClick={() => setCvOpen(false)}
                   >
-                    <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-gradient-to-r from-red-500 via-white to-blue-600 text-blue-900">EN</span>
+                    <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-400">EN</span>
                     <span>English</span>
                   </a>
                 </div>

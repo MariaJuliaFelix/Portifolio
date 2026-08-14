@@ -2,16 +2,36 @@
 
 import { useState } from "react";
 import { OrbitingCircles } from "./ui/orbiting-circles";
-import { Mail, MapPin } from "lucide-react";
+import { Mail, MapPin, Send, Loader2, CheckCircle } from "lucide-react";
 import { FadeIn } from "./ui/motion-wrapper";
 
 export function Contact() {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const mailtoLink = `mailto:mariajuliaf160@gmail.com?subject=Contato via Portfólio - ${formData.name}&body=${encodeURIComponent(formData.message)}%0A%0ADe: ${formData.email}`;
-    window.open(mailtoLink);
+    setStatus("loading");
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      if (res.ok) {
+        setStatus("success");
+        setFormData({ name: "", email: "", message: "" });
+        setTimeout(() => setStatus("idle"), 4000);
+      } else {
+        setStatus("error");
+        setTimeout(() => setStatus("idle"), 4000);
+      }
+    } catch {
+      setStatus("error");
+      setTimeout(() => setStatus("idle"), 4000);
+    }
   };
 
   return (
@@ -76,9 +96,14 @@ export function Contact() {
             </div>
             <button
               type="submit"
-              className="w-full py-3 px-4 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-xl font-medium text-sm hover:opacity-90 hover:shadow-lg hover:shadow-blue-500/20 transition-all duration-300"
+              disabled={status === "loading"}
+              className="w-full py-3 px-4 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-xl font-medium text-sm hover:opacity-90 hover:shadow-lg hover:shadow-blue-500/20 transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
-              Enviar mensagem 
+              {status === "loading" && <Loader2 className="w-4 h-4 animate-spin" />}
+              {status === "success" && <CheckCircle className="w-4 h-4" />}
+              {status === "idle" && <Send className="w-4 h-4" />}
+              {status === "error" && <Send className="w-4 h-4" />}
+              {status === "loading" ? "Enviando..." : status === "success" ? "Enviado com sucesso!" : status === "error" ? "Erro ao enviar. Tente novamente." : "Enviar mensagem"}
             </button>
           </form>
           </FadeIn>

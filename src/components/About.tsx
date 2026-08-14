@@ -82,7 +82,7 @@ const testimonials = [
     name: "Coordenadora do curso AMS - Luciana Akemi",
     role: "Etec Monsenhor Antônio Magliano",
     image: "/testimonials/luciana.jpg",
-    linkedin: "https://www.linkedin.com/in/luciana-akemi",
+    linkedin: "https://www.linkedin.com/in/luciana-akemi-oshiiwa-250a9767/",
     text: "....... ",
   },
   {
