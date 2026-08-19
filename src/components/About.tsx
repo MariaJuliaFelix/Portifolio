@@ -78,13 +78,13 @@ const testimonials = [
     linkedin: "https://www.linkedin.com/in/larissa-freitas-da-silva/",
     text: "Ela é uma datalabeler ótima, eu amava passar essa demanda pra ela. Ela também incentivou outras pessoas a serem datalabelers, que foram treinadas e aprenderam sobre visão computacional. Mas o sonho dela mesmo era ser FrontEnd e depois de um tempo trabalhando no setor de Inteligencia de Dados ela conseguiu realizar o sonho por mérito. É uma colega de trabalho excepcional, talentosa e criativa, além de ser muito inteligente e uma pessoa querida!",
   },
-  {
-    name: "Coordenadora do curso AMS - Luciana Akemi",
-    role: "Etec Monsenhor Antônio Magliano",
-    image: "/testimonials/luciana.jpg",
-    linkedin: "https://www.linkedin.com/in/luciana-akemi-oshiiwa-250a9767/",
-    text: "....... ",
-  },
+  // {
+  //   name: "Coordenadora do curso AMS - Luciana Akemi",
+  //   role: "Etec Monsenhor Antônio Magliano",
+  //   image: "/testimonials/luciana.jpg",
+  //   linkedin: "https://www.linkedin.com/in/luciana-akemi-oshiiwa-250a9767/",
+  //   text: "....... ",
+  // },
   {
     name: "Professora de inglês - Poliana Petrel",
     role: "CCI - Centro de comunicação Inglêsa",
@@ -92,25 +92,25 @@ const testimonials = [
     linkedin: "https://www.linkedin.com/in/poliana-petrel-b7093218a/",
     text: "Maria Júlia é inteligente, dedicada e determinada, que demonstra empenho constante em suas atividades e busca sempre alcançar seus objetivos. Menina de bom coração, é comunicativa, carinhosa, delicada e mantém uma relação de cooperação e respeito com todos que a cercam. Está sempre dispostas a aprender e enfrentar novos desafios.",
   },
-  {
-    name: "Gestor de Inteligência de Dados - Daniel Miranda",
-    role: "Fulltime Gestora de Dados",
-    image: "/testimonials/daniel.jpg",
-    linkedin: "https://www.linkedin.com/in/daniel-miranda",
-    text: "....... ",
-  },
-  {
-    name: "Professor - Douglas Rodrigues",
-    role: "UNIMAR - Universidade de Marilia",
-    image: "/testimonials/daniel.jpg",
-    linkedin: "https://www.linkedin.com/in/d",
-    text: "....... ",
-  },
+  // {
+  //   name: "Gestor de Inteligência de Dados - Daniel Miranda",
+  //   role: "Fulltime Gestora de Dados",
+  //   image: "/testimonials/daniel.jpg",
+  //   linkedin: "https://www.linkedin.com/in/daniel-miranda",
+  //   text: "....... ",
+  // },
+  // {
+  //   name: "Professor - Douglas Rodrigues",
+  //   role: "UNIMAR - Universidade de Marilia",
+  //   image: "/testimonials/daniel.jpg",
+  //   linkedin: "https://www.linkedin.com/in/d",
+  //   text: "....... ",
+  // },
 ];
 
 function TestimonialCard({ name, role, text, image, linkedin }: { name: string; role: string; text: string; image: string; linkedin: string }) {
   return (
-    <figure className="relative w-36 sm:w-56 cursor-pointer overflow-hidden rounded-xl border border-border/50 bg-card/80 p-2.5 sm:p-4 my-2 mx-1 hover:bg-card transition-colors">
+    <figure className="relative w-36 sm:w-56 md:w-48 lg:w-56 cursor-pointer overflow-hidden rounded-xl border border-border/50 bg-card/80 p-2.5 sm:p-4 my-2 mx-1 hover:bg-card transition-colors">
       <div className="flex flex-row items-start gap-2">
         <Image
           src={image}
@@ -156,9 +156,9 @@ export function About() {
 
 
         {/* Experience & Education + Testimonials */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-5">
           {/* Experience & Education stacked - 2 cols */}
-          <div className="lg:col-span-2 space-y-3">
+          <div className="md:col-span-2 lg:col-span-2 space-y-3">
             {/* Experience */}
             <div className="p-7 rounded-2xl border border-blue-500/20 bg-gradient-to-br from-blue-500/5 to-transparent backdrop-blur-sm hover:border-blue-500/40 transition-colors">
               <h3 className="text-xl font-bold mb-3 flex items-center gap-3">
@@ -206,7 +206,7 @@ export function About() {
           </div>
 
           {/* Testimonials - right column */}
-          <div className="relative lg:col-span-2  flex h-[700px] w-auto lg:h-[900px] flex-row items-center justify-center  overflow-hidden rounded-2xl">
+          <div className="relative md:col-span-2 lg:col-span-2 flex h-[500px] md:h-[600px] lg:h-[900px] w-auto flex-row items-center justify-center overflow-hidden rounded-2xl">
             <Marquee pauseOnHover vertical className="[--duration:25s]">
               {testimonials.slice(0, Math.ceil(testimonials.length / 2)).map((t) => (
                 <TestimonialCard key={t.name} {...t} />

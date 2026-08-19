@@ -40,7 +40,7 @@ export function Hero() {
             <span className="text-sm font-medium text-green-600 dark:text-green-400">Transformando desafios em código!</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold leading-[1.1]">
+          <h1 className="text-4xl sm:text-5xl md:text-5xl lg:text-7xl font-bold leading-[1.1]">
             <span className="block"><HyperText text="Hello World!" duration={1000} /></span>
             <span className="gradient-text glow-text">I&apos;m Maria Felix</span>
           </h1>
@@ -108,7 +108,7 @@ export function Hero() {
         <FadeIn className="flex-1 flex justify-center md:justify-end relative z-10 mt-10 md:mt-0" direction="right" delay={0.3} duration={0.8}>
           <div className="relative">
             {/* Terminal behind */}
-            <div className="w-[300px] sm:w-[320px] lg:w-[420px]">
+            <div className="w-[300px] sm:w-[320px] md:w-[340px] lg:w-[420px]">
               <Terminal className="border-blue-500/20 shadow-2xl shadow-blue-500/5">
                 <TypingAnimation className="text-green-400">{`maria@dev:~$`}</TypingAnimation>
                 <AnimatedSpan className="text-blue-400">
@@ -140,7 +140,7 @@ export function Hero() {
             </div>
 
             {/* Photo overlapping - positioned to not cover text */}
-            <div className="absolute -top-16 -right-16 sm:-right-24 lg:-top-20 lg:-right-44 rounded-2xl overflow-hidden border-2 border-zinc-800/30 bg-zinc-600/50 shadow-2xl shadow-black/40 hidden sm:block">
+            <div className="absolute -top-16 -right-16 sm:-right-24 md:-right-16 md:-top-12 lg:-top-20 lg:-right-44 rounded-2xl overflow-hidden border-2 border-zinc-800/30 bg-zinc-600/50 shadow-2xl shadow-black/40 hidden sm:block">
               <PixelatedCanvas
                 src="/maju.png"
                 width={200}

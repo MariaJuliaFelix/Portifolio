@@ -18,7 +18,7 @@ export const ContainerScroll = ({
 
   React.useEffect(() => {
     const checkMobile = () => {
-      setIsMobile(window.innerWidth <= 768);
+      setIsMobile(window.innerWidth <= 1024);
     };
     checkMobile();
     window.addEventListener("resize", checkMobile);
@@ -28,7 +28,7 @@ export const ContainerScroll = ({
   }, []);
 
   const scaleDimensions = () => {
-    return isMobile ? [0.7, 0.9] : [1.05, 1];
+    return isMobile ? [0.8, 0.95] : [1.05, 1];
   };
 
   const rotate = useTransform(scrollYProgress, [0, 1], [35, 0]);
@@ -37,7 +37,7 @@ export const ContainerScroll = ({
 
   return (
     <div
-      className="h-[40rem] md:h-[55rem] flex items-center justify-center relative p-2 md:p-20"
+      className="h-[40rem] md:h-[48rem] lg:h-[55rem] flex items-center justify-center relative p-2 md:p-10 lg:p-20"
       ref={containerRef}
     >
       <div

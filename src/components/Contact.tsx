@@ -48,7 +48,7 @@ export function Contact() {
           </p>
         </FadeIn>
 
-        <div className="grid md:grid-cols-2 gap-8 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
           {/* Form */}
           <FadeIn direction="left" delay={0.2}>
             <form onSubmit={handleSubmit} className="space-y-4 p-6 rounded-2xl border border-border/50 bg-card/50 backdrop-blur-sm">
@@ -110,13 +110,13 @@ export function Contact() {
 
           {/* Orbiting circles */}
           <FadeIn direction="right" delay={0.4} className="hidden md:flex items-center justify-center">
-            <div className="relative h-[400px] w-[400px]">
+            <div className="relative h-[300px] w-[300px] md:h-[320px] md:w-[320px] lg:h-[400px] lg:w-[400px]">
               {/* Orbit lines */}
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-[180px] h-[180px] rounded-full border border-border/40" />
+                <div className="w-[140px] h-[140px] md:w-[150px] md:h-[150px] lg:w-[180px] lg:h-[180px] rounded-full border border-border/40" />
               </div>
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-[320px] h-[320px] rounded-full border border-border/40" />
+                <div className="w-[250px] h-[250px] md:w-[270px] md:h-[270px] lg:w-[320px] lg:h-[320px] rounded-full border border-border/40" />
               </div>
 
               {/* Center */}

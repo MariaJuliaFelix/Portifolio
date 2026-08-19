@@ -155,7 +155,7 @@ function ProjectContent({ project }: { project: typeof projects[number] }) {
 
 export function Projects() {
   return (
-    <section id="projects" className="relative pt-10">
+    <section id="projects" className="relative pt-10 scroll-mt-20">
       <FlickeringGrid
         squareSize={4}
         gridGap={6}
