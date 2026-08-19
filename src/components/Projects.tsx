@@ -159,9 +159,9 @@ export function Projects() {
       <FlickeringGrid
         squareSize={4}
         gridGap={6}
-        flickerChance={0.3}
+        flickerChance={0.15}
         color="rgb(59, 130, 246)"
-        maxOpacity={0.15}
+        maxOpacity={0.12}
       />
       {projects.map((project, i) => (
         <ContainerScroll

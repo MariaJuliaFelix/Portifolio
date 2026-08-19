@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, useCallback } from "react"
 import { cn } from "@/lib/utils"
 
 interface FlickeringGridProps {
@@ -23,6 +23,7 @@ export function FlickeringGrid({
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const [dimensions, setDimensions] = useState({ width: 0, height: 0 })
+  const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
     const container = containerRef.current
@@ -41,9 +42,22 @@ export function FlickeringGrid({
     return () => observer.disconnect()
   }, [])
 
+  // Only animate when visible
+  useEffect(() => {
+    const container = containerRef.current
+    if (!container) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { threshold: 0.1 }
+    )
+    observer.observe(container)
+    return () => observer.disconnect()
+  }, [])
+
   useEffect(() => {
     const canvas = canvasRef.current
-    if (!canvas || dimensions.width === 0) return
+    if (!canvas || dimensions.width === 0 || !isVisible) return
 
     const ctx = canvas.getContext("2d")
     if (!ctx) return
@@ -57,8 +71,16 @@ export function FlickeringGrid({
     const opacities = Array.from({ length: cols * rows }, () => Math.random() * maxOpacity)
 
     let frameId: number
+    let lastTime = 0
+    const interval = 1000 / 15 // Cap at 15fps - this is a subtle background effect
 
-    const draw = () => {
+    const draw = (time: number) => {
+      if (time - lastTime < interval) {
+        frameId = requestAnimationFrame(draw)
+        return
+      }
+      lastTime = time
+
       ctx.clearRect(0, 0, canvas.width, canvas.height)
 
       for (let i = 0; i < cols; i++) {
@@ -85,7 +107,7 @@ export function FlickeringGrid({
 
     frameId = requestAnimationFrame(draw)
     return () => cancelAnimationFrame(frameId)
-  }, [dimensions, squareSize, gridGap, flickerChance, color, maxOpacity])
+  }, [dimensions, squareSize, gridGap, flickerChance, color, maxOpacity, isVisible])
 
   return (
     <div ref={containerRef} className={cn("absolute inset-0 overflow-hidden", className)}>

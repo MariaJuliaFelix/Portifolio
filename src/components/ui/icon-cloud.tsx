@@ -49,6 +49,8 @@ export function IconCloud({
   const rotationRef = useRef({ x: 0, y: 0 })
   const iconCanvasesRef = useRef<HTMLCanvasElement[]>([])
   const imagesLoadedRef = useRef<boolean[]>([])
+  const isVisibleRef = useRef<boolean>(false)
+  const lastFrameRef = useRef<number>(0)
 
   // Pause animation if user prefers reduced motion
   useEffect(() => {
@@ -63,6 +65,19 @@ export function IconCloud({
 
     mediaQuery.addEventListener("change", handleChange)
     return () => mediaQuery.removeEventListener("change", handleChange)
+  }, [])
+
+  // Only animate when visible
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => { isVisibleRef.current = entry.isIntersecting },
+      { threshold: 0.1 }
+    )
+    observer.observe(canvas)
+    return () => observer.disconnect()
   }, [])
 
   // Create icon canvases once when icons/images change
@@ -238,7 +253,20 @@ export function IconCloud({
     const canvas = canvasRef.current
     const ctx = canvas?.getContext("2d")
     if (canvas && ctx) {
-      const animate = () => {
+      const animate = (time: number) => {
+        // Skip if not visible
+        if (!isVisibleRef.current) {
+          animationFrameRef.current = requestAnimationFrame(animate)
+          return
+        }
+
+        // Limit to ~30fps
+        if (time - lastFrameRef.current < 33) {
+          animationFrameRef.current = requestAnimationFrame(animate)
+          return
+        }
+        lastFrameRef.current = time
+
         ctx.clearRect(0, 0, canvas.width, canvas.height)
 
         const centerX = canvas.width / 2
@@ -329,7 +357,7 @@ export function IconCloud({
         }
       }
 
-      animate()
+      animate(0)
     }
 
     return () => {
@@ -351,13 +379,13 @@ export function IconCloud({
     <div className="relative inline-block">
       <canvas
         ref={canvasRef}
-        width={400}
-        height={400}
+        width={300}
+        height={300}
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
         onMouseLeave={handleMouseUp}
-        className="rounded-lg"
+        className="rounded-lg w-full h-auto max-w-[300px]"
         aria-label="Interactive 3D Icon Cloud"
         role="img"
       />

@@ -70,7 +70,7 @@ export const PixelatedCanvas: React.FC<PixelatedCanvasProps> = ({
   sampleAverage = true,
   tintColor = "#FFFFFF",
   tintStrength = 0.2,
-  maxFps = 60,
+  maxFps = 30,
   objectFit = "cover",
   jitterStrength = 4,
   jitterSpeed = 4,
@@ -108,6 +108,24 @@ export const PixelatedCanvas: React.FC<PixelatedCanvasProps> = ({
   const pointerInsideRef = React.useRef<boolean>(false);
   const activityRef = React.useRef<number>(0);
   const activityTargetRef = React.useRef<number>(0);
+  const isVisibleRef = React.useRef<boolean>(false);
+
+  React.useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisibleRef.current = entry.isIntersecting;
+        if (entry.isIntersecting && interactive && rafRef.current === null) {
+          rafRef.current = requestAnimationFrame(() => {});
+        }
+      },
+      { threshold: 0.1 }
+    );
+    observer.observe(canvas);
+    return () => observer.disconnect();
+  }, [interactive]);
 
   React.useEffect(() => {
     let isCancelled = false;
@@ -388,6 +406,10 @@ export const PixelatedCanvas: React.FC<PixelatedCanvasProps> = ({
       canvasEl.addEventListener("pointerleave", onPointerLeave);
 
       const animate = () => {
+        if (!isVisibleRef.current) {
+          rafRef.current = requestAnimationFrame(animate);
+          return;
+        }
         const now = performance.now();
         const minDelta = 1000 / Math.max(1, maxFps);
         if (now - lastFrameRef.current < minDelta) {

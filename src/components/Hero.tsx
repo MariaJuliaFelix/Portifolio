@@ -159,6 +159,7 @@ export function Hero() {
                 jitterSpeed={4}
                 sampleAverage
                 tintColor="#FFFFFF"
+                maxFps={24}
                 className="rounded-xl lg:hidden"
               />
               <PixelatedCanvas
@@ -179,6 +180,7 @@ export function Hero() {
                 jitterSpeed={4}
                 sampleAverage
                 tintColor="#FFFFFF"
+                maxFps={24}
                 className="rounded-xl hidden lg:block"
               />
             </div>
