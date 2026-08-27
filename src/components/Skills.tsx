@@ -37,10 +37,10 @@ const skillGroups = [
     color: "blue",
     skills: [
       { name: "Next.js", icon: Triangle },
-      { name: "React", icon: Atom },
+      // { name: "React", icon: Atom },
       { name: "TypeScript", icon: FileCode },
       { name: "TailwindCSS", icon: Wind },
-      { name: "HTML/CSS", icon: Globe },
+      { name: "JavaScript", icon: Globe },
     ],
   },
   {
@@ -51,7 +51,7 @@ const skillGroups = [
       { name: "Python", icon: Code },
       { name: "FastAPI", icon: Zap },
       { name: "APIs REST", icon: Plug },
-      { name: "gRPC", icon: Radio },
+      // { name: "gRPC", icon: Radio },
       { name: "MongoDB", icon: Database },
     ],
   },
@@ -63,9 +63,9 @@ const skillGroups = [
       { name: "YOLOv5/v8", icon: Eye },
       { name: "OpenCV", icon: Camera },
       { name: "LangChain", icon: Link },
-      { name: "Deep Learning", icon: Layers },
+      // { name: "Deep Learning", icon: Layers },
       { name: "EasyOCR", icon: Search },
-      { name: "LLMs", icon: MessageSquare },
+      // { name: "LLMs", icon: MessageSquare },
     ],
   },
   {
@@ -106,7 +106,7 @@ const colorMap: Record<string, { border: string; bg: string; hover: string }> = 
 
 export function Skills() {
   return (
-    <section id="skills" className="relative px-4 overflow-hidden">
+    <section id="skills" className="relative px-4 pb-20 overflow-hidden">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-blue-500/5 rounded-full blur-3xl" />
 
       <div className="max-w-6xl mx-auto relative">

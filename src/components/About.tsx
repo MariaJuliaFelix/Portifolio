@@ -1,7 +1,8 @@
 "use client"
 
+import { useState, useCallback } from "react";
 import { Marquee } from "./ui/marquee";
-import { Briefcase, GraduationCap } from "lucide-react";
+import { Briefcase, GraduationCap, X, ChevronLeft, ChevronRight } from "lucide-react";
 import { FadeIn } from "./ui/motion-wrapper";
 import Image from "next/image";
 
@@ -108,9 +109,12 @@ const testimonials = [
   // },
 ];
 
-function TestimonialCard({ name, role, text, image, linkedin }: { name: string; role: string; text: string; image: string; linkedin: string }) {
+function TestimonialCard({ name, role, text, image, linkedin, onClick }: { name: string; role: string; text: string; image: string; linkedin: string; onClick?: () => void }) {
   return (
-    <figure className="relative w-36 sm:w-56 md:w-48 lg:w-56 cursor-pointer overflow-hidden rounded-xl border border-border/50 bg-card/80 p-2.5 sm:p-4 my-2 mx-1 hover:bg-card transition-colors">
+    <figure
+      onClick={onClick}
+      className="relative w-36 sm:w-56 md:w-48 lg:w-56 cursor-pointer overflow-hidden rounded-xl border border-border/50 bg-card/80 p-2.5 sm:p-4 my-2 mx-1 hover:bg-card hover:border-blue-500/40 transition-colors"
+    >
       <div className="flex flex-row items-start gap-2">
         <Image
           src={image}
@@ -126,6 +130,7 @@ function TestimonialCard({ name, role, text, image, linkedin }: { name: string; 
             href={linkedin}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
             className="hidden sm:inline-flex mt-1.5 w-fit items-center gap-1 text-[10px] text-blue-500 hover:text-blue-400 transition-colors"
             aria-label={`LinkedIn de ${name}`}
           >
@@ -134,14 +139,115 @@ function TestimonialCard({ name, role, text, image, linkedin }: { name: string; 
           </a>
         </div>
       </div>
-      <blockquote className="mt-2 text-xs sm:text-sm text-foreground/70 leading-relaxed">
+      <blockquote className="mt-2 text-xs sm:text-sm text-foreground/70 leading-relaxed line-clamp-5 sm:line-clamp-6">
         &ldquo;{text}&rdquo;
       </blockquote>
+      <span className="mt-1.5 inline-block text-[10px] sm:text-xs text-blue-500 font-medium">Ler mais →</span>
     </figure>
   );
 }
 
+function TestimonialModal({
+  testimonial,
+  onClose,
+  onNext,
+  onPrev,
+}: {
+  testimonial: typeof testimonials[number];
+  onClose: () => void;
+  onNext: () => void;
+  onPrev: () => void;
+}) {
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200"
+      onClick={onClose}
+    >
+      <div
+        className="relative w-full max-w-lg rounded-2xl border border-border/50 bg-background p-6 sm:p-8 shadow-2xl animate-in zoom-in-95 duration-200"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Close button */}
+        <button
+          onClick={onClose}
+          className="absolute top-4 right-4 p-1.5 rounded-lg hover:bg-muted transition-colors text-foreground/60 hover:text-foreground"
+          aria-label="Fechar"
+        >
+          <X className="w-5 h-5" />
+        </button>
+
+        {/* Header */}
+        <div className="flex items-center gap-4 mb-5">
+          <Image
+            src={testimonial.image}
+            alt={testimonial.name}
+            width={56}
+            height={56}
+            className="w-14 h-14 rounded-full object-cover border-2 border-blue-500/30"
+          />
+          <div>
+            <h3 className="font-semibold text-lg leading-tight">{testimonial.name}</h3>
+            <p className="text-sm text-foreground/50 mt-0.5">{testimonial.role}</p>
+            <a
+              href={testimonial.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex mt-1 items-center gap-1 text-xs text-blue-500 hover:text-blue-400 transition-colors"
+            >
+              <LinkedinIcon className="w-3.5 h-3.5" />
+              Ver LinkedIn
+            </a>
+          </div>
+        </div>
+
+        {/* Text */}
+        <blockquote className="text-sm sm:text-base text-foreground/80 leading-relaxed max-h-[40vh] overflow-y-auto pr-2 scrollbar-thin">
+          &ldquo;{testimonial.text}&rdquo;
+        </blockquote>
+
+        {/* Navigation */}
+        <div className="flex items-center justify-between mt-6 pt-4 border-t border-border/50">
+          <button
+            onClick={onPrev}
+            className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm text-foreground/70 hover:text-foreground hover:bg-muted transition-colors"
+          >
+            <ChevronLeft className="w-4 h-4" />
+            Anterior
+          </button>
+          <button
+            onClick={onNext}
+            className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm text-foreground/70 hover:text-foreground hover:bg-muted transition-colors"
+          >
+            Próximo
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function About() {
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+
+  const openTestimonial = useCallback((index: number) => {
+    setSelectedIndex(index);
+    document.body.style.overflow = "hidden";
+  }, []);
+
+  const closeModal = useCallback(() => {
+    setSelectedIndex(null);
+    document.body.style.overflow = "";
+  }, []);
+
+  const goNext = useCallback(() => {
+    setSelectedIndex((prev) => (prev !== null ? (prev + 1) % testimonials.length : null));
+  }, []);
+
+  const goPrev = useCallback(() => {
+    setSelectedIndex((prev) => (prev !== null ? (prev - 1 + testimonials.length) % testimonials.length : null));
+  }, []);
+
   return (
     <section id="about" className="relative py-20 px-4 overflow-hidden">
       <div className="absolute top-1/2 left-0 w-[300px] h-[300px] bg-blue-500/5 rounded-full blur-3xl" />
@@ -208,13 +314,13 @@ export function About() {
           {/* Testimonials - right column */}
           <div className="relative md:col-span-2 lg:col-span-2 flex h-[500px] md:h-[600px] lg:h-[900px] w-auto flex-row items-center justify-center overflow-hidden rounded-2xl">
             <Marquee pauseOnHover vertical className="[--duration:25s]">
-              {testimonials.slice(0, Math.ceil(testimonials.length / 2)).map((t) => (
-                <TestimonialCard key={t.name} {...t} />
+              {testimonials.slice(0, Math.ceil(testimonials.length / 2)).map((t, i) => (
+                <TestimonialCard key={t.name} {...t} onClick={() => openTestimonial(i)} />
               ))}
             </Marquee>
             <Marquee reverse pauseOnHover vertical className="[--duration:20s]">
-              {testimonials.slice(Math.ceil(testimonials.length / 2)).map((t) => (
-                <TestimonialCard key={t.name} {...t} />
+              {testimonials.slice(Math.ceil(testimonials.length / 2)).map((t, i) => (
+                <TestimonialCard key={t.name} {...t} onClick={() => openTestimonial(Math.ceil(testimonials.length / 2) + i)} />
               ))}
             </Marquee>
             <div className="pointer-events-none absolute inset-x-0 top-0 h-1/4 bg-gradient-to-b from-background to-transparent" />
@@ -222,6 +328,16 @@ export function About() {
           </div>
         </div>
       </div>
+
+      {/* Modal */}
+      {selectedIndex !== null && (
+        <TestimonialModal
+          testimonial={testimonials[selectedIndex]}
+          onClose={closeModal}
+          onNext={goNext}
+          onPrev={goPrev}
+        />
+      )}
     </section>
   );
 }

@@ -13,6 +13,7 @@ const links = [
 
 export function Hero() {
   const [cvOpen, setCvOpen] = useState(false);
+  const [cvPreview, setCvPreview] = useState<string | null>(null);
   const cvRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -78,26 +79,20 @@ export function Hero() {
 
               {cvOpen && (
                 <div className="absolute bottom-full mb-2 sm:bottom-auto sm:top-full sm:mt-2 left-0 right-0 sm:right-auto sm:min-w-[170px] rounded-xl border border-border/50 bg-card/95 backdrop-blur-md shadow-2xl shadow-blue-500/10 overflow-hidden z-50">
-                  <a
-                    href="/cv-pt.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center sm:justify-start gap-3 px-4 py-3.5 text-sm font-medium hover:bg-blue-500/10 transition-colors border-b border-border/30"
-                    onClick={() => setCvOpen(false)}
+                  <button
+                    onClick={() => { setCvOpen(false); setCvPreview("/cv-pt.pdf"); }}
+                    className="w-full flex items-center justify-center sm:justify-start gap-3 px-4 py-3.5 text-sm font-medium hover:bg-blue-500/10 transition-colors border-b border-border/30"
                   >
                     <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-400">PT</span>
                     <span>Português</span>
-                  </a>
-                  <a
-                    href="/cv-en.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center sm:justify-start gap-3 px-4 py-3.5 text-sm font-medium hover:bg-blue-500/10 transition-colors"
-                    onClick={() => setCvOpen(false)}
+                  </button>
+                  <button
+                    onClick={() => { setCvOpen(false); setCvPreview("/cv-en.pdf"); }}
+                    className="w-full flex items-center justify-center sm:justify-start gap-3 px-4 py-3.5 text-sm font-medium hover:bg-blue-500/10 transition-colors"
                   >
                     <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-400">EN</span>
                     <span>English</span>
-                  </a>
+                  </button>
                 </div>
               )}
             </div>
@@ -194,6 +189,53 @@ export function Hero() {
           <div className="w-1 h-2 rounded-full bg-foreground/30" />
         </div>
       </div>
+
+      {/* CV Preview Modal */}
+      {cvPreview && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
+          <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={() => setCvPreview(null)} />
+          <div className="relative w-full max-w-4xl h-[85vh] rounded-2xl border border-border/50 bg-card overflow-hidden shadow-2xl flex flex-col">
+            {/* Header */}
+            <div className="flex items-center justify-between px-5 py-3 border-b border-border/50 bg-card/95 backdrop-blur-sm shrink-0">
+              <span className="text-sm font-medium text-foreground/70">
+                {cvPreview.includes("pt") ? "Currículo — Português" : "Resume — English"}
+              </span>
+              <div className="flex items-center gap-2">
+                <a
+                  href={cvPreview}
+                  download
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-lg text-sm font-medium hover:opacity-90 transition-opacity"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  Baixar
+                </a>
+                <button
+                  onClick={() => setCvPreview(null)}
+                  className="p-2 rounded-lg hover:bg-foreground/10 transition-colors"
+                  aria-label="Fechar"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            {/* PDF Viewer */}
+            <div className="flex-1 bg-muted">
+              <iframe
+                src={cvPreview}
+                className="w-full h-full"
+                title="Visualização do currículo"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   )
 }
