@@ -1,20 +1,22 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "motion/react";
-import { Code2, Play } from "lucide-react";
+import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
+import { ExternalLink, Lock } from "lucide-react";
 import { FlickeringGrid } from "./ui/flickering-grid";
 import { DetectionBox } from "./ui/detection-box";
 import { SectionHeading } from "./SectionHeading";
+import { GithubIcon } from "./icons";
 import { useAchievements, UnlockOnView } from "./achievements/AchievementsProvider";
-import { projects, type ProjectAccent } from "@/data/projects";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { projects, type Project, type ProjectAccent } from "@/data/projects";
 
-const accent: Record<ProjectAccent, { text: string; border: string; bg: string; button: string }> = {
-  blue: { text: "text-blue-500 dark:text-blue-400", border: "border-blue-500", bg: "bg-blue-500/10", button: "bg-blue-500 hover:bg-blue-400" },
-  orange: { text: "text-orange-500 dark:text-orange-400", border: "border-orange-500", bg: "bg-orange-500/10", button: "bg-orange-500 hover:bg-orange-400" },
-  green: { text: "text-green-500 dark:text-green-400", border: "border-green-500", bg: "bg-green-500/10", button: "bg-green-600 hover:bg-green-500" },
-  purple: { text: "text-purple-500 dark:text-purple-400", border: "border-purple-500", bg: "bg-purple-500/10", button: "bg-purple-600 hover:bg-purple-500" },
+const accent: Record<ProjectAccent, { shell: string; label: string; text: string; button: string }> = {
+  blue: { shell: "from-blue-600 to-blue-800", label: "bg-blue-500", text: "text-blue-500 dark:text-blue-400", button: "bg-blue-500 hover:bg-blue-400" },
+  orange: { shell: "from-orange-500 to-orange-700", label: "bg-orange-500", text: "text-orange-500 dark:text-orange-400", button: "bg-orange-500 hover:bg-orange-400" },
+  green: { shell: "from-green-600 to-green-800", label: "bg-green-500", text: "text-green-500 dark:text-green-400", button: "bg-green-600 hover:bg-green-500" },
+  purple: { shell: "from-purple-600 to-violet-800", label: "bg-purple-500", text: "text-purple-500 dark:text-purple-400", button: "bg-purple-600 hover:bg-purple-500" },
 };
 
 const CONFIDENCE = [0.97, 0.94, 0.99, 0.96];
@@ -23,41 +25,135 @@ const CONFIDENCE = [0.97, 0.94, 0.99, 0.96];
 const toLabel = (title: string) =>
   title.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
 
-const level = (i: number) => `1-${i + 1}`;
+/** Topo do cartucho, com os sulcos de "pegada". */
+function CartridgeGrip({ className }: { className: string }) {
+  return (
+    <div aria-hidden="true" className={`flex h-5 items-center justify-center gap-1.5 rounded-t-2xl bg-gradient-to-b ${className}`}>
+      {Array.from({ length: 7 }, (_, i) => (
+        <span key={i} className="h-2.5 w-1 rounded-full bg-black/25" />
+      ))}
+    </div>
+  );
+}
 
-/** Projetos apresentados como a tela de "seleção de fase" de um videogame. */
-export function Projects() {
-  const [selected, setSelected] = useState(0);
-  const [visited, setVisited] = useState<Set<number>>(() => new Set([0]));
-  const tabsRef = useRef<(HTMLButtonElement | null)[]>([]);
+/** Inclina o card levemente seguindo o mouse (desligado com prefers-reduced-motion). */
+function useTilt() {
+  const ref = useRef<HTMLElement>(null);
+  const reduced = useReducedMotion();
+  const x = useMotionValue(0.5);
+  const y = useMotionValue(0.5);
+  const rotateX = useSpring(useTransform(y, [0, 1], [6, -6]), { stiffness: 200, damping: 20 });
+  const rotateY = useSpring(useTransform(x, [0, 1], [-6, 6]), { stiffness: 200, damping: 20 });
+
+  const onMouseMove = (e: React.MouseEvent) => {
+    if (reduced || !ref.current) return;
+    const r = ref.current.getBoundingClientRect();
+    x.set((e.clientX - r.left) / r.width);
+    y.set((e.clientY - r.top) / r.height);
+  };
+  const onMouseLeave = () => {
+    x.set(0.5);
+    y.set(0.5);
+  };
+
+  return { ref, style: reduced ? undefined : { rotateX, rotateY, transformPerspective: 900 }, onMouseMove, onMouseLeave };
+}
+
+function ProjectCartridge({ project, index }: { project: Project; index: number }) {
+  const s = accent[project.accent];
+  const tilt = useTilt();
   const { unlock } = useAchievements();
 
-  const select = (i: number, focus = false) => {
-    setSelected(i);
-    setVisited((prev) => new Set(prev).add(i));
-    if (focus) tabsRef.current[i]?.focus();
-  };
+  return (
+    <motion.article
+      ref={tilt.ref}
+      style={tilt.style}
+      onMouseMove={tilt.onMouseMove}
+      onMouseLeave={tilt.onMouseLeave}
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.5, delay: index * 0.1 }}
+      className="group flex flex-col rounded-2xl shadow-xl shadow-black/30 transition-shadow hover:shadow-2xl"
+    >
+      <CartridgeGrip className={s.shell} />
 
-  useEffect(() => {
-    if (visited.size === projects.length) unlock("jogadora");
-  }, [visited, unlock]);
+      <div className={`flex flex-1 flex-col rounded-b-2xl bg-gradient-to-b ${s.shell} px-3 pb-3`}>
+        {/* "Etiqueta" do cartucho */}
+        <div className="flex flex-1 flex-col overflow-hidden rounded-lg bg-card">
+          <DetectionBox label={toLabel(project.title)} confidence={CONFIDENCE[index % CONFIDENCE.length]} show="hover" inset={20}>
+            <div className="relative aspect-[4/3] overflow-hidden bg-black">
+              <Image
+                src={project.image}
+                alt={`Captura de tela do projeto ${project.title}`}
+                fill
+                sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <span className={`absolute left-2 bottom-2 rounded px-1.5 py-1 font-pixel text-[8px] text-white ${s.label}`}>
+                FASE 1-{index + 1}
+              </span>
+            </div>
+          </DetectionBox>
 
-  const onKeyDown = (e: React.KeyboardEvent) => {
-    const last = projects.length - 1;
-    const next =
-      e.key === "ArrowDown" || e.key === "ArrowRight" ? (selected === last ? 0 : selected + 1)
-      : e.key === "ArrowUp" || e.key === "ArrowLeft" ? (selected === 0 ? last : selected - 1)
-      : e.key === "Home" ? 0
-      : e.key === "End" ? last
-      : null;
-    if (next === null) return;
-    e.preventDefault();
-    select(next, true);
-  };
+          <div className="flex flex-1 flex-col p-4">
+            <h3 className={`text-lg font-bold ${s.text}`}>{project.title}</h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-foreground/70">{project.description}</p>
 
-  const project = projects[selected];
-  const styles = accent[project.accent];
+            <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Tecnologias">
+              {project.tags.map((tag) => (
+                <li key={tag} className="rounded-md border border-border/60 bg-background/60 px-2 py-0.5 text-[11px] font-medium text-foreground/80">
+                  {tag}
+                </li>
+              ))}
+            </ul>
 
+            <div className="mt-auto flex flex-wrap gap-2 pt-4">
+              {project.site && (
+                <a
+                  href={project.site}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => unlock("jogadora")}
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium text-white transition-colors ${s.button}`}
+                >
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                  Ver projeto
+                </a>
+              )}
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => unlock("jogadora")}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-border/60 bg-background px-3.5 py-2 text-sm font-medium transition-colors hover:bg-foreground hover:text-background"
+              >
+                <GithubIcon size={16} />
+                Código
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </motion.article>
+  );
+}
+
+function LockedCartridge({ className = "" }: { className?: string }) {
+  return (
+    <div className={`flex flex-col ${className} rounded-2xl border-2 border-dashed border-border/60 text-foreground/40`}>
+      <div aria-hidden="true" className="h-5" />
+      <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 pb-8 text-center min-h-[280px]">
+        <Lock className="h-8 w-8" aria-hidden="true" />
+        <p className="font-pixel text-[10px]">FASE 1-{projects.length + 1}</p>
+        <p className="font-semibold text-foreground/60">Em breve...</p>
+        <p className="text-sm">O próximo projeto já está em desenvolvimento.</p>
+      </div>
+    </div>
+  );
+}
+
+export function Projects() {
   return (
     <section id="projects" className="relative py-20 md:py-28 px-4 overflow-hidden scroll-mt-16">
       <FlickeringGrid squareSize={4} gridGap={6} flickerChance={0.15} color="rgb(59, 130, 246)" maxOpacity={0.12} />
@@ -67,146 +163,17 @@ export function Projects() {
         <SectionHeading
           title="Meus"
           highlight="Projetos"
-          description="Escolha uma fase. Dá pra navegar com as setas do teclado."
+          description="Coisas que construí para explorar tecnologias e resolver problemas reais."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-          {/* Lista de fases */}
-          <div
-            role="tablist"
-            aria-label="Projetos"
-            aria-orientation="vertical"
-            onKeyDown={onKeyDown}
-            className="lg:col-span-2 flex lg:flex-col gap-3 overflow-x-auto pb-2 lg:pb-0 -mx-4 px-4 lg:mx-0 lg:px-0 snap-x scroll-px-4"
-          >
-            {projects.map((p, i) => {
-              const active = i === selected;
-              const s = accent[p.accent];
-              return (
-                <button
-                  key={p.title}
-                  ref={(el) => { tabsRef.current[i] = el; }}
-                  role="tab"
-                  id={`project-tab-${i}`}
-                  aria-selected={active}
-                  aria-controls="project-panel"
-                  tabIndex={active ? 0 : -1}
-                  onClick={() => select(i)}
-                  className={`group relative shrink-0 snap-start w-60 lg:w-full text-left border-2 px-4 py-3 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-detect ${
-                    active
-                      ? `${s.border} ${s.bg} shadow-[4px_4px_0_0_currentColor] ${s.text} lg:translate-x-2`
-                      : "border-border/60 bg-card/60 hover:border-foreground/30 hover:lg:translate-x-1"
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <span className={`font-pixel text-[10px] ${active ? s.text : "text-foreground/50"}`}>FASE {level(i)}</span>
-                    {visited.has(i) ? (
-                      <span className="font-pixel text-[8px] text-detect" aria-label="visitada">★</span>
-                    ) : (
-                      <span className="font-pixel text-[8px] text-foreground/30" aria-label="não visitada">☆</span>
-                    )}
-                  </div>
-                  <p className="mt-1.5 flex items-center gap-2 font-semibold text-foreground">
-                    <span className={`font-pixel text-[10px] ${active ? `${s.text} animate-blink` : "opacity-0"}`} aria-hidden="true">▶</span>
-                    {p.title}
-                  </p>
-                  <p className="mt-1 pl-5 text-xs text-foreground/50 truncate">{p.tags.slice(0, 3).join(" · ")}</p>
-                </button>
-              );
-            })}
-
-            {/* Próxima fase: espaço para o próximo projeto */}
-            <div
-              aria-disabled="true"
-              className="shrink-0 snap-start w-60 lg:w-full border-2 border-dashed border-border/50 px-4 py-3 text-foreground/40 select-none"
-            >
-              <div className="flex items-center justify-between">
-                <span className="font-pixel text-[10px]">FASE {level(projects.length)}</span>
-                <span aria-hidden="true">🔒</span>
-              </div>
-              <p className="mt-1.5 pl-5 font-semibold">Em breve...</p>
-              <p className="mt-1 pl-5 text-xs">Próximo projeto em desenvolvimento</p>
-            </div>
-
-            <p className="hidden lg:block mt-2 font-pixel text-[9px] leading-relaxed text-foreground/40">
-              {visited.size}/{projects.length} FASES EXPLORADAS
-            </p>
-          </div>
-
-          {/* Tela da fase selecionada */}
-          <div
-            id="project-panel"
-            role="tabpanel"
-            aria-labelledby={`project-tab-${selected}`}
-            className="lg:col-span-3 border-2 border-border/60 bg-card/70 backdrop-blur-sm p-3 sm:p-4 shadow-[6px_6px_0_0_rgba(0,0,0,0.35)]"
-          >
-            {/* HUD */}
-            <div className="flex items-center justify-between font-pixel text-[9px] sm:text-[10px] text-foreground/60 pb-3">
-              <span>FASE {level(selected)}</span>
-              <span className={styles.text}>{project.title.toUpperCase()}</span>
-            </div>
-
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={project.title}
-                initial={{ opacity: 0, x: 16 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -16 }}
-                transition={{ duration: 0.2 }}
-              >
-                {/* "Monitor" com a captura de tela */}
-                <DetectionBox label={toLabel(project.title)} confidence={CONFIDENCE[selected % CONFIDENCE.length]} inset={10}>
-                  <div className="relative aspect-video overflow-hidden border-2 border-neutral-800 bg-black">
-                    <Image
-                      src={project.image}
-                      alt={`Captura de tela do projeto ${project.title}`}
-                      fill
-                      sizes="(min-width: 1024px) 640px, 100vw"
-                      className="object-cover"
-                      priority={selected === 0}
-                    />
-                    <div aria-hidden="true" className="crt-scanlines absolute inset-0" />
-                  </div>
-                </DetectionBox>
-
-                <p className="mt-4 text-sm leading-relaxed text-foreground/75">{project.description}</p>
-
-                <div className="mt-4">
-                  <p className="font-pixel text-[9px] text-foreground/50 mb-2">ITENS</p>
-                  <ul className="flex flex-wrap gap-2" aria-label="Tecnologias">
-                    {project.tags.map((tag) => (
-                      <li key={tag} className="border border-border/70 bg-background/60 px-2.5 py-1 text-xs font-medium">
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="mt-5 flex flex-wrap gap-3">
-                  {project.site && (
-                    <a
-                      href={project.site}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`inline-flex items-center gap-2 px-5 py-2.5 font-pixel text-[10px] text-white shadow-[3px_3px_0_0_rgba(0,0,0,0.5)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-colors ${styles.button}`}
-                    >
-                      <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
-                      JOGAR
-                    </a>
-                  )}
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 border-2 border-foreground/80 bg-background font-pixel text-[10px] shadow-[3px_3px_0_0_rgba(0,0,0,0.5)] hover:bg-foreground hover:text-background active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-colors"
-                  >
-                    <Code2 className="w-4 h-4" aria-hidden="true" />
-                    CODIGO
-                  </a>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          {projects.map((project, i) => (
+            <ProjectCartridge key={project.title} project={project} index={i} />
+          ))}
+          {/* Só aparece quando preenche um buraco na grade */}
+          <LockedCartridge
+            className={`${projects.length % 2 === 0 ? "sm:hidden lg:flex" : ""} ${projects.length % 3 === 0 ? "lg:hidden" : ""}`}
+          />
         </div>
       </div>
     </section>
