@@ -1,10 +1,8 @@
 "use client"
 
 import React, { useEffect, useRef, useState } from "react"
-import { Pause, Play } from "lucide-react"
 import { renderToString } from "react-dom/server"
 
-import { Button } from "@/components/ui/button"
 
 interface Icon {
   x: number
@@ -18,7 +16,6 @@ interface Icon {
 interface IconCloudProps {
   icons?: React.ReactNode[]
   images?: string[]
-  showControl?: boolean
 }
 
 function easeOutCubic(t: number): number {
@@ -28,7 +25,6 @@ function easeOutCubic(t: number): number {
 export function IconCloud({
   icons,
   images,
-  showControl = true,
 }: IconCloudProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [iconPositions, setIconPositions] = useState<Icon[]>([])
@@ -386,20 +382,8 @@ export function IconCloud({
         onMouseUp={handleMouseUp}
         onMouseLeave={handleMouseUp}
         className="rounded-lg w-full h-auto max-w-[300px]"
-        aria-label="Interactive 3D Icon Cloud"
-        role="img"
+        aria-hidden="true"
       />
-      {showControl && (
-        <Button
-          variant="outline"
-          size="icon"
-          onClick={() => setIsPaused(!isPaused)}
-          aria-label={isPaused ? "Play Animation" : "Pause Animation"}
-          className="absolute top-2 right-2"
-        >
-          {isPaused ? <Play size={16} /> : <Pause size={16} />}
-        </Button>
-      )}
     </div>
   )
 }

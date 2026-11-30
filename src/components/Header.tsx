@@ -2,14 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { AnimatedThemeToggler } from "./ui/animated-theme-toggler";
-
-const navItems = [
-  { label: "Início", href: "#hero" },
-  { label: "Projetos", href: "#projects" },
-  { label: "Skills", href: "#skills" },
-  { label: "Sobre", href: "#about" },
-  { label: "Contato", href: "#contact" },
-];
+import { navItems } from "@/data/site";
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -17,9 +10,18 @@ export function Header() {
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // Fecha o menu mobile com Esc
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMobileOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileOpen]);
 
   return (
     <header
@@ -28,7 +30,7 @@ export function Header() {
       }`}
     >
       <nav className="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-        <a href="#hero" className="font-bold text-lg">
+        <a href="#hero" className="font-bold text-lg" aria-label="Maria Julia Felix — voltar ao início">
           <span className="gradient-text">MARIAJULIAFELIX</span>
           <span className="text-muted-foreground font-normal">.dev</span>
         </a>
@@ -53,7 +55,8 @@ export function Header() {
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             className="md:hidden p-2 rounded-lg hover:bg-card transition"
-            aria-label="Abrir menu de navegação"
+            aria-label={mobileOpen ? "Fechar menu de navegação" : "Abrir menu de navegação"}
+            aria-controls="mobile-menu"
             aria-expanded={mobileOpen}
           >
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -69,6 +72,8 @@ export function Header() {
 
       {/* Mobile menu */}
       <div
+        id="mobile-menu"
+        aria-hidden={!mobileOpen}
         className={`md:hidden fixed inset-0 top-[65px] z-40 transition-all duration-300 ${
           mobileOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
@@ -91,6 +96,7 @@ export function Header() {
                 <a
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
+                  tabIndex={mobileOpen ? 0 : -1}
                   className="flex items-center gap-3 py-3.5 px-4 rounded-xl text-base font-medium text-muted-foreground hover:text-foreground hover:bg-blue-500/10 transition-all duration-200"
                   style={{ transitionDelay: mobileOpen ? `${i * 50}ms` : "0ms" }}
                 >
