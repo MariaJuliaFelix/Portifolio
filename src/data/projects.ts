@@ -9,6 +9,8 @@ export type Project = {
   github: string;
   /** Link do projeto publicado. Deixe vazio se não houver deploy. */
   site?: string;
+  /** Link do post sobre o projeto no LinkedIn. */
+  linkedin?: string;
   image: string;
   accent: ProjectAccent;
 };
@@ -44,3 +46,19 @@ export const projects: Project[] = [
     accent: "blue",
   },
 ];
+
+export type LockedProject = {
+  /** Nome que aparece no cartucho. Use "???" para manter segredo. */
+  title: string;
+  /** Dica curta do que vem por aí. */
+  hint: string;
+  /** Tecnologias já reveladas (opcional). */
+  tags?: string[];
+};
+
+/** Projeto em desenvolvimento: aparece como uma fase bloqueada. Remova (null) quando não houver. */
+export const lockedProject: LockedProject | null = {
+  title: "???",
+  hint: "Projeto em desenvolvimento. Esta fase ainda não foi desbloqueada.",
+  tags: ["IA", "???"],
+};
