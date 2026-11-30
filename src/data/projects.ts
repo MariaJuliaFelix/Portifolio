@@ -44,3 +44,19 @@ export const projects: Project[] = [
     accent: "blue",
   },
 ];
+
+export type LockedProject = {
+  /** Nome que aparece no cartucho. Use "???" para manter segredo. */
+  title: string;
+  /** Dica curta do que vem por aí. */
+  hint: string;
+  /** Tecnologias já reveladas (opcional). */
+  tags?: string[];
+};
+
+/** Projeto em desenvolvimento: aparece como uma fase bloqueada. Remova (null) quando não houver. */
+export const lockedProject: LockedProject | null = {
+  title: "???",
+  hint: "Projeto em desenvolvimento. Esta fase ainda não foi desbloqueada.",
+  tags: ["IA", "???"],
+};

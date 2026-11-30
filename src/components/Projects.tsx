@@ -1,8 +1,8 @@
 "use client"
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
+import { AnimatePresence, motion, useAnimationControls, useMotionValue, useSpring, useTransform } from "motion/react";
 import { ExternalLink, Lock } from "lucide-react";
 import { FlickeringGrid } from "./ui/flickering-grid";
 import { DetectionBox } from "./ui/detection-box";
@@ -10,7 +10,7 @@ import { SectionHeading } from "./SectionHeading";
 import { GithubIcon } from "./icons";
 import { useAchievements, UnlockOnView } from "./achievements/AchievementsProvider";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { projects, type Project, type ProjectAccent } from "@/data/projects";
+import { lockedProject, projects, type LockedProject, type Project, type ProjectAccent } from "@/data/projects";
 
 const accent: Record<ProjectAccent, { shell: string; label: string; text: string; button: string }> = {
   blue: { shell: "from-blue-600 to-blue-800", label: "bg-blue-500", text: "text-blue-500 dark:text-blue-400", button: "bg-blue-500 hover:bg-blue-400" },
@@ -139,17 +139,96 @@ function ProjectCartridge({ project, index }: { project: Project; index: number 
   );
 }
 
-function LockedCartridge({ className = "" }: { className?: string }) {
+/** Fase bloqueada: cartucho cinza de um projeto em desenvolvimento. Ao clicar, treme e avisa. */
+function LockedCartridge({ project, level }: { project: LockedProject; level: number }) {
+  const controls = useAnimationControls();
+  const reduced = useReducedMotion();
+  const [message, setMessage] = useState(false);
+  const { unlock } = useAchievements();
+
+  const tryOpen = () => {
+    unlock("curioso");
+    setMessage(true);
+    if (!reduced) controls.start({ x: [0, -8, 8, -6, 6, -3, 3, 0], transition: { duration: 0.45 } });
+    setTimeout(() => setMessage(false), 2500);
+  };
+
   return (
-    <div className={`flex flex-col ${className} rounded-2xl border-2 border-dashed border-border/60 text-foreground/40`}>
-      <div aria-hidden="true" className="h-5" />
-      <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 pb-8 text-center min-h-[280px]">
-        <Lock className="h-8 w-8" aria-hidden="true" />
-        <p className="font-pixel text-[10px]">FASE 1-{projects.length + 1}</p>
-        <p className="font-semibold text-foreground/60">Em breve...</p>
-        <p className="text-sm">O próximo projeto já está em desenvolvimento.</p>
-      </div>
-    </div>
+    <motion.article
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.5, delay: level * 0.1 }}
+      className="flex flex-col"
+    >
+      <motion.button
+        type="button"
+        animate={controls}
+        onClick={tryOpen}
+        aria-label={`Fase ${level + 1} bloqueada: ${project.hint}`}
+        className="group flex flex-1 flex-col rounded-2xl text-left shadow-xl shadow-black/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-detect"
+      >
+        <CartridgeGrip className="from-zinc-500 to-zinc-700" />
+
+        <div className="flex flex-1 flex-col rounded-b-2xl bg-gradient-to-b from-zinc-500 to-zinc-700 px-3 pb-3">
+          <div className="flex flex-1 flex-col overflow-hidden rounded-lg bg-card">
+            {/* "Tela" sem sinal: chuvisco + cadeado */}
+            <div className="relative aspect-[4/3] overflow-hidden bg-neutral-900">
+              <div aria-hidden="true" className="tv-static absolute inset-0 opacity-30" />
+              <div aria-hidden="true" className="crt-scanlines absolute inset-0" />
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
+                <div className="flex h-14 w-14 items-center justify-center rounded-xl border-2 border-zinc-500 bg-black/60 transition-transform group-hover:scale-110">
+                  <Lock className="h-7 w-7 text-zinc-300" aria-hidden="true" />
+                </div>
+                <p className="font-pixel text-[9px] text-zinc-300">FASE BLOQUEADA</p>
+              </div>
+              <span className="absolute left-2 bottom-2 rounded bg-zinc-600 px-1.5 py-1 font-pixel text-[8px] text-white">
+                FASE 1-{level + 1}
+              </span>
+              <AnimatePresence>
+                {message && (
+                  <motion.p
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    role="status"
+                    className="absolute inset-x-3 top-3 border-2 border-detect bg-black/90 px-2 py-1.5 text-center font-pixel text-[8px] leading-relaxed text-detect"
+                  >
+                    FASE AINDA BLOQUEADA!<br />VOLTE EM BREVE
+                  </motion.p>
+                )}
+              </AnimatePresence>
+            </div>
+
+            <div className="flex flex-1 flex-col p-4">
+              <h3 className="text-lg font-bold text-foreground/50 tracking-widest">{project.title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-foreground/50">{project.hint}</p>
+
+              {project.tags && (
+                <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Tecnologias">
+                  {project.tags.map((tag) => (
+                    <li key={tag} className="rounded-md border border-dashed border-border/60 px-2 py-0.5 text-[11px] font-medium text-foreground/50">
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {/* Barra de "carregando" */}
+              <div className="mt-auto pt-4">
+                <div className="flex items-center justify-between font-pixel text-[8px] text-foreground/40">
+                  <span>EM DESENVOLVIMENTO</span>
+                  <span className="animate-blink">_</span>
+                </div>
+                <div className="mt-2 h-3 border-2 border-zinc-600 p-0.5">
+                  <div className="loading-bar h-full bg-zinc-500" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </motion.button>
+    </motion.article>
   );
 }
 
@@ -166,14 +245,11 @@ export function Projects() {
           description="Coisas que construí para explorar tecnologias e resolver problemas reais."
         />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div className={`grid grid-cols-1 sm:grid-cols-2 gap-6 ${projects.length + (lockedProject ? 1 : 0) === 4 ? "xl:grid-cols-4" : "lg:grid-cols-3"}`}>
           {projects.map((project, i) => (
             <ProjectCartridge key={project.title} project={project} index={i} />
           ))}
-          {/* Só aparece quando preenche um buraco na grade */}
-          <LockedCartridge
-            className={`${projects.length % 2 === 0 ? "sm:hidden lg:flex" : ""} ${projects.length % 3 === 0 ? "lg:hidden" : ""}`}
-          />
+          {lockedProject && <LockedCartridge project={lockedProject} level={projects.length} />}
         </div>
       </div>
     </section>
