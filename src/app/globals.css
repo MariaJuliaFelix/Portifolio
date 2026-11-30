@@ -24,6 +24,7 @@
     --input: 210 15% 85%;
     --ring: 210 100% 50%;
     --radius: 0.75rem;
+    --detect: 22 163 74;
   }
 
   .dark {
@@ -46,6 +47,7 @@
     --border: 220 15% 16%;
     --input: 220 15% 16%;
     --ring: 200 100% 55%;
+    --detect: 74 222 128;
   }
 }
 
@@ -174,6 +176,15 @@
   border-radius: 9999px;
 }
 
+/* Caixa de detecção (visão computacional) */
+@keyframes detect-scan {
+  0% { top: -2rem; }
+  100% { top: 100%; }
+}
+.detect-scan {
+  animation: detect-scan 3s linear infinite;
+}
+
 /* Respeita quem prefere menos movimento */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -183,7 +194,11 @@
   .animate-marquee-vertical,
   .animate-orbit,
   .animate-bounce,
-  .animate-pulse {
+  .animate-pulse,
+  .detect-scan {
     animation: none !important;
+  }
+  .detect-scan {
+    display: none;
   }
 }

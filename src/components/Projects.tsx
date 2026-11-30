@@ -4,6 +4,7 @@ import { ContainerScroll } from "./ui/container-scroll-animation";
 import { FlickeringGrid } from "./ui/flickering-grid";
 import { SectionHeading } from "./SectionHeading";
 import { GithubIcon } from "./icons";
+import { DetectionBox } from "./ui/detection-box";
 import { projects, type Project, type ProjectAccent } from "@/data/projects";
 
 const accentStyles: Record<ProjectAccent, { tag: string; border: string; title: string; button: string; bg: string }> = {
@@ -37,13 +38,18 @@ const accentStyles: Record<ProjectAccent, { tag: string; border: string; title: 
   },
 };
 
-function ProjectContent({ project }: { project: Project }) {
+/** "Plate Detection" -> "plate_detection" */
+const toLabel = (title: string) =>
+  title.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+
+function ProjectContent({ project, confidence }: { project: Project; confidence: number }) {
   const styles = accentStyles[project.accent];
 
   return (
     <article className={`h-full w-full bg-gradient-to-br to-transparent p-4 md:p-6 ${styles.bg}`}>
       <div className="h-full w-full flex flex-col md:flex-row gap-6 items-stretch">
-        <div className={`group/img relative aspect-video md:aspect-auto md:flex-1 rounded-xl overflow-hidden border-2 bg-background/30 ${styles.border}`}>
+        <DetectionBox label={toLabel(project.title)} confidence={confidence} show="hover" inset={14} className="group aspect-video md:aspect-auto md:flex-1">
+        <div className={`group/img relative h-full w-full rounded-xl overflow-hidden border-2 bg-background/30 ${styles.border}`}>
           <Image
             src={project.image}
             alt={`Captura de tela do projeto ${project.title}`}
@@ -52,6 +58,7 @@ function ProjectContent({ project }: { project: Project }) {
             className="object-cover transition-transform duration-500 group-hover/img:scale-105"
           />
         </div>
+        </DetectionBox>
 
         <div className="md:flex-1 flex flex-col justify-center gap-4 p-2">
           <div>
@@ -109,9 +116,9 @@ export function Projects() {
         />
 
         <div className="space-y-6 md:space-y-10">
-          {projects.map((project) => (
+          {projects.map((project, i) => (
             <ContainerScroll key={project.title}>
-              <ProjectContent project={project} />
+              <ProjectContent project={project} confidence={[0.97, 0.94, 0.99, 0.96][i % 4]} />
             </ContainerScroll>
           ))}
         </div>

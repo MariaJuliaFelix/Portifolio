@@ -3,10 +3,14 @@
 import { useState, useEffect } from "react";
 import { AnimatedThemeToggler } from "./ui/animated-theme-toggler";
 import { navItems } from "@/data/site";
+import { FestiveToggle } from "./festive/FestiveToggle";
+import { SantaHat } from "./festive/SantaHat";
+import { useFestive } from "./festive/FestiveProvider";
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { enabled: festive } = useFestive();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -50,7 +54,11 @@ export function Header() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <AnimatedThemeToggler variant="star" />
+          <FestiveToggle />
+          <div className="relative">
+            <AnimatedThemeToggler variant="star" />
+            {festive && <SantaHat className="pointer-events-none absolute -top-2 -right-1 w-5 rotate-12" />}
+          </div>
           {/* Mobile toggle */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}

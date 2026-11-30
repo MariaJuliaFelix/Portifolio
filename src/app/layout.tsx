@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "@/data/site";
+import { FestiveProvider } from "@/components/festive/FestiveProvider";
+import { PixelSnow } from "@/components/festive/PixelSnow";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -41,7 +43,12 @@ export default function RootLayout({
           })();
         `}} />
       </head>
-      <body className={`${inter.className} antialiased`}>{children}</body>
+      <body className={`${inter.className} antialiased`}>
+        <FestiveProvider>
+          {children}
+          <PixelSnow />
+        </FestiveProvider>
+      </body>
     </html>
   );
 }
