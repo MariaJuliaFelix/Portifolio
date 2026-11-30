@@ -12,11 +12,11 @@ import { useAchievements, UnlockOnView } from "./achievements/AchievementsProvid
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { lockedProject, projects, type LockedProject, type Project, type ProjectAccent } from "@/data/projects";
 
-const accent: Record<ProjectAccent, { shell: string; label: string; text: string; button: string }> = {
-  blue: { shell: "from-blue-600 to-blue-800", label: "bg-blue-500", text: "text-blue-500 dark:text-blue-400", button: "bg-blue-500 hover:bg-blue-400" },
-  orange: { shell: "from-orange-500 to-orange-700", label: "bg-orange-500", text: "text-orange-500 dark:text-orange-400", button: "bg-orange-500 hover:bg-orange-400" },
-  green: { shell: "from-green-600 to-green-800", label: "bg-green-500", text: "text-green-500 dark:text-green-400", button: "bg-green-600 hover:bg-green-500" },
-  purple: { shell: "from-purple-600 to-violet-800", label: "bg-purple-500", text: "text-purple-500 dark:text-purple-400", button: "bg-purple-600 hover:bg-purple-500" },
+const accent: Record<ProjectAccent, { rgb: string; label: string; text: string; button: string }> = {
+  blue: { rgb: "59 130 246", label: "bg-blue-500", text: "text-blue-500 dark:text-blue-400", button: "bg-blue-500 hover:bg-blue-400" },
+  orange: { rgb: "249 115 22", label: "bg-orange-500", text: "text-orange-500 dark:text-orange-400", button: "bg-orange-500 hover:bg-orange-400" },
+  green: { rgb: "34 197 94", label: "bg-green-500", text: "text-green-500 dark:text-green-400", button: "bg-green-600 hover:bg-green-500" },
+  purple: { rgb: "168 85 247", label: "bg-purple-500", text: "text-purple-500 dark:text-purple-400", button: "bg-purple-600 hover:bg-purple-500" },
 };
 
 const CONFIDENCE = [0.97, 0.94, 0.99, 0.96];
@@ -25,13 +25,22 @@ const CONFIDENCE = [0.97, 0.94, 0.99, 0.96];
 const toLabel = (title: string) =>
   title.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
 
-/** Topo do cartucho, com os sulcos de "pegada". */
-function CartridgeGrip({ className }: { className: string }) {
+/**
+ * Moldura de interface de game: cantos chanfrados, contorno fino na cor do projeto,
+ * marcações de HUD nos cantos e brilho neon ao passar o mouse.
+ */
+function HudFrame({ rgb, dashed = false, children }: { rgb: string; dashed?: boolean; children: React.ReactNode }) {
   return (
-    <div aria-hidden="true" className={`flex h-5 items-center justify-center gap-1.5 rounded-t-2xl bg-gradient-to-b ${className}`}>
-      {Array.from({ length: 7 }, (_, i) => (
-        <span key={i} className="h-2.5 w-1 rounded-full bg-black/25" />
-      ))}
+    <div
+      className="hud-frame relative flex flex-1 flex-col transition-[filter] duration-300"
+      style={{ "--accent": rgb } as React.CSSProperties}
+    >
+      {/* Contorno: camada de 1px atrás do conteúdo, com o mesmo recorte */}
+      <div className={`hud-clip hud-border absolute inset-0 ${dashed ? "opacity-40" : ""}`} aria-hidden="true" />
+      <div className="hud-clip relative m-px flex flex-1 flex-col overflow-hidden bg-card">{children}</div>
+      {/* Marcações de HUD */}
+      <span aria-hidden="true" className="hud-tick right-8 -top-px" />
+      <span aria-hidden="true" className="hud-tick left-8 -bottom-px" />
     </div>
   );
 }
@@ -74,13 +83,10 @@ function ProjectCartridge({ project, index }: { project: Project; index: number 
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="group flex flex-col rounded-2xl shadow-xl shadow-black/30 transition-shadow hover:shadow-2xl"
+      className="group flex flex-col"
     >
-      <CartridgeGrip className={s.shell} />
-
-      <div className={`flex flex-1 flex-col rounded-b-2xl bg-gradient-to-b ${s.shell} px-3 pb-3 md:px-4 md:pb-4`}>
-        {/* "Etiqueta" do cartucho */}
-        <div className="flex flex-1 flex-col overflow-hidden rounded-lg bg-card">
+      <HudFrame rgb={s.rgb}>
+        <div className="flex flex-1 flex-col">
           <DetectionBox label={toLabel(project.title)} confidence={CONFIDENCE[index % CONFIDENCE.length]} show="hover" inset={20}>
             <div className="relative aspect-video overflow-hidden bg-black">
               <Image
@@ -90,7 +96,7 @@ function ProjectCartridge({ project, index }: { project: Project; index: number 
                 sizes="(min-width: 1152px) 560px, (min-width: 768px) 50vw, 100vw"
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
-              <span className={`absolute left-2 bottom-2 rounded px-1.5 py-1 font-pixel text-[8px] text-white ${s.label}`}>
+              <span className={`hud-tag absolute left-0 bottom-0 px-2.5 py-1.5 font-pixel text-[8px] text-white ${s.label}`}>
                 FASE 1-{index + 1}
               </span>
             </div>
@@ -147,7 +153,7 @@ function ProjectCartridge({ project, index }: { project: Project; index: number 
             </div>
           </div>
         </div>
-      </div>
+      </HudFrame>
     </motion.article>
   );
 }
@@ -179,12 +185,10 @@ function LockedCartridge({ project, level }: { project: LockedProject; level: nu
         animate={controls}
         onClick={tryOpen}
         aria-label={`Fase ${level + 1} bloqueada: ${project.hint}`}
-        className="group flex flex-1 flex-col rounded-2xl text-left shadow-xl shadow-black/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-detect"
+        className="group flex flex-1 flex-col text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-detect"
       >
-        <CartridgeGrip className="from-zinc-500 to-zinc-700" />
-
-        <div className="flex flex-1 flex-col rounded-b-2xl bg-gradient-to-b from-zinc-500 to-zinc-700 px-3 pb-3 md:px-4 md:pb-4">
-          <div className="flex flex-1 flex-col overflow-hidden rounded-lg bg-card">
+        <HudFrame rgb="161 161 170" dashed>
+          <div className="flex flex-1 flex-col">
             {/* "Tela" sem sinal: chuvisco + cadeado */}
             <div className="relative aspect-video overflow-hidden bg-neutral-900">
               <div aria-hidden="true" className="tv-static absolute inset-0 opacity-30" />
@@ -195,7 +199,7 @@ function LockedCartridge({ project, level }: { project: LockedProject; level: nu
                 </div>
                 <p className="font-pixel text-[9px] text-zinc-300">FASE BLOQUEADA</p>
               </div>
-              <span className="absolute left-2 bottom-2 rounded bg-zinc-600 px-1.5 py-1 font-pixel text-[8px] text-white">
+              <span className="hud-tag absolute left-0 bottom-0 bg-zinc-600 px-2.5 py-1.5 font-pixel text-[8px] text-white">
                 FASE 1-{level + 1}
               </span>
               <AnimatePresence>
@@ -239,7 +243,7 @@ function LockedCartridge({ project, level }: { project: LockedProject; level: nu
               </div>
             </div>
           </div>
-        </div>
+        </HudFrame>
       </motion.button>
     </motion.article>
   );
