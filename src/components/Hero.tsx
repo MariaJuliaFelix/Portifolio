@@ -10,6 +10,12 @@ import { GithubIcon, LinkedinIcon } from "./icons";
 import { ResumeModal } from "./ResumeModal";
 import { resumes, social, type Resume } from "@/data/site";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { DetectionBox } from "./ui/detection-box";
+import { useFestive } from "./festive/FestiveProvider";
+import { launchFireworks } from "./festive/fireworks";
+import { PixelTree } from "./festive/PixelTree";
+import { useAchievements } from "./achievements/AchievementsProvider";
+import { daysUntilNewYear, newYear } from "@/lib/season";
 
 const links = [
   { Icon: GithubIcon, label: "GitHub", href: social.github, gradient: "from-gray-700 to-gray-900 dark:from-gray-600 dark:to-gray-800" },
@@ -26,6 +32,20 @@ const terminalLines: { text: string; className: string }[] = [
   { text: "  Futura Cientista da Comp.", className: "text-cyan-400" },
   { text: " ", className: "text-neutral-500" },
 ];
+
+function festiveLines(): { text: string; className: string }[] {
+  const now = new Date();
+  const year = newYear(now);
+  const days = daysUntilNewYear(now);
+  return [
+    { text: `→ git commit -m "feliz ${year}"`, className: "text-yellow-300" },
+    {
+      text: days > 0 ? `  faltam ${days} ${days === 1 ? "dia" : "dias"} para ${year}` : `  🎆 ${year} chegou!`,
+      className: "text-red-400",
+    },
+    { text: " ", className: "text-neutral-500" },
+  ];
+}
 
 const canvasProps = {
   src: "/maju.png",
@@ -53,6 +73,15 @@ export function Hero() {
   const cvRef = useRef<HTMLDivElement>(null);
   const isLarge = useMediaQuery("(min-width: 1024px)");
   const closePreview = useCallback(() => setCvPreview(null), []);
+  const { enabled: festive } = useFestive();
+  const lines = festive ? [...terminalLines, ...festiveLines()] : terminalLines;
+
+  const { unlock } = useAchievements();
+  const celebrate = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    launchFireworks(rect.left + rect.width / 2, rect.top);
+    unlock("fogos");
+  };
 
   useEffect(() => {
     if (!cvOpen) return;
@@ -78,13 +107,28 @@ export function Hero() {
       <div className="relative flex flex-col md:flex-row items-center max-w-6xl mx-auto w-full gap-12 lg:gap-16">
         {/* Left content */}
         <FadeIn className="z-10 flex-1 md:flex-[1.15] w-full" direction="up" duration={0.8}>
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-green-500/40 bg-green-500/10 mb-6 shadow-sm shadow-green-500/10">
-            <span className="w-2.5 h-2.5 rounded-full bg-green-600 animate-pulse shadow-lg shadow-green-400/50" />
-            <span className="text-sm font-medium text-green-600 dark:text-green-400">Transformando desafios em código!</span>
-          </div>
+          {festive ? (
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-red-500/40 bg-red-500/10 mb-6 shadow-sm shadow-red-500/10">
+              <PixelTree className="w-4 h-5" />
+              <span className="text-sm font-medium text-red-600 dark:text-red-400">Boas festas e um {newYear()} cheio de código!</span>
+            </div>
+          ) : (
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-green-500/40 bg-green-500/10 mb-6 shadow-sm shadow-green-500/10">
+              <span className="w-2.5 h-2.5 rounded-full bg-green-600 animate-pulse shadow-lg shadow-green-400/50" />
+              <span className="text-sm font-medium text-green-600 dark:text-green-400">Transformando desafios em código!</span>
+            </div>
+          )}
 
           <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.1]" aria-label="Hello World! Eu sou a Maria Felix">
-            <span className="block" aria-hidden="true"><HyperText text="Hello World!" duration={1000} /></span>
+            <span className="block" aria-hidden="true">
+              {festive ? (
+                <button type="button" tabIndex={-1} onClick={celebrate} className="cursor-pointer" title="Clique para soltar fogos 🎆">
+                  <HyperText text="Hello World!" duration={1000} />
+                </button>
+              ) : (
+                <HyperText text="Hello World!" duration={1000} />
+              )}
+            </span>
             <span className="block gradient-text glow-text" aria-hidden="true">Eu sou a Maria Felix</span>
           </h1>
 
@@ -144,9 +188,9 @@ export function Hero() {
         <FadeIn className="flex-1 w-full flex justify-center md:justify-end relative z-10" direction="right" delay={0.3} duration={0.8}>
           <div className="relative sm:pr-28 lg:pr-36">
             <div className="w-[300px] sm:w-[320px] lg:w-[400px]">
-              <Terminal className="border-blue-500/20 shadow-2xl shadow-blue-500/5">
+              <Terminal key={festive ? "festive" : "default"} className="border-blue-500/20 shadow-2xl shadow-blue-500/5">
                 <TypingAnimation className="text-green-400">{`maria@dev:~$`}</TypingAnimation>
-                {terminalLines.map((line, i) => (
+                {lines.map((line, i) => (
                   <AnimatedSpan key={i} className={line.className}>{line.text}</AnimatedSpan>
                 ))}
                 <TypingAnimation className="text-green-400">{`→ Prazer em te conhecer! `}</TypingAnimation>
@@ -154,14 +198,16 @@ export function Hero() {
             </div>
 
             {/* Foto sobreposta ao terminal; fica dentro da coluna para não ser cortada */}
-            <div className="absolute -top-14 right-0 lg:-top-20 rounded-2xl overflow-hidden border-2 border-zinc-800/30 bg-zinc-600/50 shadow-2xl shadow-black/40 hidden sm:block">
-              <PixelatedCanvas
-                key={isLarge ? "lg" : "sm"}
-                {...canvasProps}
-                width={isLarge ? 240 : 170}
-                height={isLarge ? 340 : 240}
-              />
-            </div>
+            <DetectionBox label="maria_julia" confidence={0.99} className="absolute -top-14 right-0 lg:-top-20 hidden sm:block" inset={-6}>
+              <div className="rounded-2xl overflow-hidden border-2 border-zinc-800/30 bg-zinc-600/50 shadow-2xl shadow-black/40">
+                <PixelatedCanvas
+                  key={isLarge ? "lg" : "sm"}
+                  {...canvasProps}
+                  width={isLarge ? 240 : 170}
+                  height={isLarge ? 340 : 240}
+                />
+              </div>
+            </DetectionBox>
           </div>
         </FadeIn>
       </div>

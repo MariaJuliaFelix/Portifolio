@@ -3,6 +3,8 @@
 import { useState, useEffect } from "react";
 import { AnimatedThemeToggler } from "./ui/animated-theme-toggler";
 import { navItems } from "@/data/site";
+import { FestiveToggle } from "./festive/FestiveToggle";
+import { ChristmasLights } from "./festive/ChristmasLights";
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -50,6 +52,7 @@ export function Header() {
         </ul>
 
         <div className="flex items-center gap-2">
+          <FestiveToggle />
           <AnimatedThemeToggler variant="star" />
           {/* Mobile toggle */}
           <button
@@ -69,6 +72,7 @@ export function Header() {
           </button>
         </div>
       </nav>
+      <ChristmasLights />
 
       {/* Mobile menu */}
       <div

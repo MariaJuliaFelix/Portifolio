@@ -24,6 +24,7 @@
     --input: 210 15% 85%;
     --ring: 210 100% 50%;
     --radius: 0.75rem;
+    --detect: 22 163 74;
   }
 
   .dark {
@@ -46,6 +47,7 @@
     --border: 220 15% 16%;
     --input: 220 15% 16%;
     --ring: 200 100% 55%;
+    --detect: 74 222 128;
   }
 }
 
@@ -174,6 +176,41 @@
   border-radius: 9999px;
 }
 
+/* Caixa de detecção (visão computacional) */
+@keyframes detect-scan {
+  0% { top: -2rem; }
+  100% { top: 100%; }
+}
+.detect-scan {
+  animation: detect-scan 3s linear infinite;
+}
+
+/* Pisca-pisca de Natal */
+@keyframes xmas-blink {
+  0%, 45% { opacity: 1; filter: drop-shadow(0 0 4px currentColor); }
+  50%, 95% { opacity: 0.35; filter: none; }
+  100% { opacity: 1; filter: drop-shadow(0 0 4px currentColor); }
+}
+.xmas-bulb {
+  animation: xmas-blink 1.6s steps(1, end) infinite;
+}
+.xmas-bulb-alt {
+  animation-delay: -0.8s;
+}
+
+/* Botões e cursores "gamer" piscando */
+@keyframes blink {
+  50% { opacity: 0; }
+}
+.animate-blink {
+  animation: blink 1s steps(1, end) infinite;
+}
+
+/* Linhas de varredura de monitor CRT */
+.crt-scanlines {
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px);
+}
+
 /* Respeita quem prefere menos movimento */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -183,7 +220,13 @@
   .animate-marquee-vertical,
   .animate-orbit,
   .animate-bounce,
-  .animate-pulse {
+  .animate-pulse,
+  .animate-blink,
+  .xmas-bulb,
+  .detect-scan {
     animation: none !important;
+  }
+  .detect-scan {
+    display: none;
   }
 }

@@ -6,6 +6,7 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Marquee } from "./ui/marquee";
 import { LinkedinIcon } from "./icons";
 import { testimonials, type Testimonial } from "@/data/testimonials";
+import { useAchievements } from "./achievements/AchievementsProvider";
 
 function TestimonialCard({ testimonial, onOpen }: { testimonial: Testimonial; onOpen: () => void }) {
   const { name, relation, organization, image, linkedin, text } = testimonial;
@@ -127,6 +128,10 @@ const columns = [
 
 export function Testimonials({ className }: { className?: string }) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const { unlock } = useAchievements();
+  useEffect(() => {
+    if (selectedIndex !== null) unlock("depoimento");
+  }, [selectedIndex, unlock]);
 
   const close = useCallback(() => setSelectedIndex(null), []);
   const goNext = useCallback(() => setSelectedIndex((i) => (i === null ? null : (i + 1) % testimonials.length)), []);
