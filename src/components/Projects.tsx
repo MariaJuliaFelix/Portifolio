@@ -42,8 +42,8 @@ function useTilt() {
   const reduced = useReducedMotion();
   const x = useMotionValue(0.5);
   const y = useMotionValue(0.5);
-  const rotateX = useSpring(useTransform(y, [0, 1], [6, -6]), { stiffness: 200, damping: 20 });
-  const rotateY = useSpring(useTransform(x, [0, 1], [-6, 6]), { stiffness: 200, damping: 20 });
+  const rotateX = useSpring(useTransform(y, [0, 1], [3, -3]), { stiffness: 200, damping: 20 });
+  const rotateY = useSpring(useTransform(x, [0, 1], [-3, 3]), { stiffness: 200, damping: 20 });
 
   const onMouseMove = (e: React.MouseEvent) => {
     if (reduced || !ref.current) return;
@@ -78,16 +78,16 @@ function ProjectCartridge({ project, index }: { project: Project; index: number 
     >
       <CartridgeGrip className={s.shell} />
 
-      <div className={`flex flex-1 flex-col rounded-b-2xl bg-gradient-to-b ${s.shell} px-3 pb-3`}>
+      <div className={`flex flex-1 flex-col rounded-b-2xl bg-gradient-to-b ${s.shell} px-3 pb-3 md:px-4 md:pb-4`}>
         {/* "Etiqueta" do cartucho */}
         <div className="flex flex-1 flex-col overflow-hidden rounded-lg bg-card">
           <DetectionBox label={toLabel(project.title)} confidence={CONFIDENCE[index % CONFIDENCE.length]} show="hover" inset={20}>
-            <div className="relative aspect-[4/3] overflow-hidden bg-black">
+            <div className="relative aspect-video overflow-hidden bg-black">
               <Image
                 src={project.image}
                 alt={`Captura de tela do projeto ${project.title}`}
                 fill
-                sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+                sizes="(min-width: 1152px) 560px, (min-width: 768px) 50vw, 100vw"
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <span className={`absolute left-2 bottom-2 rounded px-1.5 py-1 font-pixel text-[8px] text-white ${s.label}`}>
@@ -96,26 +96,26 @@ function ProjectCartridge({ project, index }: { project: Project; index: number 
             </div>
           </DetectionBox>
 
-          <div className="flex flex-1 flex-col p-4">
-            <h3 className={`text-lg font-bold ${s.text}`}>{project.title}</h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-foreground/70">{project.description}</p>
+          <div className="flex flex-1 flex-col p-5 md:p-6">
+            <h3 className={`text-xl md:text-2xl font-bold ${s.text}`}>{project.title}</h3>
+            <p className="mt-2 text-sm md:text-[15px] leading-relaxed text-foreground/70">{project.description}</p>
 
-            <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Tecnologias">
+            <ul className="mt-4 flex flex-wrap gap-2" aria-label="Tecnologias">
               {project.tags.map((tag) => (
-                <li key={tag} className="rounded-md border border-border/60 bg-background/60 px-2 py-0.5 text-[11px] font-medium text-foreground/80">
+                <li key={tag} className="rounded-md border border-border/60 bg-background/60 px-2.5 py-1 text-xs font-medium text-foreground/80">
                   {tag}
                 </li>
               ))}
             </ul>
 
-            <div className="mt-auto flex flex-wrap gap-2 pt-4">
+            <div className="mt-auto grid grid-flow-col auto-cols-fr gap-2 pt-5">
               {project.site && (
                 <a
                   href={project.site}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => unlock("jogadora")}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium text-white transition-colors ${s.button}`}
+                  className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2.5 text-sm font-medium text-white transition-colors ${s.button}`}
                 >
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
                   Ver projeto
@@ -126,7 +126,7 @@ function ProjectCartridge({ project, index }: { project: Project; index: number 
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => unlock("jogadora")}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-border/60 bg-background px-3.5 py-2 text-sm font-medium transition-colors hover:bg-foreground hover:text-background"
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-border/60 bg-background px-3 py-2.5 text-sm font-medium transition-colors hover:bg-foreground hover:text-background"
               >
                 <GithubIcon size={16} />
                 Código
@@ -138,7 +138,7 @@ function ProjectCartridge({ project, index }: { project: Project; index: number 
                   rel="noopener noreferrer"
                   onClick={() => unlock("jogadora")}
                   aria-label={`Post sobre ${project.title} no LinkedIn`}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-border/60 bg-background px-3.5 py-2 text-sm font-medium transition-colors hover:border-[#0A66C2] hover:bg-[#0A66C2] hover:text-white"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-border/60 bg-background px-3 py-2.5 text-sm font-medium transition-colors hover:border-[#0A66C2] hover:bg-[#0A66C2] hover:text-white"
                 >
                   <LinkedinIcon size={16} />
                   Post
@@ -183,15 +183,15 @@ function LockedCartridge({ project, level }: { project: LockedProject; level: nu
       >
         <CartridgeGrip className="from-zinc-500 to-zinc-700" />
 
-        <div className="flex flex-1 flex-col rounded-b-2xl bg-gradient-to-b from-zinc-500 to-zinc-700 px-3 pb-3">
+        <div className="flex flex-1 flex-col rounded-b-2xl bg-gradient-to-b from-zinc-500 to-zinc-700 px-3 pb-3 md:px-4 md:pb-4">
           <div className="flex flex-1 flex-col overflow-hidden rounded-lg bg-card">
             {/* "Tela" sem sinal: chuvisco + cadeado */}
-            <div className="relative aspect-[4/3] overflow-hidden bg-neutral-900">
+            <div className="relative aspect-video overflow-hidden bg-neutral-900">
               <div aria-hidden="true" className="tv-static absolute inset-0 opacity-30" />
               <div aria-hidden="true" className="crt-scanlines absolute inset-0" />
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
-                <div className="flex h-14 w-14 items-center justify-center rounded-xl border-2 border-zinc-500 bg-black/60 transition-transform group-hover:scale-110">
-                  <Lock className="h-7 w-7 text-zinc-300" aria-hidden="true" />
+                <div className="flex h-16 w-16 items-center justify-center rounded-xl border-2 border-zinc-500 bg-black/60 transition-transform group-hover:scale-110">
+                  <Lock className="h-8 w-8 text-zinc-300" aria-hidden="true" />
                 </div>
                 <p className="font-pixel text-[9px] text-zinc-300">FASE BLOQUEADA</p>
               </div>
@@ -213,14 +213,14 @@ function LockedCartridge({ project, level }: { project: LockedProject; level: nu
               </AnimatePresence>
             </div>
 
-            <div className="flex flex-1 flex-col p-4">
-              <h3 className="text-lg font-bold text-foreground/50 tracking-widest">{project.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-foreground/50">{project.hint}</p>
+            <div className="flex flex-1 flex-col p-5 md:p-6">
+              <h3 className="text-xl md:text-2xl font-bold text-foreground/50 tracking-widest">{project.title}</h3>
+              <p className="mt-2 text-sm md:text-[15px] leading-relaxed text-foreground/50">{project.hint}</p>
 
               {project.tags && (
-                <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Tecnologias">
+                <ul className="mt-4 flex flex-wrap gap-2" aria-label="Tecnologias">
                   {project.tags.map((tag) => (
-                    <li key={tag} className="rounded-md border border-dashed border-border/60 px-2 py-0.5 text-[11px] font-medium text-foreground/50">
+                    <li key={tag} className="rounded-md border border-dashed border-border/60 px-2.5 py-1 text-xs font-medium text-foreground/50">
                       {tag}
                     </li>
                   ))}
@@ -258,7 +258,7 @@ export function Projects() {
           description="Coisas que construí para explorar tecnologias e resolver problemas reais."
         />
 
-        <div className={`grid grid-cols-1 sm:grid-cols-2 gap-6 ${projects.length + (lockedProject ? 1 : 0) === 4 ? "xl:grid-cols-4" : "lg:grid-cols-3"}`}>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {projects.map((project, i) => (
             <ProjectCartridge key={project.title} project={project} index={i} />
           ))}
