@@ -1,0 +1,24 @@
+export const SITE_URL = "https://portifolio-dusky-chi-39.vercel.app";
+
+export const social = {
+  email: "mariajuliaf160@gmail.com",
+  github: "https://github.com/MariaJuliaFelix",
+  linkedin: "https://www.linkedin.com/in/maria-julia-felix",
+} as const;
+
+/** Mesma ordem em que as seções aparecem na página. */
+export const navItems = [
+  { label: "Início", href: "#hero" },
+  { label: "Sobre", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Projetos", href: "#projects" },
+  { label: "Contato", href: "#contact" },
+] as const;
+
+/** Arquivos ficam em /public. */
+export const resumes = [
+  { lang: "PT", label: "Português", title: "Currículo — Português", href: "/cv-pt.pdf" },
+  { lang: "EN", label: "English", title: "Resume — English", href: "/cv-en.pdf" },
+] as const;
+
+export type Resume = (typeof resumes)[number];

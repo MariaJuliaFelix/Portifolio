@@ -1,12 +1,24 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { SITE_URL } from "@/data/site";
 
 const inter = Inter({ subsets: ["latin"] });
 
+const description = "Portfólio de Maria Julia Felix — Desenvolvedora Full-Stack e IA.";
+
 export const metadata: Metadata = {
-  title: "Maria Julia Felix",
-  description: "Portfólio de Maria Julia Felix — Desenvolvedora Full-Stack e IA.",
+  metadataBase: new URL(SITE_URL),
+  title: "Maria Julia Felix | Desenvolvedora Full-Stack & IA",
+  description,
+  openGraph: {
+    title: "Maria Julia Felix | Desenvolvedora Full-Stack & IA",
+    description,
+    url: SITE_URL,
+    locale: "pt_BR",
+    type: "website",
+    images: ["/projects/portifolio.png"],
+  },
   keywords: ["desenvolvedora", "full-stack", "inteligência artificial", "react", "next.js", "python", "yolo", "opencv", "maria julia felix"],
 };
 

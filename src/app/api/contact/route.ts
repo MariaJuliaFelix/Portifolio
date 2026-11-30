@@ -1,33 +1,81 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
+const LIMITS = { name: 100, email: 200, message: 5000 };
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** Evita que o conteúdo do formulário injete HTML no e-mail. */
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function badRequest(error: string) {
+  return NextResponse.json({ error }, { status: 400 });
+}
+
 export async function POST(req: Request) {
+  let body: unknown;
   try {
-    const { name, email, message } = await req.json();
+    body = await req.json();
+  } catch {
+    return badRequest("Requisição inválida.");
+  }
 
-    if (!name || !email || !message) {
-      return NextResponse.json({ error: "Todos os campos são obrigatórios." }, { status: 400 });
-    }
+  const { name, email, message, website } = (body ?? {}) as Record<string, unknown>;
 
+  // Honeypot: campo invisível que só bots preenchem. Finge sucesso e descarta.
+  if (typeof website === "string" && website.trim() !== "") {
+    return NextResponse.json({ success: true });
+  }
+
+  if (typeof name !== "string" || typeof email !== "string" || typeof message !== "string") {
+    return badRequest("Todos os campos são obrigatórios.");
+  }
+
+  const fields = { name: name.trim(), email: email.trim(), message: message.trim() };
+
+  if (!fields.name || !fields.email || !fields.message) {
+    return badRequest("Todos os campos são obrigatórios.");
+  }
+  if (fields.name.length > LIMITS.name || fields.email.length > LIMITS.email || fields.message.length > LIMITS.message) {
+    return badRequest("Algum campo passou do tamanho máximo.");
+  }
+  if (!EMAIL_RE.test(fields.email)) {
+    return badRequest("E-mail inválido.");
+  }
+
+  const { EMAIL_USER, EMAIL_PASS } = process.env;
+  if (!EMAIL_USER || !EMAIL_PASS) {
+    console.error("EMAIL_USER/EMAIL_PASS não configurados.");
+    return NextResponse.json({ error: "Envio de mensagens indisponível no momento." }, { status: 500 });
+  }
+
+  try {
     const transporter = nodemailer.createTransport({
       service: "gmail",
-      auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS,
-      },
+      auth: { user: EMAIL_USER, pass: EMAIL_PASS },
     });
 
+    // Remove quebras de linha do nome para não quebrar cabeçalhos do e-mail
+    const safeHeaderName = fields.name.replace(/[\r\n"<>]/g, " ");
+
     await transporter.sendMail({
-      from: `"Portfólio - ${name}" <${process.env.EMAIL_USER}>`,
-      to: process.env.EMAIL_USER,
-      replyTo: email,
-      subject: `Contato via Portfólio - ${name}`,
+      from: `"Portfólio - ${safeHeaderName}" <${EMAIL_USER}>`,
+      to: EMAIL_USER,
+      replyTo: fields.email,
+      subject: `Contato via Portfólio - ${safeHeaderName}`,
+      text: `Nome: ${fields.name}\nE-mail: ${fields.email}\n\n${fields.message}`,
       html: `
         <h3>Nova mensagem do portfólio</h3>
-        <p><strong>Nome:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Nome:</strong> ${escapeHtml(fields.name)}</p>
+        <p><strong>E-mail:</strong> ${escapeHtml(fields.email)}</p>
         <p><strong>Mensagem:</strong></p>
-        <p>${message.replace(/\n/g, "<br>")}</p>
+        <p>${escapeHtml(fields.message).replace(/\n/g, "<br>")}</p>
       `,
     });
 
