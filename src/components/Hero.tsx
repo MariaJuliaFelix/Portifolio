@@ -13,6 +13,8 @@ import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { DetectionBox } from "./ui/detection-box";
 import { useFestive } from "./festive/FestiveProvider";
 import { launchFireworks } from "./festive/fireworks";
+import { PixelTree } from "./festive/PixelTree";
+import { useAchievements } from "./achievements/AchievementsProvider";
 import { daysUntilNewYear, newYear } from "@/lib/season";
 
 const links = [
@@ -74,9 +76,11 @@ export function Hero() {
   const { enabled: festive } = useFestive();
   const lines = festive ? [...terminalLines, ...festiveLines()] : terminalLines;
 
+  const { unlock } = useAchievements();
   const celebrate = (e: React.MouseEvent<HTMLButtonElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     launchFireworks(rect.left + rect.width / 2, rect.top);
+    unlock("fogos");
   };
 
   useEffect(() => {
@@ -103,10 +107,17 @@ export function Hero() {
       <div className="relative flex flex-col md:flex-row items-center max-w-6xl mx-auto w-full gap-12 lg:gap-16">
         {/* Left content */}
         <FadeIn className="z-10 flex-1 md:flex-[1.15] w-full" direction="up" duration={0.8}>
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-green-500/40 bg-green-500/10 mb-6 shadow-sm shadow-green-500/10">
-            <span className="w-2.5 h-2.5 rounded-full bg-green-600 animate-pulse shadow-lg shadow-green-400/50" />
-            <span className="text-sm font-medium text-green-600 dark:text-green-400">Transformando desafios em código!</span>
-          </div>
+          {festive ? (
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-red-500/40 bg-red-500/10 mb-6 shadow-sm shadow-red-500/10">
+              <PixelTree className="w-4 h-5" />
+              <span className="text-sm font-medium text-red-600 dark:text-red-400">Boas festas e um {newYear()} cheio de código!</span>
+            </div>
+          ) : (
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-green-500/40 bg-green-500/10 mb-6 shadow-sm shadow-green-500/10">
+              <span className="w-2.5 h-2.5 rounded-full bg-green-600 animate-pulse shadow-lg shadow-green-400/50" />
+              <span className="text-sm font-medium text-green-600 dark:text-green-400">Transformando desafios em código!</span>
+            </div>
+          )}
 
           <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.1]" aria-label="Hello World! Eu sou a Maria Felix">
             <span className="block" aria-hidden="true">

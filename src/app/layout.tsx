@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Press_Start_2P } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "@/data/site";
 import { FestiveProvider } from "@/components/festive/FestiveProvider";
 import { PixelSnow } from "@/components/festive/PixelSnow";
+import { AchievementsProvider } from "@/components/achievements/AchievementsProvider";
 
 const inter = Inter({ subsets: ["latin"] });
+/** Fonte pixel usada só em detalhes de interface (HUD, rótulos, conquistas). */
+const pixel = Press_Start_2P({ weight: "400", subsets: ["latin"], variable: "--font-pixel" });
 
 const description = "Portfólio de Maria Julia Felix — Desenvolvedora Full-Stack e IA.";
 
@@ -43,10 +46,12 @@ export default function RootLayout({
           })();
         `}} />
       </head>
-      <body className={`${inter.className} antialiased`}>
+      <body className={`${inter.className} ${pixel.variable} antialiased`}>
         <FestiveProvider>
-          {children}
-          <PixelSnow />
+          <AchievementsProvider>
+            {children}
+            <PixelSnow />
+          </AchievementsProvider>
         </FestiveProvider>
       </body>
     </html>

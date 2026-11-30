@@ -8,6 +8,9 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        pixel: ["var(--font-pixel)", "monospace"],
+      },
       colors: {
         /** Verde "bounding box" da assinatura de visão computacional */
         detect: "rgb(var(--detect) / <alpha-value>)",

@@ -185,6 +185,32 @@
   animation: detect-scan 3s linear infinite;
 }
 
+/* Pisca-pisca de Natal */
+@keyframes xmas-blink {
+  0%, 45% { opacity: 1; filter: drop-shadow(0 0 4px currentColor); }
+  50%, 95% { opacity: 0.35; filter: none; }
+  100% { opacity: 1; filter: drop-shadow(0 0 4px currentColor); }
+}
+.xmas-bulb {
+  animation: xmas-blink 1.6s steps(1, end) infinite;
+}
+.xmas-bulb-alt {
+  animation-delay: -0.8s;
+}
+
+/* Botões e cursores "gamer" piscando */
+@keyframes blink {
+  50% { opacity: 0; }
+}
+.animate-blink {
+  animation: blink 1s steps(1, end) infinite;
+}
+
+/* Linhas de varredura de monitor CRT */
+.crt-scanlines {
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px);
+}
+
 /* Respeita quem prefere menos movimento */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -195,6 +221,8 @@
   .animate-orbit,
   .animate-bounce,
   .animate-pulse,
+  .animate-blink,
+  .xmas-bulb,
   .detect-scan {
     animation: none !important;
   }
