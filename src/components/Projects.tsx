@@ -7,7 +7,7 @@ import { ExternalLink, Lock } from "lucide-react";
 import { FlickeringGrid } from "./ui/flickering-grid";
 import { DetectionBox } from "./ui/detection-box";
 import { SectionHeading } from "./SectionHeading";
-import { GithubIcon } from "./icons";
+import { GithubIcon, LinkedinIcon } from "./icons";
 import { useAchievements, UnlockOnView } from "./achievements/AchievementsProvider";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { lockedProject, projects, type LockedProject, type Project, type ProjectAccent } from "@/data/projects";
@@ -131,6 +131,19 @@ function ProjectCartridge({ project, index }: { project: Project; index: number 
                 <GithubIcon size={16} />
                 Código
               </a>
+              {project.linkedin && (
+                <a
+                  href={project.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => unlock("jogadora")}
+                  aria-label={`Post sobre ${project.title} no LinkedIn`}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-border/60 bg-background px-3.5 py-2 text-sm font-medium transition-colors hover:border-[#0A66C2] hover:bg-[#0A66C2] hover:text-white"
+                >
+                  <LinkedinIcon size={16} />
+                  Post
+                </a>
+              )}
             </div>
           </div>
         </div>

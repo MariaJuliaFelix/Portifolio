@@ -9,6 +9,8 @@ export type Project = {
   github: string;
   /** Link do projeto publicado. Deixe vazio se não houver deploy. */
   site?: string;
+  /** Link do post sobre o projeto no LinkedIn. */
+  linkedin?: string;
   image: string;
   accent: ProjectAccent;
 };
