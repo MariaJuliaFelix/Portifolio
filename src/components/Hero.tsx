@@ -19,17 +19,17 @@ import { daysUntilNewYear, newYear } from "@/lib/season";
 
 const links = [
   { Icon: GithubIcon, label: "GitHub", href: social.github, gradient: "from-gray-700 to-gray-900 dark:from-gray-600 dark:to-gray-800" },
-  { Icon: LinkedinIcon, label: "LinkedIn", href: social.linkedin, gradient: "from-blue-500 to-blue-700" },
+  { Icon: LinkedinIcon, label: "LinkedIn", href: social.linkedin, gradient: "from-brand-500 to-brand-700" },
 ];
 
 const terminalLines: { text: string; className: string }[] = [
-  { text: "→ whoami", className: "text-blue-400" },
+  { text: "→ whoami", className: "text-brand-400" },
   { text: "  Full-Stack Developer & AI", className: "text-neutral-200" },
   { text: " ", className: "text-neutral-500" },
-  { text: "→ Formação", className: "text-blue-400" },
-  { text: "  Téc. em Informática", className: "text-cyan-400" },
-  { text: "  Téc. em Dev de Sistemas", className: "text-cyan-400" },
-  { text: "  Futura Cientista da Comp.", className: "text-cyan-400" },
+  { text: "→ Formação", className: "text-brand-400" },
+  { text: "  Téc. em Informática", className: "text-brand2-400" },
+  { text: "  Téc. em Dev de Sistemas", className: "text-brand2-400" },
+  { text: "  Futura Cientista da Comp.", className: "text-brand2-400" },
   { text: " ", className: "text-neutral-500" },
 ];
 
@@ -98,11 +98,11 @@ export function Hero() {
   }, [cvOpen]);
 
   return (
-    <section id="hero" className="relative min-h-screen flex items-center justify-center px-4 pt-28 pb-20 md:py-0 overflow-hidden bg-gradient-to-br from-blue-950/40 via-background to-cyan-950/20">
+    <section id="hero" className="relative min-h-screen flex items-center justify-center px-4 pt-28 pb-20 md:py-0 overflow-hidden bg-gradient-to-br from-brand-950/40 via-background to-brand2-950/20">
       {/* Background blobs */}
-      <div aria-hidden="true" className="absolute top-1/4 -left-32 w-[500px] h-[500px] bg-blue-500/30 rounded-full blur-[100px]" />
-      <div aria-hidden="true" className="absolute bottom-1/4 -right-32 w-[400px] h-[400px] bg-cyan-500/25 rounded-full blur-[100px]" />
-      <div aria-hidden="true" className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[120px]" />
+      <div aria-hidden="true" className="absolute top-1/4 -left-32 w-[500px] h-[500px] bg-brand-500/30 rounded-full blur-[100px]" />
+      <div aria-hidden="true" className="absolute bottom-1/4 -right-32 w-[400px] h-[400px] bg-brand2-500/25 rounded-full blur-[100px]" />
+      <div aria-hidden="true" className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-600/10 rounded-full blur-[120px]" />
 
       <div className="relative flex flex-col md:flex-row items-center max-w-6xl mx-auto w-full gap-12 lg:gap-16">
         {/* Left content */}
@@ -143,7 +143,7 @@ export function Hero() {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative flex items-center justify-center gap-2.5 rounded-xl overflow-hidden transition-all duration-300 hover:scale-105 active:scale-95 px-5 py-3 hover:shadow-lg hover:shadow-blue-500/10"
+                className="group relative flex items-center justify-center gap-2.5 rounded-xl overflow-hidden transition-all duration-300 hover:scale-105 active:scale-95 px-5 py-3 hover:shadow-lg hover:shadow-brand-500/10"
               >
                 <div className={`absolute inset-0 bg-gradient-to-r ${gradient} opacity-10 group-hover:opacity-100 transition-opacity duration-300`} />
                 <div className="absolute inset-0 rounded-xl border border-border/50 group-hover:border-transparent transition-colors duration-300" />
@@ -158,7 +158,7 @@ export function Hero() {
                 onClick={() => setCvOpen((open) => !open)}
                 aria-haspopup="menu"
                 aria-expanded={cvOpen}
-                className="group relative w-full sm:w-auto flex items-center justify-center gap-2.5 rounded-xl overflow-hidden transition-all duration-300 hover:scale-105 active:scale-95 px-6 py-3 shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/30 bg-gradient-to-r from-cyan-500 to-blue-500"
+                className="group relative w-full sm:w-auto flex items-center justify-center gap-2.5 rounded-xl overflow-hidden transition-all duration-300 hover:scale-105 active:scale-95 px-6 py-3 shadow-lg shadow-brand-500/25 hover:shadow-xl hover:shadow-brand-500/30 bg-gradient-to-r from-brand2-500 to-brand-500"
               >
                 <FileText className="w-5 h-5 text-white" aria-hidden="true" />
                 <span className="font-medium text-white text-sm">Currículo</span>
@@ -166,15 +166,15 @@ export function Hero() {
               </button>
 
               {cvOpen && (
-                <div role="menu" className="absolute bottom-full mb-2 sm:bottom-auto sm:top-full sm:mt-2 left-0 right-0 sm:right-auto sm:min-w-[170px] rounded-xl border border-border/50 bg-card/95 backdrop-blur-md shadow-2xl shadow-blue-500/10 overflow-hidden z-50">
+                <div role="menu" className="absolute bottom-full mb-2 sm:bottom-auto sm:top-full sm:mt-2 left-0 right-0 sm:right-auto sm:min-w-[170px] rounded-xl border border-border/50 bg-card/95 backdrop-blur-md shadow-2xl shadow-brand-500/10 overflow-hidden z-50">
                   {resumes.map((resume) => (
                     <button
                       key={resume.lang}
                       role="menuitem"
                       onClick={() => { setCvOpen(false); setCvPreview(resume); }}
-                      className="w-full flex items-center justify-center sm:justify-start gap-3 px-4 py-3.5 text-sm font-medium hover:bg-blue-500/10 transition-colors border-b last:border-b-0 border-border/30"
+                      className="w-full flex items-center justify-center sm:justify-start gap-3 px-4 py-3.5 text-sm font-medium hover:bg-brand-500/10 transition-colors border-b last:border-b-0 border-border/30"
                     >
-                      <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-400">{resume.lang}</span>
+                      <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-brand-500/10 text-brand-400">{resume.lang}</span>
                       <span>{resume.label}</span>
                     </button>
                   ))}
@@ -188,7 +188,7 @@ export function Hero() {
         <FadeIn className="flex-1 w-full flex justify-center md:justify-end relative z-10" direction="right" delay={0.3} duration={0.8}>
           <div className="relative sm:pr-28 lg:pr-36">
             <div className="w-[300px] sm:w-[320px] lg:w-[400px]">
-              <Terminal key={festive ? "festive" : "default"} className="border-blue-500/20 shadow-2xl shadow-blue-500/5">
+              <Terminal key={festive ? "festive" : "default"} className="border-brand-500/20 shadow-2xl shadow-brand-500/5">
                 <TypingAnimation className="text-green-400">{`maria@dev:~$`}</TypingAnimation>
                 {lines.map((line, i) => (
                   <AnimatedSpan key={i} className={line.className}>{line.text}</AnimatedSpan>

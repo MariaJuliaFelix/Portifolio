@@ -7,20 +7,20 @@ type TimelineItem = { period: string; title: string; subtitle: string; descripti
 
 const timelineColors = {
   blue: {
-    card: "border-blue-500/20 from-blue-500/5 hover:border-blue-500/40",
-    iconBg: "bg-blue-500/10",
-    icon: "text-blue-500",
-    line: "border-blue-500/40",
-    dot: "bg-blue-500",
-    badge: "text-blue-500 dark:text-blue-400 bg-blue-500/10",
+    card: "border-brand-500/20 from-brand-500/5 hover:border-brand-500/40",
+    iconBg: "bg-brand-500/10",
+    icon: "text-brand-500",
+    line: "border-brand-500/40",
+    dot: "bg-brand-500",
+    badge: "text-brand-500 dark:text-brand-400 bg-brand-500/10",
   },
   cyan: {
-    card: "border-cyan-500/20 from-cyan-500/5 hover:border-cyan-500/40",
-    iconBg: "bg-cyan-500/10",
-    icon: "text-cyan-500",
-    line: "border-cyan-500/40",
-    dot: "bg-cyan-500",
-    badge: "text-cyan-500 dark:text-cyan-400 bg-cyan-500/10",
+    card: "border-brand2-500/20 from-brand2-500/5 hover:border-brand2-500/40",
+    iconBg: "bg-brand2-500/10",
+    icon: "text-brand2-500",
+    line: "border-brand2-500/40",
+    dot: "bg-brand2-500",
+    badge: "text-brand2-500 dark:text-brand2-400 bg-brand2-500/10",
   },
 } as const;
 
@@ -57,7 +57,7 @@ function TimelineCard({ title, icon: Icon, color, items }: {
 export function About() {
   return (
     <section id="about" className="relative py-20 md:py-28 px-4 overflow-hidden scroll-mt-16">
-      <div aria-hidden="true" className="absolute top-1/2 left-0 w-[300px] h-[300px] bg-blue-500/5 rounded-full blur-3xl" />
+      <div aria-hidden="true" className="absolute top-1/2 left-0 w-[300px] h-[300px] bg-brand-500/5 rounded-full blur-3xl" />
 
       <div className="max-w-6xl mx-auto relative">
         <SectionHeading

@@ -53,7 +53,7 @@ export const projects: Project[] = [
     github: "https://github.com/MariaJuliaFelix/Portifolio",
     site: SITE_URL,
     image: "/projects/portifolio.png",
-    accent: "blue",
+    accent: "pink",
   },
 ];
 

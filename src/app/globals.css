@@ -10,19 +10,19 @@
     --card-foreground: 220 20% 10%;
     --popover: 210 20% 95%;
     --popover-foreground: 220 20% 10%;
-    --primary: 210 100% 50%;
+    --primary: 350 89% 60%;
     --primary-foreground: 0 0% 100%;
     --secondary: 210 15% 90%;
     --secondary-foreground: 220 15% 20%;
     --muted: 210 12% 90%;
     --muted-foreground: 215 10% 40%;
-    --accent: 210 100% 50%;
+    --accent: 350 89% 60%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     --border: 210 15% 85%;
     --input: 210 15% 85%;
-    --ring: 210 100% 50%;
+    --ring: 350 89% 60%;
     --radius: 0.75rem;
     --detect: 22 163 74;
   }
@@ -34,19 +34,19 @@
     --card-foreground: 210 20% 96%;
     --popover: 220 20% 7%;
     --popover-foreground: 210 20% 96%;
-    --primary: 210 100% 60%;
+    --primary: 351 95% 71%;
     --primary-foreground: 220 25% 3%;
     --secondary: 220 20% 12%;
     --secondary-foreground: 210 20% 90%;
     --muted: 220 15% 13%;
     --muted-foreground: 215 15% 65%;
-    --accent: 200 100% 55%;
+    --accent: 330 81% 60%;
     --accent-foreground: 220 25% 3%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     --border: 220 15% 16%;
     --input: 220 15% 16%;
-    --ring: 200 100% 55%;
+    --ring: 330 81% 60%;
     --detect: 74 222 128;
   }
 }
@@ -73,34 +73,34 @@
 
 @layer utilities {
   .gradient-text {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-600;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-500 via-brand2-500 to-brand-600;
   }
   .dark .gradient-text {
-    @apply from-blue-400 via-cyan-300 to-blue-400;
+    @apply from-brand-400 via-brand2-300 to-brand-400;
   }
   .glow {
-    box-shadow: 0 0 20px rgba(59, 130, 246, 0.1), 0 0 60px rgba(59, 130, 246, 0.03);
+    box-shadow: 0 0 20px rgba(244, 63, 94, 0.1), 0 0 60px rgba(244, 63, 94, 0.03);
   }
   .dark .glow {
-    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3), 0 0 60px rgba(6, 182, 212, 0.1), 0 4px 20px rgba(59, 130, 246, 0.15);
+    box-shadow: 0 0 20px rgba(244, 63, 94, 0.3), 0 0 60px rgba(236, 72, 153, 0.1), 0 4px 20px rgba(244, 63, 94, 0.15);
   }
   .glow-text {
-    text-shadow: 0 0 30px rgba(59, 130, 246, 0.2);
+    text-shadow: 0 0 30px rgba(244, 63, 94, 0.2);
   }
   .dark .glow-text {
-    text-shadow: 0 0 40px rgba(59, 130, 246, 0.5), 0 0 80px rgba(6, 182, 212, 0.2);
+    text-shadow: 0 0 40px rgba(244, 63, 94, 0.5), 0 0 80px rgba(236, 72, 153, 0.2);
   }
   .dark .shadow-sm {
-    box-shadow: 0 1px 8px rgba(59, 130, 246, 0.08);
+    box-shadow: 0 1px 8px rgba(244, 63, 94, 0.08);
   }
   .dark .shadow-md {
-    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.1), 0 0 5px rgba(6, 182, 212, 0.05);
+    box-shadow: 0 4px 15px rgba(244, 63, 94, 0.1), 0 0 5px rgba(236, 72, 153, 0.05);
   }
   .dark .shadow-lg {
-    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.15), 0 0 10px rgba(6, 182, 212, 0.08);
+    box-shadow: 0 8px 25px rgba(244, 63, 94, 0.15), 0 0 10px rgba(236, 72, 153, 0.08);
   }
   .dark .shadow-2xl {
-    box-shadow: 0 15px 50px rgba(59, 130, 246, 0.2), 0 0 20px rgba(6, 182, 212, 0.1);
+    box-shadow: 0 15px 50px rgba(244, 63, 94, 0.2), 0 0 20px rgba(236, 72, 153, 0.1);
   }
   .animate-orbit {
     animation: orbit calc(var(--duration) * 1s) linear infinite;

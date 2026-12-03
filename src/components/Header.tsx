@@ -101,7 +101,7 @@ export function Header() {
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
                   tabIndex={mobileOpen ? 0 : -1}
-                  className="flex items-center gap-3 py-3.5 px-4 rounded-xl text-base font-medium text-muted-foreground hover:text-foreground hover:bg-blue-500/10 transition-all duration-200"
+                  className="flex items-center gap-3 py-3.5 px-4 rounded-xl text-base font-medium text-muted-foreground hover:text-foreground hover:bg-brand-500/10 transition-all duration-200"
                   style={{ transitionDelay: mobileOpen ? `${i * 50}ms` : "0ms" }}
                 >
                   {item.label}
@@ -111,7 +111,7 @@ export function Header() {
           </ul>
 
           {/* Decorative gradient */}
-          <div className="h-1 bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-500" />
+          <div className="h-1 bg-gradient-to-r from-brand-500 via-brand2-500 to-brand-500" />
         </div>
       </div>
     </header>

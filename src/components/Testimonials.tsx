@@ -11,11 +11,11 @@ import { useAchievements } from "./achievements/AchievementsProvider";
 function TestimonialCard({ testimonial, onOpen }: { testimonial: Testimonial; onOpen: () => void }) {
   const { name, relation, organization, image, linkedin, text } = testimonial;
   return (
-    <figure className="relative w-full overflow-hidden rounded-xl border border-border/50 bg-card/80 hover:bg-card hover:border-blue-500/40 transition-colors">
+    <figure className="relative w-full overflow-hidden rounded-xl border border-border/50 bg-card/80 hover:bg-card hover:border-brand-500/40 transition-colors">
       <button
         type="button"
         onClick={onOpen}
-        className="block w-full text-left p-3 sm:p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50 rounded-xl"
+        className="block w-full text-left p-3 sm:p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50 rounded-xl"
         aria-label={`Ler depoimento completo de ${name}`}
       >
         <div className="flex flex-row items-start gap-2.5">
@@ -29,13 +29,13 @@ function TestimonialCard({ testimonial, onOpen }: { testimonial: Testimonial; on
         <blockquote className="mt-2 text-xs sm:text-sm text-foreground/70 leading-relaxed line-clamp-5 sm:line-clamp-6">
           &ldquo;{text}&rdquo;
         </blockquote>
-        <span className="mt-1.5 inline-block text-[10px] sm:text-xs text-blue-500 font-medium">Ler mais →</span>
+        <span className="mt-1.5 inline-block text-[10px] sm:text-xs text-brand-500 font-medium">Ler mais →</span>
       </button>
       <a
         href={linkedin}
         target="_blank"
         rel="noopener noreferrer"
-        className="absolute top-3 right-3 hidden sm:inline-flex p-1 rounded text-blue-500 hover:text-blue-400 transition-colors"
+        className="absolute top-3 right-3 hidden sm:inline-flex p-1 rounded text-brand-500 hover:text-brand-400 transition-colors"
         aria-label={`LinkedIn de ${name}`}
       >
         <LinkedinIcon size={14} />
@@ -85,7 +85,7 @@ function TestimonialModal({ testimonial, onClose, onNext, onPrev }: {
         </button>
 
         <div className="flex items-center gap-4 mb-5">
-          <Image src={testimonial.image} alt="" width={56} height={56} className="w-14 h-14 rounded-full object-cover border-2 border-blue-500/30" />
+          <Image src={testimonial.image} alt="" width={56} height={56} className="w-14 h-14 rounded-full object-cover border-2 border-brand-500/30" />
           <div>
             <h3 className="font-semibold text-lg leading-tight">{testimonial.name}</h3>
             <p className="text-sm text-foreground/50 mt-0.5">{testimonial.relation} · {testimonial.organization}</p>
@@ -93,7 +93,7 @@ function TestimonialModal({ testimonial, onClose, onNext, onPrev }: {
               href={testimonial.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex mt-1 items-center gap-1 text-xs text-blue-500 hover:text-blue-400 transition-colors"
+              className="inline-flex mt-1 items-center gap-1 text-xs text-brand-500 hover:text-brand-400 transition-colors"
             >
               <LinkedinIcon size={14} />
               Ver LinkedIn
