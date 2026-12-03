@@ -159,7 +159,7 @@ function ProjectCartridge({ project, index }: { project: Project; index: number 
 }
 
 /** Fase bloqueada: cartucho cinza de um projeto em desenvolvimento. Ao clicar, treme e avisa. */
-function LockedCartridge({ project, level }: { project: LockedProject; level: number }) {
+function LockedCartridge({ project, level, wide = false }: { project: LockedProject; level: number; wide?: boolean }) {
   const controls = useAnimationControls();
   const reduced = useReducedMotion();
   const [message, setMessage] = useState(false);
@@ -178,7 +178,7 @@ function LockedCartridge({ project, level }: { project: LockedProject; level: nu
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.5, delay: level * 0.1 }}
-      className="flex flex-col"
+      className={`flex flex-col ${wide ? "md:col-span-2" : ""}`}
     >
       <motion.button
         type="button"
@@ -188,9 +188,10 @@ function LockedCartridge({ project, level }: { project: LockedProject; level: nu
         className="group flex flex-1 flex-col text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-detect"
       >
         <HudFrame rgb="161 161 170" dashed>
-          <div className="flex flex-1 flex-col">
+          {/* Na linha sozinho (quantidade ímpar de cards), vira um card largo: tela à esquerda, texto à direita */}
+          <div className={`flex flex-1 flex-col ${wide ? "md:flex-row" : ""}`}>
             {/* "Tela" sem sinal: chuvisco + cadeado */}
-            <div className="relative aspect-video overflow-hidden bg-neutral-900">
+            <div className={`relative aspect-video overflow-hidden bg-neutral-900 ${wide ? "md:w-1/2 md:shrink-0" : ""}`}>
               <div aria-hidden="true" className="tv-static absolute inset-0 opacity-30" />
               <div aria-hidden="true" className="crt-scanlines absolute inset-0" />
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
@@ -266,7 +267,9 @@ export function Projects() {
           {projects.map((project, i) => (
             <ProjectCartridge key={project.title} project={project} index={i} />
           ))}
-          {lockedProject && <LockedCartridge project={lockedProject} level={projects.length} />}
+          {lockedProject && (
+            <LockedCartridge project={lockedProject} level={projects.length} wide={projects.length % 2 === 0} />
+          )}
         </div>
       </div>
     </section>
