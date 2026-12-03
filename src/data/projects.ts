@@ -36,6 +36,16 @@ export const projects: Project[] = [
     accent: "orange",
   },
   {
+    title: "Partida",
+    description:
+      "Landing page de um app gamificado para aprender placas de trânsito e passar na prova teórica do Detran, com seção de parcerias para autoescolas. Responsiva, acessível e com SEO/Open Graph.",
+    tags: ["Next.js", "React", "TypeScript", "TailwindCSS"],
+    github: "https://github.com/MariaJuliaFelix/Partida",
+    site: "https://partida-ten.vercel.app",
+    image: "/projects/partida.png",
+    accent: "green",
+  },
+  {
     title: "Portfólio",
     description:
       "Este site! Portfólio pessoal com animações, tema claro/escuro e formulário de contato que envia e-mail por uma API Route do Next.js.",
