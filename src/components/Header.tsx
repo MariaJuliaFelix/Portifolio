@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { AnimatedThemeToggler } from "./ui/animated-theme-toggler";
 import { navItems } from "@/data/site";
 import { FestiveToggle } from "./festive/FestiveToggle";
+import { AccentPicker } from "./AccentPicker";
 import { ChristmasLights } from "./festive/ChristmasLights";
 
 export function Header() {
@@ -31,7 +32,7 @@ export function Header() {
         scrolled ? "bg-background/80 backdrop-blur-xl border-b border-border/50 shadow-lg shadow-black/5" : "bg-transparent"
       }`}
     >
-      <nav className="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+      <nav className="relative z-10 max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
         <a href="#hero" className="font-bold text-lg" aria-label="Maria Julia Felix — voltar ao início">
           <span className="gradient-text">MARIAJULIAFELIX</span>
           <span className="text-muted-foreground font-normal">.dev</span>
@@ -53,6 +54,7 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <FestiveToggle />
+          <AccentPicker />
           <AnimatedThemeToggler variant="star" />
           {/* Mobile toggle */}
           <button

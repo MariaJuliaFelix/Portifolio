@@ -1,4 +1,9 @@
-import colors from "tailwindcss/colors";
+
+/** Escala de cor lida das variáveis CSS (--brand-500 etc.), para o seletor de cor trocar o tema em tempo real. */
+const scale = (name: string) =>
+  Object.fromEntries(
+    ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"].map((k) => [k, `rgb(var(--${name}-${k}) / <alpha-value>)`]),
+  );
 import type { Config } from "tailwindcss";
 
 const config: Config = {
@@ -13,10 +18,10 @@ const config: Config = {
         pixel: ["var(--font-pixel)", "monospace"],
       },
       colors: {
-        /** Cor principal do site (rosa quente). Troque aqui para mudar o tema inteiro. */
-        brand: colors.rose,
-        /** Cor de apoio (pink) usada nos degradês junto com a principal. */
-        brand2: colors.pink,
+        /** Cor de destaque do site (azul, rosa ou vinho), definida em globals.css. */
+        brand: scale("brand"),
+        /** Cor de apoio usada nos degradês junto com a principal. */
+        brand2: scale("brand2"),
         /** Verde "bounding box" da assinatura de visão computacional */
         detect: "rgb(var(--detect) / <alpha-value>)",
         border: "hsl(var(--border))",

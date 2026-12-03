@@ -10,6 +10,7 @@ import { SectionHeading } from "./SectionHeading";
 import { GithubIcon, LinkedinIcon } from "./icons";
 import { useAchievements, UnlockOnView } from "./achievements/AchievementsProvider";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { useAccentColor } from "@/hooks/useAccentColor";
 import { lockedProject, projects, type LockedProject, type Project, type ProjectAccent } from "@/data/projects";
 
 const accent: Record<ProjectAccent, { rgb: string; label: string; text: string; button: string; fg?: string }> = {
@@ -19,6 +20,8 @@ const accent: Record<ProjectAccent, { rgb: string; label: string; text: string; 
   purple: { rgb: "168 85 247", label: "bg-purple-500", text: "text-purple-500 dark:text-purple-400", button: "bg-purple-600 hover:bg-purple-500" },
   cyan: { rgb: "6 182 212", label: "bg-cyan-600", text: "text-cyan-600 dark:text-cyan-400", button: "bg-cyan-600 hover:bg-cyan-500" },
   pink: { rgb: "236 72 153", label: "bg-pink-500", text: "text-pink-500 dark:text-pink-400", button: "bg-pink-600 hover:bg-pink-500" },
+  /** Segue a cor escolhida no seletor do header */
+  brand: { rgb: "var(--brand-500)", label: "bg-brand-500", text: "text-brand-500 dark:text-brand-400", button: "bg-brand-500 hover:bg-brand-400" },
   amber: { rgb: "245 158 11", label: "bg-amber-400", text: "text-amber-600 dark:text-amber-400", button: "bg-amber-400 hover:bg-amber-300", fg: "text-neutral-950" },
 };
 
@@ -254,9 +257,10 @@ function LockedCartridge({ project, level, wide = false }: { project: LockedProj
 }
 
 export function Projects() {
+  const gridColor = useAccentColor();
   return (
     <section id="projects" className="relative py-20 md:py-28 px-4 overflow-hidden scroll-mt-16">
-      <FlickeringGrid squareSize={4} gridGap={6} flickerChance={0.15} color="rgb(244, 63, 94)" maxOpacity={0.12} />
+      <FlickeringGrid squareSize={4} gridGap={6} flickerChance={0.15} color={gridColor} maxOpacity={0.12} />
       <UnlockOnView targetId="projects" achievement="explorador" />
 
       <div className="relative max-w-6xl mx-auto">
