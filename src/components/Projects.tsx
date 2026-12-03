@@ -256,7 +256,7 @@ function LockedCartridge({ project, level, wide = false }: { project: LockedProj
 export function Projects() {
   return (
     <section id="projects" className="relative py-20 md:py-28 px-4 overflow-hidden scroll-mt-16">
-      <FlickeringGrid squareSize={4} gridGap={6} flickerChance={0.15} color="rgb(59, 130, 246)" maxOpacity={0.12} />
+      <FlickeringGrid squareSize={4} gridGap={6} flickerChance={0.15} color="rgb(236, 72, 153)" maxOpacity={0.12} />
       <UnlockOnView targetId="projects" achievement="explorador" />
 
       <div className="relative max-w-6xl mx-auto">

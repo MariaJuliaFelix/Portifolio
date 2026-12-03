@@ -1,3 +1,4 @@
+import colors from "tailwindcss/colors";
 import type { Config } from "tailwindcss";
 
 const config: Config = {
@@ -12,6 +13,10 @@ const config: Config = {
         pixel: ["var(--font-pixel)", "monospace"],
       },
       colors: {
+        /** Cor principal do site (rosa). Troque aqui para mudar o tema inteiro. */
+        brand: colors.pink,
+        /** Cor de apoio usada nos degradês junto com a principal. */
+        brand2: colors.fuchsia,
         /** Verde "bounding box" da assinatura de visão computacional */
         detect: "rgb(var(--detect) / <alpha-value>)",
         border: "hsl(var(--border))",

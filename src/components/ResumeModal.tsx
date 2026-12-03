@@ -25,7 +25,7 @@ export function ResumeModal({ resume, onClose }: { resume: Resume; onClose: () =
             <a
               href={resume.href}
               download
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-lg text-sm font-medium hover:opacity-90 transition-opacity"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-brand-500 to-brand2-500 text-white rounded-lg text-sm font-medium hover:opacity-90 transition-opacity"
             >
               <Download className="w-4 h-4" aria-hidden="true" />
               Baixar

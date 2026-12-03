@@ -3,8 +3,8 @@ import { SectionHeading } from "./SectionHeading";
 import { iconCloudSlugs, skillGroups, type SkillColor } from "@/data/skills";
 
 const colorMap: Record<SkillColor, { border: string; bg: string; hover: string }> = {
-  blue: { border: "border-blue-500/20 hover:border-blue-500/50", bg: "from-blue-500/5", hover: "hover:bg-blue-500/10" },
-  cyan: { border: "border-cyan-500/20 hover:border-cyan-500/50", bg: "from-cyan-500/5", hover: "hover:bg-cyan-500/10" },
+  blue: { border: "border-brand-500/20 hover:border-brand-500/50", bg: "from-brand-500/5", hover: "hover:bg-brand-500/10" },
+  cyan: { border: "border-brand2-500/20 hover:border-brand2-500/50", bg: "from-brand2-500/5", hover: "hover:bg-brand2-500/10" },
   indigo: { border: "border-indigo-500/20 hover:border-indigo-500/50", bg: "from-indigo-500/5", hover: "hover:bg-indigo-500/10" },
   teal: { border: "border-teal-500/20 hover:border-teal-500/50", bg: "from-teal-500/5", hover: "hover:bg-teal-500/10" },
 };
@@ -12,7 +12,7 @@ const colorMap: Record<SkillColor, { border: string; bg: string; hover: string }
 export function Skills() {
   return (
     <section id="skills" className="relative py-20 md:py-28 px-4 overflow-hidden scroll-mt-16">
-      <div aria-hidden="true" className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-blue-500/5 rounded-full blur-3xl" />
+      <div aria-hidden="true" className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-brand-500/5 rounded-full blur-3xl" />
 
       <div className="max-w-6xl mx-auto relative">
         <SectionHeading
