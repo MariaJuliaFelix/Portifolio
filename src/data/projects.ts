@@ -1,6 +1,6 @@
 import { SITE_URL } from "./site";
 
-export type ProjectAccent = "blue" | "orange" | "green" | "purple";
+export type ProjectAccent = "blue" | "orange" | "green" | "purple" | "cyan" | "pink" | "amber";
 
 export type Project = {
   title: string;
@@ -43,7 +43,7 @@ export const projects: Project[] = [
     github: "https://github.com/MariaJuliaFelix/Partida",
     site: "https://partida-ten.vercel.app",
     image: "/projects/partida.png",
-    accent: "green",
+    accent: "amber",
   },
   {
     title: "Portfólio",

@@ -12,11 +12,14 @@ import { useAchievements, UnlockOnView } from "./achievements/AchievementsProvid
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { lockedProject, projects, type LockedProject, type Project, type ProjectAccent } from "@/data/projects";
 
-const accent: Record<ProjectAccent, { rgb: string; label: string; text: string; button: string }> = {
+const accent: Record<ProjectAccent, { rgb: string; label: string; text: string; button: string; fg?: string }> = {
   blue: { rgb: "59 130 246", label: "bg-blue-500", text: "text-blue-500 dark:text-blue-400", button: "bg-blue-500 hover:bg-blue-400" },
   orange: { rgb: "249 115 22", label: "bg-orange-500", text: "text-orange-500 dark:text-orange-400", button: "bg-orange-500 hover:bg-orange-400" },
   green: { rgb: "34 197 94", label: "bg-green-500", text: "text-green-500 dark:text-green-400", button: "bg-green-600 hover:bg-green-500" },
   purple: { rgb: "168 85 247", label: "bg-purple-500", text: "text-purple-500 dark:text-purple-400", button: "bg-purple-600 hover:bg-purple-500" },
+  cyan: { rgb: "6 182 212", label: "bg-cyan-600", text: "text-cyan-600 dark:text-cyan-400", button: "bg-cyan-600 hover:bg-cyan-500" },
+  pink: { rgb: "236 72 153", label: "bg-pink-500", text: "text-pink-500 dark:text-pink-400", button: "bg-pink-600 hover:bg-pink-500" },
+  amber: { rgb: "245 158 11", label: "bg-amber-400", text: "text-amber-600 dark:text-amber-400", button: "bg-amber-400 hover:bg-amber-300", fg: "text-neutral-950" },
 };
 
 const CONFIDENCE = [0.97, 0.94, 0.99, 0.96];
@@ -96,7 +99,7 @@ function ProjectCartridge({ project, index }: { project: Project; index: number 
                 sizes="(min-width: 1152px) 560px, (min-width: 768px) 50vw, 100vw"
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
-              <span className={`hud-tag absolute left-0 bottom-0 px-2.5 py-1.5 font-pixel text-[8px] text-white ${s.label}`}>
+              <span className={`hud-tag absolute left-0 bottom-0 px-2.5 py-1.5 font-pixel text-[8px] ${s.fg ?? "text-white"} ${s.label}`}>
                 FASE 1-{index + 1}
               </span>
             </div>
@@ -121,7 +124,7 @@ function ProjectCartridge({ project, index }: { project: Project; index: number 
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => unlock("jogadora")}
-                  className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2.5 text-sm font-medium text-white transition-colors ${s.button}`}
+                  className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2.5 text-sm font-medium ${s.fg ?? "text-white"} transition-colors ${s.button}`}
                 >
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
                   Ver projeto
