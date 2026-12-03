@@ -16,7 +16,7 @@ export function FlickeringGrid({
   squareSize = 4,
   gridGap = 6,
   flickerChance = 0.3,
-  color = "rgb(236, 72, 153)",
+  color = "rgb(244, 63, 94)",
   maxOpacity = 0.3,
   className,
 }: FlickeringGridProps) {

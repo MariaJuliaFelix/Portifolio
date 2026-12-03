@@ -13,10 +13,10 @@ const config: Config = {
         pixel: ["var(--font-pixel)", "monospace"],
       },
       colors: {
-        /** Cor principal do site (rosa). Troque aqui para mudar o tema inteiro. */
-        brand: colors.pink,
-        /** Cor de apoio usada nos degradês junto com a principal. */
-        brand2: colors.fuchsia,
+        /** Cor principal do site (rosa quente). Troque aqui para mudar o tema inteiro. */
+        brand: colors.rose,
+        /** Cor de apoio (pink) usada nos degradês junto com a principal. */
+        brand2: colors.pink,
         /** Verde "bounding box" da assinatura de visão computacional */
         detect: "rgb(var(--detect) / <alpha-value>)",
         border: "hsl(var(--border))",
