@@ -1,6 +1,6 @@
 import { SITE_URL } from "./site";
 
-export type ProjectAccent = "blue" | "orange" | "green" | "purple" | "cyan" | "pink" | "amber";
+export type ProjectAccent = "blue" | "orange" | "green" | "purple" | "cyan" | "pink" | "amber" | "brand";
 
 export type Project = {
   title: string;
@@ -53,7 +53,7 @@ export const projects: Project[] = [
     github: "https://github.com/MariaJuliaFelix/Portifolio",
     site: SITE_URL,
     image: "/projects/portifolio.png",
-    accent: "pink",
+    accent: "brand",
   },
 ];
 

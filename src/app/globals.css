@@ -71,6 +71,84 @@
   }
 }
 
+
+/* Cor de destaque do site, trocada pelo seletor no header (data-accent no <html>). */
+@layer base {
+  :root,
+  [data-accent="rosa"] {
+    --brand-50: 255 241 242;
+    --brand-100: 255 228 230;
+    --brand-200: 254 205 211;
+    --brand-300: 253 164 175;
+    --brand-400: 251 113 133;
+    --brand-500: 244 63 94;
+    --brand-600: 225 29 72;
+    --brand-700: 190 18 60;
+    --brand-800: 159 18 57;
+    --brand-900: 136 19 55;
+    --brand-950: 76 5 25;
+    --brand2-50: 253 242 248;
+    --brand2-100: 252 231 243;
+    --brand2-200: 251 207 232;
+    --brand2-300: 249 168 212;
+    --brand2-400: 244 114 182;
+    --brand2-500: 236 72 153;
+    --brand2-600: 219 39 119;
+    --brand2-700: 190 24 93;
+    --brand2-800: 157 23 77;
+    --brand2-900: 131 24 67;
+    --brand2-950: 80 7 36;
+  }
+  [data-accent="azul"] {
+    --brand-50: 239 246 255;
+    --brand-100: 219 234 254;
+    --brand-200: 191 219 254;
+    --brand-300: 147 197 253;
+    --brand-400: 96 165 250;
+    --brand-500: 59 130 246;
+    --brand-600: 37 99 235;
+    --brand-700: 29 78 216;
+    --brand-800: 30 64 175;
+    --brand-900: 30 58 138;
+    --brand-950: 23 37 84;
+    --brand2-50: 236 254 255;
+    --brand2-100: 207 250 254;
+    --brand2-200: 165 243 252;
+    --brand2-300: 103 232 249;
+    --brand2-400: 34 211 238;
+    --brand2-500: 6 182 212;
+    --brand2-600: 8 145 178;
+    --brand2-700: 14 116 144;
+    --brand2-800: 21 94 117;
+    --brand2-900: 22 78 99;
+    --brand2-950: 8 51 68;
+  }
+  [data-accent="vinho"] {
+    --brand-50: 251 238 242;
+    --brand-100: 247 222 228;
+    --brand-200: 239 189 202;
+    --brand-300: 228 139 161;
+    --brand-400: 214 81 115;
+    --brand-500: 182 43 77;
+    --brand-600: 149 35 63;
+    --brand-700: 124 29 53;
+    --brand-800: 103 24 44;
+    --brand-900: 83 19 35;
+    --brand-950: 45 11 19;
+    --brand2-50: 250 240 246;
+    --brand2-100: 245 224 236;
+    --brand2-200: 235 194 218;
+    --brand2-300: 219 148 190;
+    --brand2-400: 201 94 157;
+    --brand2-500: 168 56 122;
+    --brand2-600: 138 46 99;
+    --brand2-700: 115 38 83;
+    --brand2-800: 96 32 69;
+    --brand2-900: 77 25 55;
+    --brand2-950: 42 14 30;
+  }
+}
+
 @layer utilities {
   .gradient-text {
     @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-500 via-brand2-500 to-brand-600;
@@ -79,28 +157,28 @@
     @apply from-brand-400 via-brand2-300 to-brand-400;
   }
   .glow {
-    box-shadow: 0 0 20px rgba(244, 63, 94, 0.1), 0 0 60px rgba(244, 63, 94, 0.03);
+    box-shadow: 0 0 20px rgb(var(--brand-500) / 0.1), 0 0 60px rgb(var(--brand-500) / 0.03);
   }
   .dark .glow {
-    box-shadow: 0 0 20px rgba(244, 63, 94, 0.3), 0 0 60px rgba(236, 72, 153, 0.1), 0 4px 20px rgba(244, 63, 94, 0.15);
+    box-shadow: 0 0 20px rgb(var(--brand-500) / 0.3), 0 0 60px rgb(var(--brand2-500) / 0.1), 0 4px 20px rgb(var(--brand-500) / 0.15);
   }
   .glow-text {
-    text-shadow: 0 0 30px rgba(244, 63, 94, 0.2);
+    text-shadow: 0 0 30px rgb(var(--brand-500) / 0.2);
   }
   .dark .glow-text {
-    text-shadow: 0 0 40px rgba(244, 63, 94, 0.5), 0 0 80px rgba(236, 72, 153, 0.2);
+    text-shadow: 0 0 40px rgb(var(--brand-500) / 0.5), 0 0 80px rgb(var(--brand2-500) / 0.2);
   }
   .dark .shadow-sm {
-    box-shadow: 0 1px 8px rgba(244, 63, 94, 0.08);
+    box-shadow: 0 1px 8px rgb(var(--brand-500) / 0.08);
   }
   .dark .shadow-md {
-    box-shadow: 0 4px 15px rgba(244, 63, 94, 0.1), 0 0 5px rgba(236, 72, 153, 0.05);
+    box-shadow: 0 4px 15px rgb(var(--brand-500) / 0.1), 0 0 5px rgb(var(--brand2-500) / 0.05);
   }
   .dark .shadow-lg {
-    box-shadow: 0 8px 25px rgba(244, 63, 94, 0.15), 0 0 10px rgba(236, 72, 153, 0.08);
+    box-shadow: 0 8px 25px rgb(var(--brand-500) / 0.15), 0 0 10px rgb(var(--brand2-500) / 0.08);
   }
   .dark .shadow-2xl {
-    box-shadow: 0 15px 50px rgba(244, 63, 94, 0.2), 0 0 20px rgba(236, 72, 153, 0.1);
+    box-shadow: 0 15px 50px rgb(var(--brand-500) / 0.2), 0 0 20px rgb(var(--brand2-500) / 0.1);
   }
   .animate-orbit {
     animation: orbit calc(var(--duration) * 1s) linear infinite;

@@ -5,6 +5,7 @@ import { SITE_URL } from "@/data/site";
 import { FestiveProvider } from "@/components/festive/FestiveProvider";
 import { PixelSnow } from "@/components/festive/PixelSnow";
 import { AchievementsProvider } from "@/components/achievements/AchievementsProvider";
+import { accentInitScript, DEFAULT_ACCENT } from "@/lib/accent";
 
 const inter = Inter({ subsets: ["latin"] });
 /** Fonte pixel usada só em detalhes de interface (HUD, rótulos, conquistas). */
@@ -33,7 +34,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="pt-BR" className="scroll-smooth dark" suppressHydrationWarning>
+    <html lang="pt-BR" className="scroll-smooth dark" data-accent={DEFAULT_ACCENT} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: `
           (function() {
@@ -45,6 +46,7 @@ export default function RootLayout({
             }
           })();
         `}} />
+        <script dangerouslySetInnerHTML={{ __html: accentInitScript }} />
       </head>
       <body className={`${inter.className} ${pixel.variable} antialiased`}>
         <FestiveProvider>
