@@ -1,28 +1,19 @@
 "use client"
 
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useAnimationControls, useMotionValue, useSpring, useTransform } from "motion/react";
-import { ExternalLink, Lock } from "lucide-react";
+import { ExternalLink, Lock, Play } from "lucide-react";
 import { FlickeringGrid } from "./ui/flickering-grid";
 import { DetectionBox } from "./ui/detection-box";
 import { SectionHeading } from "./SectionHeading";
 import { GithubIcon, LinkedinIcon } from "./icons";
 import { useAchievements, UnlockOnView } from "./achievements/AchievementsProvider";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { lockedProject, projects, type LockedProject, type Project, type ProjectAccent } from "@/data/projects";
+import { lockedProject, projects, type LockedProject, type Project } from "@/data/projects";
+import { accent } from "./project-accent";
+import { ProjectModal } from "./ProjectModal";
 
-const accent: Record<ProjectAccent, { rgb: string; label: string; text: string; button: string; fg?: string }> = {
-  blue: { rgb: "59 130 246", label: "bg-blue-500", text: "text-blue-500 dark:text-blue-400", button: "bg-blue-500 hover:bg-blue-400" },
-  orange: { rgb: "249 115 22", label: "bg-orange-500", text: "text-orange-500 dark:text-orange-400", button: "bg-orange-500 hover:bg-orange-400" },
-  green: { rgb: "34 197 94", label: "bg-green-500", text: "text-green-500 dark:text-green-400", button: "bg-green-600 hover:bg-green-500" },
-  purple: { rgb: "168 85 247", label: "bg-purple-500", text: "text-purple-500 dark:text-purple-400", button: "bg-purple-600 hover:bg-purple-500" },
-  cyan: { rgb: "6 182 212", label: "bg-cyan-600", text: "text-cyan-600 dark:text-cyan-400", button: "bg-cyan-600 hover:bg-cyan-500" },
-  pink: { rgb: "236 72 153", label: "bg-pink-500", text: "text-pink-500 dark:text-pink-400", button: "bg-pink-600 hover:bg-pink-500" },
-  /** Cor principal do site (rosa) */
-  brand: { rgb: "var(--brand-500)", label: "bg-brand-500", text: "text-brand-500 dark:text-brand-400", button: "bg-brand-500 hover:bg-brand-400" },
-  amber: { rgb: "245 158 11", label: "bg-amber-400", text: "text-amber-600 dark:text-amber-400", button: "bg-amber-400 hover:bg-amber-300", fg: "text-neutral-950" },
-};
 
 const CONFIDENCE = [0.97, 0.94, 0.99, 0.96];
 
@@ -73,7 +64,7 @@ function useTilt() {
   return { ref, style: reduced ? undefined : { rotateX, rotateY, transformPerspective: 900 }, onMouseMove, onMouseLeave };
 }
 
-function ProjectCartridge({ project, index }: { project: Project; index: number }) {
+function ProjectCartridge({ project, index, onOpen }: { project: Project; index: number; onOpen: () => void }) {
   const s = accent[project.accent];
   const tilt = useTilt();
   const { unlock } = useAchievements();
@@ -93,7 +84,12 @@ function ProjectCartridge({ project, index }: { project: Project; index: number 
       <HudFrame rgb={s.rgb}>
         <div className="flex flex-1 flex-col">
           <DetectionBox label={toLabel(project.title)} confidence={CONFIDENCE[index % CONFIDENCE.length]} show="hover" inset={20}>
-            <div className="relative aspect-video overflow-hidden bg-black">
+            <button
+              type="button"
+              onClick={onOpen}
+              aria-label={`Ver detalhes do projeto ${project.title}`}
+              className="relative block w-full aspect-video overflow-hidden bg-black cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-detect"
+            >
               <Image
                 src={project.image}
                 alt={`Captura de tela do projeto ${project.title}`}
@@ -104,7 +100,16 @@ function ProjectCartridge({ project, index }: { project: Project; index: number 
               <span className={`hud-tag absolute left-0 bottom-0 px-2.5 py-1.5 font-pixel text-[8px] ${s.fg ?? "text-white"} ${s.label}`}>
                 FASE 1-{index + 1}
               </span>
-            </div>
+              {/* "Press start" ao passar o mouse */}
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 flex items-center justify-center bg-black/55 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+              >
+                <span className="border-2 border-white/80 bg-black/70 px-3 py-2 font-pixel text-[9px] text-white">
+                  PRESS START<span className="animate-blink">_</span>
+                </span>
+              </span>
+            </button>
           </DetectionBox>
 
           <div className="flex flex-1 flex-col p-5 md:p-6">
@@ -119,14 +124,23 @@ function ProjectCartridge({ project, index }: { project: Project; index: number 
               ))}
             </ul>
 
-            <div className="mt-auto grid grid-flow-col auto-cols-fr gap-2 pt-5">
+            <button
+              type="button"
+              onClick={onOpen}
+              className={`mt-5 inline-flex items-center justify-center gap-2 rounded-lg px-3 py-3 font-pixel text-[9px] tracking-wide ${s.fg ?? "text-white"} transition-[transform,background-color] active:scale-[0.98] ${s.button}`}
+            >
+              <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+              VER COMO EU FIZ
+            </button>
+
+            <div className="mt-auto grid grid-flow-col auto-cols-fr gap-2 pt-2">
               {project.site && (
                 <a
                   href={project.site}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => unlock("jogadora")}
-                  className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2.5 text-sm font-medium ${s.fg ?? "text-white"} transition-colors ${s.button}`}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-border/60 bg-background px-3 py-2.5 text-sm font-medium transition-colors hover:bg-foreground hover:text-background"
                 >
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
                   Ver projeto
@@ -255,7 +269,41 @@ function LockedCartridge({ project, level, wide = false }: { project: LockedProj
   );
 }
 
+const HASH_PREFIX = "#projeto-";
+
 export function Projects() {
+  const [open, setOpen] = useState<number | null>(null);
+  const { unlock } = useAchievements();
+
+  const show = useCallback(
+    (i: number) => {
+      setOpen(i);
+      unlock("jogadora");
+      // Link direto para o projeto, bom para mandar para recrutadores.
+      history.replaceState(null, "", HASH_PREFIX + projects[i].details.slug);
+    },
+    [unlock]
+  );
+  const close = useCallback(() => {
+    setOpen(null);
+    history.replaceState(null, "", "#projects");
+  }, []);
+
+  // Abre o projeto se o site foi aberto com #projeto-<slug>.
+  useEffect(() => {
+    const fromHash = () => {
+      if (!location.hash.startsWith(HASH_PREFIX)) return;
+      const i = projects.findIndex((p) => HASH_PREFIX + p.details.slug === location.hash);
+      if (i >= 0) {
+        setOpen(i);
+        document.getElementById("projects")?.scrollIntoView();
+      }
+    };
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+    return () => window.removeEventListener("hashchange", fromHash);
+  }, []);
+
   return (
     <section id="projects" className="relative py-20 md:py-28 px-4 overflow-hidden scroll-mt-16">
       <FlickeringGrid squareSize={4} gridGap={6} flickerChance={0.15} color="rgb(244, 63, 94)" maxOpacity={0.12} />
@@ -270,13 +318,15 @@ export function Projects() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {projects.map((project, i) => (
-            <ProjectCartridge key={project.title} project={project} index={i} />
+            <ProjectCartridge key={project.title} project={project} index={i} onOpen={() => show(i)} />
           ))}
           {lockedProject && (
             <LockedCartridge project={lockedProject} level={projects.length} wide={projects.length % 2 === 0} />
           )}
         </div>
       </div>
+
+      <ProjectModal projects={projects} index={open} onChange={show} onClose={close} />
     </section>
   );
 }
