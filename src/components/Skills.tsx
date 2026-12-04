@@ -1,6 +1,9 @@
+"use client";
+
 import { IconCloud } from "./ui/icon-cloud";
 import { SectionHeading } from "./SectionHeading";
 import { iconCloudSlugs, skillGroups, type SkillColor } from "@/data/skills";
+import { useLang } from "@/i18n/LanguageProvider";
 
 const colorMap: Record<SkillColor, { border: string; bg: string; hover: string }> = {
   blue: { border: "border-brand-500/20 hover:border-brand-500/50", bg: "from-brand-500/5", hover: "hover:bg-brand-500/10" },
@@ -10,15 +13,16 @@ const colorMap: Record<SkillColor, { border: string; bg: string; hover: string }
 };
 
 export function Skills() {
+  const { lang, t } = useLang();
   return (
     <section id="skills" className="relative py-20 md:py-28 px-4 overflow-hidden scroll-mt-16">
       <div aria-hidden="true" className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-brand-500/5 rounded-full blur-3xl" />
 
       <div className="max-w-6xl mx-auto relative">
         <SectionHeading
-          title="Minhas"
-          highlight="Skills"
-          description="Tecnologias e ferramentas que uso para dar vida aos projetos."
+          title={t.skills.title}
+          highlight={t.skills.highlight}
+          description={t.skills.description}
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
@@ -27,12 +31,12 @@ export function Skills() {
               const colors = colorMap[group.color];
               return (
                 <div
-                  key={group.title}
+                  key={group.title.pt}
                   className={`p-6 rounded-2xl border bg-gradient-to-br to-transparent backdrop-blur-sm transition-all duration-300 hover:glow ${colors.border} ${colors.bg}`}
                 >
                   <h3 className="flex items-center gap-3 mb-5 font-bold text-lg">
                     <group.icon className="w-5 h-5" aria-hidden="true" />
-                    {group.title}
+                    {group.title[lang]}
                   </h3>
                   <ul className="grid grid-cols-2 gap-2.5">
                     {group.skills.map(({ name, icon: Icon }) => (

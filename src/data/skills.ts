@@ -3,11 +3,12 @@ import {
   Link, Palette, PenTool, Plug, Search, Server, Terminal, Triangle, Wind,
   Wrench, Zap, type LucideIcon,
 } from "lucide-react";
+import type { Text } from "@/i18n/LanguageProvider";
 
 export type SkillColor = "blue" | "cyan" | "indigo" | "teal";
 
 export type SkillGroup = {
-  title: string;
+  title: Text;
   icon: LucideIcon;
   color: SkillColor;
   skills: { name: string; icon: LucideIcon }[];
@@ -15,7 +16,7 @@ export type SkillGroup = {
 
 export const skillGroups: SkillGroup[] = [
   {
-    title: "Front-end",
+    title: { pt: "Front-end", en: "Front-end" },
     icon: Palette,
     color: "blue",
     skills: [
@@ -26,7 +27,7 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    title: "Back-end",
+    title: { pt: "Back-end", en: "Back-end" },
     icon: Server,
     color: "cyan",
     skills: [
@@ -37,7 +38,7 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    title: "Inteligência Artificial",
+    title: { pt: "Inteligência Artificial", en: "Artificial Intelligence" },
     icon: Brain,
     color: "indigo",
     skills: [
@@ -48,7 +49,7 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    title: "Ferramentas",
+    title: { pt: "Ferramentas", en: "Tools" },
     icon: Wrench,
     color: "teal",
     skills: [

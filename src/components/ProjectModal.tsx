@@ -10,6 +10,7 @@ import { GithubIcon, LinkedinIcon } from "./icons";
 import { accent } from "./project-accent";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import type { Project } from "@/data/projects";
+import { useLang } from "@/i18n/LanguageProvider";
 
 /** Converte o link do vídeo em algo que dá para embutir (YouTube, Vimeo, Loom ou arquivo de vídeo). */
 function videoEmbed(url: string): { kind: "iframe" | "file"; src: string } {
@@ -35,6 +36,7 @@ function SectionTitle({ icon: Icon, children, className }: { icon: typeof Target
 function Gallery({ project }: { project: Project }) {
   const shots = project.details.gallery;
   const [current, setCurrent] = useState(0);
+  const { lang, t } = useLang();
   const shot = shots[current];
   if (!shot) return null;
 
@@ -45,7 +47,7 @@ function Gallery({ project }: { project: Project }) {
           <Image
             key={shot.src}
             src={shot.src}
-            alt={shot.alt}
+            alt={shot.alt[lang]}
             fill
             sizes="(min-width: 1024px) 560px, 100vw"
             className="object-contain"
@@ -59,16 +61,16 @@ function Gallery({ project }: { project: Project }) {
           )}
         </div>
       </DetectionBox>
-      {shot.caption && <p className="mt-2 text-xs text-foreground/60">{shot.caption}</p>}
+      {shot.caption && <p className="mt-2 text-xs text-foreground/60">{shot.caption[lang]}</p>}
 
       {shots.length > 1 && (
-        <ul className="mt-3 flex gap-2 overflow-x-auto pb-1 scrollbar-thin" aria-label="Prints do projeto">
+        <ul className="mt-3 flex gap-2 overflow-x-auto pb-1 scrollbar-thin" aria-label={t.modal.screenshots}>
           {shots.map((s, i) => (
             <li key={s.src} className="shrink-0">
               <button
                 type="button"
                 onClick={() => setCurrent(i)}
-                aria-label={`Ver print ${i + 1}: ${s.alt}`}
+                aria-label={t.modal.viewShot(i + 1, s.alt[lang])}
                 aria-current={i === current}
                 className={`relative block h-14 w-24 overflow-hidden border-2 bg-black transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-detect ${
                   i === current ? "border-[rgb(var(--accent))]" : "border-border/40 opacity-60 hover:opacity-100"
@@ -86,17 +88,18 @@ function Gallery({ project }: { project: Project }) {
 
 function Video({ url, title }: { url: string; title: string }) {
   const video = videoEmbed(url);
+  const { t } = useLang();
   return (
     <div className="mb-5">
       <p className="mb-2 flex items-center gap-2 font-pixel text-[9px] text-detect">
         <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-red-500" aria-hidden="true" />
-        REPLAY · EU EXPLICANDO O PROJETO
+        {t.modal.replay}
       </p>
       <div className="relative aspect-video overflow-hidden border border-border/40 bg-black">
         {video.kind === "iframe" ? (
           <iframe
             src={video.src}
-            title={`Vídeo sobre o projeto ${title}`}
+            title={t.modal.videoAbout(title)}
             className="absolute inset-0 h-full w-full"
             loading="lazy"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
@@ -124,6 +127,7 @@ type Props = {
 export function ProjectModal({ projects, index, onChange, onClose }: Props) {
   const [mounted, setMounted] = useState(false);
   const reduced = useReducedMotion();
+  const { lang, t } = useLang();
   const panelRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -211,8 +215,8 @@ export function ProjectModal({ projects, index, onChange, onClose }: Props) {
               {/* Barra superior estilo HUD */}
               <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border/50 py-2 pl-0 pr-3">
                 <div className="flex min-w-0 items-center gap-3">
-                  <span className={`hud-tag px-3 py-2 font-pixel text-[9px] ${s.fg ?? "text-white"} ${s.label}`}>FASE 1-{index + 1}</span>
-                  <span className="truncate font-pixel text-[9px] text-foreground/60">BRIEFING DA FASE</span>
+                  <span className={`hud-tag px-3 py-2 font-pixel text-[9px] ${s.fg ?? "text-white"} ${s.label}`}>{t.projects.level} 1-{index + 1}</span>
+                  <span className="truncate font-pixel text-[9px] text-foreground/60">{t.modal.briefing}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <kbd className="hidden border border-border/60 px-1.5 py-0.5 font-pixel text-[8px] text-foreground/50 sm:inline">ESC</kbd>
@@ -221,7 +225,7 @@ export function ProjectModal({ projects, index, onChange, onClose }: Props) {
                     type="button"
                     onClick={onClose}
                     className="rounded-lg p-2 transition-colors hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-detect"
-                    aria-label="Fechar detalhes do projeto"
+                    aria-label={t.modal.close}
                   >
                     <X className="h-5 w-5" />
                   </button>
@@ -254,15 +258,15 @@ export function ProjectModal({ projects, index, onChange, onClose }: Props) {
                     </div>
 
                     <div className="flex flex-col">
-                      <p className="font-pixel text-[9px] text-detect">STATUS: FASE COMPLETA</p>
+                      <p className="font-pixel text-[9px] text-detect">{t.modal.status}</p>
                       <h2 id="project-modal-title" className={`mt-3 text-3xl font-bold md:text-4xl ${s.text}`}>
                         {project.title}
                       </h2>
-                      <p className="mt-1 text-sm font-medium text-foreground/60">{project.details.context}</p>
-                      <p className="mt-4 text-[15px] leading-relaxed text-foreground/80">{project.description}</p>
+                      <p className="mt-1 text-sm font-medium text-foreground/60">{project.details.context[lang]}</p>
+                      <p className="mt-4 text-[15px] leading-relaxed text-foreground/80">{project.description[lang]}</p>
 
-                      <p className="mt-5 font-pixel text-[8px] text-foreground/50">ITENS EQUIPADOS</p>
-                      <ul className="mt-2 flex flex-wrap gap-2" aria-label="Tecnologias">
+                      <p className="mt-5 font-pixel text-[8px] text-foreground/50">{t.modal.equipped}</p>
+                      <ul className="mt-2 flex flex-wrap gap-2" aria-label={t.projects.technologies}>
                         {project.tags.map((tag) => (
                           <li key={tag} className="rounded-md border border-border/60 bg-background/60 px-2.5 py-1 text-xs font-medium text-foreground/80">
                             {tag}
@@ -279,7 +283,7 @@ export function ProjectModal({ projects, index, onChange, onClose }: Props) {
                             className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors ${s.fg ?? "text-white"} ${s.button}`}
                           >
                             <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                            Ver projeto
+                            {t.projects.viewProject}
                           </a>
                         )}
                         <a
@@ -289,7 +293,7 @@ export function ProjectModal({ projects, index, onChange, onClose }: Props) {
                           className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-border/60 bg-background px-4 py-2.5 text-sm font-medium transition-colors hover:bg-foreground hover:text-background"
                         >
                           <GithubIcon size={16} />
-                          Código
+                          {t.projects.code}
                         </a>
                         {project.linkedin && (
                           <a
@@ -299,7 +303,7 @@ export function ProjectModal({ projects, index, onChange, onClose }: Props) {
                             className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-border/60 bg-background px-4 py-2.5 text-sm font-medium transition-colors hover:border-[#0A66C2] hover:bg-[#0A66C2] hover:text-white"
                           >
                             <LinkedinIcon size={16} />
-                            Post
+                            {t.projects.post}
                           </a>
                         )}
                       </div>
@@ -308,49 +312,49 @@ export function ProjectModal({ projects, index, onChange, onClose }: Props) {
 
                   <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
                     <section className="md:col-span-2">
-                      <SectionTitle icon={Target} className={s.text}>OBJETIVO</SectionTitle>
-                      <p className="mt-3 text-[15px] leading-relaxed text-foreground/80">{project.details.mission}</p>
+                      <SectionTitle icon={Target} className={s.text}>{t.modal.mission}</SectionTitle>
+                      <p className="mt-3 text-[15px] leading-relaxed text-foreground/80">{project.details.mission[lang]}</p>
                     </section>
 
                     <section className="border border-border/50 bg-background/40 p-4 md:p-5">
-                      <SectionTitle icon={Wrench} className={s.text}>O QUE EU FIZ</SectionTitle>
+                      <SectionTitle icon={Wrench} className={s.text}>{t.modal.built}</SectionTitle>
                       <ul className="mt-4 space-y-3">
                         {project.details.built.map((item) => (
-                          <li key={item} className="flex gap-2.5 text-sm leading-relaxed text-foreground/80">
+                          <li key={item.pt} className="flex gap-2.5 text-sm leading-relaxed text-foreground/80">
                             <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0" style={{ background: "rgb(var(--accent))" }} />
-                            <span>{item}</span>
+                            <span>{item[lang]}</span>
                           </li>
                         ))}
                       </ul>
                     </section>
 
                     <section className="border border-border/50 bg-background/40 p-4 md:p-5">
-                      <SectionTitle icon={Swords} className={s.text}>BOSS FIGHTS</SectionTitle>
+                      <SectionTitle icon={Swords} className={s.text}>{t.modal.bossFights}</SectionTitle>
                       <ul className="mt-4 space-y-4">
                         {project.details.challenges.map((c, i) => (
-                          <li key={c.problem} className="text-sm leading-relaxed">
+                          <li key={c.problem.pt} className="text-sm leading-relaxed">
                             <div className="flex items-center justify-between gap-2 font-pixel text-[8px]">
                               <span className="text-foreground/50">BOSS {i + 1}</span>
-                              <span className="text-detect">DERROTADO</span>
+                              <span className="text-detect">{t.modal.defeated}</span>
                             </div>
                             {/* Barra de vida zerada */}
                             <div aria-hidden="true" className="mt-1.5 h-1.5 border border-border/60">
                               <div className="h-full w-0 bg-red-500" />
                             </div>
-                            <p className="mt-2 font-semibold text-foreground/90">{c.problem}</p>
-                            <p className="mt-1 text-foreground/70">{c.solution}</p>
+                            <p className="mt-2 font-semibold text-foreground/90">{c.problem[lang]}</p>
+                            <p className="mt-1 text-foreground/70">{c.solution[lang]}</p>
                           </li>
                         ))}
                       </ul>
                     </section>
 
                     <section className="md:col-span-2">
-                      <SectionTitle icon={Trophy} className={s.text}>RECOMPENSA</SectionTitle>
+                      <SectionTitle icon={Trophy} className={s.text}>{t.modal.reward}</SectionTitle>
                       <ul className="mt-3 grid gap-3 sm:grid-cols-2">
                         {project.details.results.map((r) => (
-                          <li key={r} className="flex gap-2.5 border border-dashed border-border/60 p-3 text-sm leading-relaxed text-foreground/80">
+                          <li key={r.pt} className="flex gap-2.5 border border-dashed border-border/60 p-3 text-sm leading-relaxed text-foreground/80">
                             <span aria-hidden="true">🏆</span>
-                            <span>{r}</span>
+                            <span>{r[lang]}</span>
                           </li>
                         ))}
                       </ul>
@@ -373,18 +377,18 @@ export function ProjectModal({ projects, index, onChange, onClose }: Props) {
                   onClick={() => prev && onChange(index - 1)}
                   disabled={!prev}
                   className="inline-flex min-w-0 items-center gap-1 rounded-lg px-2 py-2 font-pixel text-[8px] text-foreground/70 transition-colors hover:bg-foreground/10 disabled:invisible"
-                  aria-label={prev ? `Fase anterior: ${prev.title}` : undefined}
+                  aria-label={prev ? t.modal.prevLevel(prev.title) : undefined}
                 >
                   <ChevronLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span className="truncate">{prev?.title}</span>
                 </button>
-                <span className="hidden font-pixel text-[8px] text-foreground/40 sm:inline">SETAS DO TECLADO: TROCAR DE FASE</span>
+                <span className="hidden font-pixel text-[8px] text-foreground/40 sm:inline">{t.modal.arrowsHint}</span>
                 <button
                   type="button"
                   onClick={() => next && onChange(index + 1)}
                   disabled={!next}
                   className="inline-flex min-w-0 items-center gap-1 rounded-lg px-2 py-2 font-pixel text-[8px] text-foreground/70 transition-colors hover:bg-foreground/10 disabled:invisible"
-                  aria-label={next ? `Próxima fase: ${next.title}` : undefined}
+                  aria-label={next ? t.modal.nextLevel(next.title) : undefined}
                 >
                   <span className="truncate">{next?.title}</span>
                   <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />

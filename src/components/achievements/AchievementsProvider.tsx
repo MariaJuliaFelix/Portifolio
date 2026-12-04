@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { AnimatePresence, motion } from "motion/react";
 import { achievements, TOTAL_ACHIEVEMENTS, type AchievementId } from "./list";
 import { launchFireworks } from "../festive/fireworks";
+import { useLang } from "@/i18n/LanguageProvider";
 
 const STORAGE_KEY = "achievements";
 const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
@@ -59,6 +60,7 @@ export function AchievementsProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [unlock]);
 
+  const { lang, t } = useLang();
   const current = queue[0];
   const info = current ? achievements[current.id] : null;
 
@@ -79,10 +81,10 @@ export function AchievementsProvider({ children }: { children: ReactNode }) {
               <span className="text-2xl" aria-hidden="true">{info.icon}</span>
               <div>
                 <p className="font-pixel text-[9px] leading-relaxed text-detect">
-                  CONQUISTA DESBLOQUEADA {current.count}/{TOTAL_ACHIEVEMENTS}
+                  {t.achievements.unlocked} {current.count}/{TOTAL_ACHIEVEMENTS}
                 </p>
-                <p className="text-sm font-semibold">{info.title}</p>
-                <p className="text-xs text-neutral-400">{info.description}</p>
+                <p className="text-sm font-semibold">{info.title[lang]}</p>
+                <p className="text-xs text-neutral-400">{info.description[lang]}</p>
               </div>
             </motion.div>
           )}

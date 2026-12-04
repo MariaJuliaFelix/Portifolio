@@ -309,3 +309,8 @@
     display: none;
   }
 }
+
+/* Enquanto o site troca para inglês (escolha salva), esconde a página para não piscar o português. */
+html.lang-pending body {
+  visibility: hidden;
+}

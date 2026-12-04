@@ -7,6 +7,7 @@ import { Marquee } from "./ui/marquee";
 import { LinkedinIcon } from "./icons";
 import { testimonials, type Testimonial } from "@/data/testimonials";
 import { useAchievements } from "./achievements/AchievementsProvider";
+import { useLang } from "@/i18n/LanguageProvider";
 
 /** Foto da pessoa ou, se não houver, as iniciais do nome num círculo rosa. */
 function Avatar({ name, image, size, className }: { name: string; image?: string; size: number; className: string }) {
@@ -30,26 +31,27 @@ function Avatar({ name, image, size, className }: { name: string; image?: string
 
 function TestimonialCard({ testimonial, onOpen }: { testimonial: Testimonial; onOpen: () => void }) {
   const { name, relation, organization, image, linkedin, text } = testimonial;
+  const { lang, t } = useLang();
   return (
     <figure className="relative w-full overflow-hidden rounded-xl border border-border/50 bg-card/80 hover:bg-card hover:border-brand-500/40 transition-colors">
       <button
         type="button"
         onClick={onOpen}
         className="block w-full text-left p-3 sm:p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50 rounded-xl"
-        aria-label={`Ler depoimento completo de ${name}`}
+        aria-label={t.testimonials.readFull(name)}
       >
         <div className="flex flex-row items-start gap-2.5">
           <Avatar name={name} image={image} size={32} className="w-8 h-8 rounded-full hidden sm:flex shrink-0 mt-0.5" />
           <div className="flex flex-col min-w-0">
             <figcaption className="text-xs sm:text-sm font-medium leading-tight">{name}</figcaption>
-            <p className="text-[10px] sm:text-xs text-foreground/50 mt-0.5">{relation}</p>
+            <p className="text-[10px] sm:text-xs text-foreground/50 mt-0.5">{relation[lang]}</p>
             {organization && <p className="text-[10px] sm:text-xs text-foreground/40">{organization}</p>}
           </div>
         </div>
         <blockquote className="mt-2 text-xs sm:text-sm text-foreground/70 leading-relaxed line-clamp-5 sm:line-clamp-6">
-          &ldquo;{text}&rdquo;
+          &ldquo;{text[lang]}&rdquo;
         </blockquote>
-        <span className="mt-1.5 inline-block text-[10px] sm:text-xs text-brand-500 font-medium">Ler mais →</span>
+        <span className="mt-1.5 inline-block text-[10px] sm:text-xs text-brand-500 font-medium">{t.testimonials.readMore}</span>
       </button>
       {linkedin && (
         <a
@@ -57,7 +59,7 @@ function TestimonialCard({ testimonial, onOpen }: { testimonial: Testimonial; on
           target="_blank"
           rel="noopener noreferrer"
           className="absolute top-3 right-3 hidden sm:inline-flex p-1 rounded text-brand-500 hover:text-brand-400 transition-colors"
-          aria-label={`LinkedIn de ${name}`}
+          aria-label={t.testimonials.linkedinOf(name)}
         >
           <LinkedinIcon size={14} />
         </a>
@@ -72,6 +74,7 @@ function TestimonialModal({ testimonial, onClose, onNext, onPrev }: {
   onNext: () => void;
   onPrev: () => void;
 }) {
+  const { lang, t } = useLang();
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -92,7 +95,7 @@ function TestimonialModal({ testimonial, onClose, onNext, onPrev }: {
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label={`Depoimento de ${testimonial.name}`}
+      aria-label={t.testimonials.testimonialOf(testimonial.name)}
     >
       <div
         className="relative w-full max-w-lg rounded-2xl border border-border/50 bg-background p-6 sm:p-8 shadow-2xl animate-in zoom-in-95 duration-200"
@@ -101,7 +104,7 @@ function TestimonialModal({ testimonial, onClose, onNext, onPrev }: {
         <button
           onClick={onClose}
           className="absolute top-4 right-4 p-1.5 rounded-lg hover:bg-muted transition-colors text-foreground/60 hover:text-foreground"
-          aria-label="Fechar"
+          aria-label={t.testimonials.close}
         >
           <X className="w-5 h-5" />
         </button>
@@ -110,7 +113,7 @@ function TestimonialModal({ testimonial, onClose, onNext, onPrev }: {
           <Avatar name={testimonial.name} image={testimonial.image} size={56} className="flex w-14 h-14 rounded-full border-2 border-brand-500/30" />
           <div>
             <h3 className="font-semibold text-lg leading-tight">{testimonial.name}</h3>
-            <p className="text-sm text-foreground/50 mt-0.5">{[testimonial.relation, testimonial.organization].filter(Boolean).join(" · ")}</p>
+            <p className="text-sm text-foreground/50 mt-0.5">{[testimonial.relation[lang], testimonial.organization].filter(Boolean).join(" · ")}</p>
             {testimonial.linkedin && (
               <a
                 href={testimonial.linkedin}
@@ -119,23 +122,24 @@ function TestimonialModal({ testimonial, onClose, onNext, onPrev }: {
                 className="inline-flex mt-1 items-center gap-1 text-xs text-brand-500 hover:text-brand-400 transition-colors"
               >
                 <LinkedinIcon size={14} />
-                Ver LinkedIn
+                {t.testimonials.viewLinkedin}
               </a>
             )}
           </div>
         </div>
 
         <blockquote className="text-sm sm:text-base text-foreground/80 leading-relaxed max-h-[40vh] overflow-y-auto pr-2 scrollbar-thin">
-          &ldquo;{testimonial.text}&rdquo;
+          &ldquo;{testimonial.text[lang]}&rdquo;
         </blockquote>
+        {t.testimonials.translated && <p className="mt-3 text-xs italic text-foreground/40">{t.testimonials.translated}</p>}
 
         <div className="flex items-center justify-between mt-6 pt-4 border-t border-border/50">
           <button onClick={onPrev} className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm text-foreground/70 hover:text-foreground hover:bg-muted transition-colors">
             <ChevronLeft className="w-4 h-4" />
-            Anterior
+            {t.testimonials.prev}
           </button>
           <button onClick={onNext} className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm text-foreground/70 hover:text-foreground hover:bg-muted transition-colors">
-            Próximo
+            {t.testimonials.next}
             <ChevronRight className="w-4 h-4" />
           </button>
         </div>
@@ -153,6 +157,7 @@ const columns = [
 export function Testimonials({ className }: { className?: string }) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const { unlock } = useAchievements();
+  const { t } = useLang();
   useEffect(() => {
     if (selectedIndex !== null) unlock("depoimento");
   }, [selectedIndex, unlock]);
@@ -163,7 +168,7 @@ export function Testimonials({ className }: { className?: string }) {
 
   return (
     <div className={className}>
-      <h3 className="sr-only">Depoimentos</h3>
+      <h3 className="sr-only">{t.testimonials.heading}</h3>
       <div className="relative flex h-[520px] md:absolute md:inset-0 md:h-auto flex-row justify-center gap-3 overflow-hidden rounded-2xl">
         {columns.map((col, c) => (
           <Marquee key={c} pauseOnHover vertical reverse={col.reverse} className={`flex-1 ${col.duration}`}>

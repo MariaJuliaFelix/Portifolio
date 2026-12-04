@@ -8,14 +8,14 @@ export const social = {
 
 /** Mesma ordem em que as seções aparecem na página. */
 export const navItems = [
-  { label: "Início", href: "#hero" },
-  { label: "Sobre", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projetos", href: "#projects" },
-  { label: "Contato", href: "#contact" },
+  { key: "home", href: "#hero" },
+  { key: "about", href: "#about" },
+  { key: "skills", href: "#skills" },
+  { key: "projects", href: "#projects" },
+  { key: "contact", href: "#contact" },
 ] as const;
 
-/** Arquivos ficam em /public. */
+/** Arquivos ficam em /public. Com o site em inglês, o currículo em inglês aparece primeiro. */
 export const resumes = [
   { lang: "PT", label: "Português", title: "Currículo — Português", href: "/cv-pt.pdf" },
   { lang: "EN", label: "English", title: "Resume — English", href: "/cv-en.pdf" },

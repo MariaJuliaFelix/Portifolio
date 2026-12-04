@@ -3,8 +3,10 @@
 import { useEffect } from "react";
 import { Download, X } from "lucide-react";
 import type { Resume } from "@/data/site";
+import { useLang } from "@/i18n/LanguageProvider";
 
 export function ResumeModal({ resume, onClose }: { resume: Resume; onClose: () => void }) {
+  const { t } = useLang();
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     document.body.style.overflow = "hidden";
@@ -28,9 +30,9 @@ export function ResumeModal({ resume, onClose }: { resume: Resume; onClose: () =
               className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-brand-500 to-brand2-500 text-white rounded-lg text-sm font-medium hover:opacity-90 transition-opacity"
             >
               <Download className="w-4 h-4" aria-hidden="true" />
-              Baixar
+              {t.resume.download}
             </a>
-            <button onClick={onClose} className="p-2 rounded-lg hover:bg-foreground/10 transition-colors" aria-label="Fechar">
+            <button onClick={onClose} className="p-2 rounded-lg hover:bg-foreground/10 transition-colors" aria-label={t.resume.close}>
               <X className="w-[18px] h-[18px]" />
             </button>
           </div>

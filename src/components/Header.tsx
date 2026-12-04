@@ -5,10 +5,13 @@ import { AnimatedThemeToggler } from "./ui/animated-theme-toggler";
 import { navItems } from "@/data/site";
 import { FestiveToggle } from "./festive/FestiveToggle";
 import { ChristmasLights } from "./festive/ChristmasLights";
+import { LanguageToggle } from "./LanguageToggle";
+import { useLang } from "@/i18n/LanguageProvider";
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { t } = useLang();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -32,33 +35,34 @@ export function Header() {
       }`}
     >
       <nav className="relative z-10 max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-        <a href="#hero" className="font-bold text-lg" aria-label="Maria Julia Felix — voltar ao início">
+        <a href="#hero" className="shrink-0 font-bold text-[15px] min-[400px]:text-base sm:text-lg" aria-label={t.nav.backHome}>
           <span className="gradient-text">MARIAJULIAFELIX</span>
-          <span className="text-muted-foreground font-normal">.dev</span>
+          <span className="hidden min-[360px]:inline text-muted-foreground font-normal">.dev</span>
         </a>
 
         {/* Desktop nav */}
         <ul className="hidden md:flex gap-1 text-sm">
           {navItems.map((item) => (
-            <li key={item.label}>
+            <li key={item.key}>
               <a
                 href={item.href}
                 className="px-4 py-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-card transition-all duration-200"
               >
-                {item.label}
+                {t.nav[item.key]}
               </a>
             </li>
           ))}
         </ul>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-0.5 sm:gap-2">
+          <LanguageToggle />
           <FestiveToggle />
           <AnimatedThemeToggler variant="star" />
           {/* Mobile toggle */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             className="md:hidden p-2 rounded-lg hover:bg-card transition"
-            aria-label={mobileOpen ? "Fechar menu de navegação" : "Abrir menu de navegação"}
+            aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
             aria-controls="mobile-menu"
             aria-expanded={mobileOpen}
           >
@@ -96,7 +100,7 @@ export function Header() {
         >
           <ul className="flex flex-col p-3 gap-1">
             {navItems.map((item, i) => (
-              <li key={item.label}>
+              <li key={item.key}>
                 <a
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
@@ -104,7 +108,7 @@ export function Header() {
                   className="flex items-center gap-3 py-3.5 px-4 rounded-xl text-base font-medium text-muted-foreground hover:text-foreground hover:bg-brand-500/10 transition-all duration-200"
                   style={{ transitionDelay: mobileOpen ? `${i * 50}ms` : "0ms" }}
                 >
-                  {item.label}
+                  {t.nav[item.key]}
                 </a>
               </li>
             ))}

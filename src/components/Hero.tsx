@@ -16,33 +16,39 @@ import { launchFireworks } from "./festive/fireworks";
 import { PixelTree } from "./festive/PixelTree";
 import { useAchievements } from "./achievements/AchievementsProvider";
 import { daysUntilNewYear, newYear } from "@/lib/season";
+import { useLang } from "@/i18n/LanguageProvider";
+import type { UI } from "@/i18n/ui";
 
 const links = [
   { Icon: GithubIcon, label: "GitHub", href: social.github, gradient: "from-gray-700 to-gray-900 dark:from-gray-600 dark:to-gray-800" },
   { Icon: LinkedinIcon, label: "LinkedIn", href: social.linkedin, gradient: "from-brand-500 to-brand-700" },
 ];
 
-const terminalLines: { text: string; className: string }[] = [
-  { text: "→ whoami", className: "text-brand-400" },
-  { text: "  Full-Stack Developer & AI", className: "text-neutral-200" },
-  { text: " ", className: "text-neutral-500" },
-  { text: "→ Formação", className: "text-brand-400" },
-  { text: "  Téc. em Informática", className: "text-brand2-400" },
-  { text: "  Téc. em Dev de Sistemas", className: "text-brand2-400" },
-  { text: "  Futura Cientista da Comp.", className: "text-brand2-400" },
-  { text: " ", className: "text-neutral-500" },
+/** Cor de cada linha do terminal (o texto vem de src/i18n/ui.ts, na mesma ordem). */
+const terminalColors = [
+  "text-brand-400",
+  "text-neutral-200",
+  "text-neutral-500",
+  "text-brand-400",
+  "text-brand2-400",
+  "text-brand2-400",
+  "text-brand2-400",
 ];
 
-function festiveLines(): { text: string; className: string }[] {
+function terminalLines(t: UI): { text: string; className: string }[] {
+  return [
+    ...t.hero.terminal.map((text, i) => ({ text, className: terminalColors[i] ?? "text-neutral-200" })),
+    { text: " ", className: "text-neutral-500" },
+  ];
+}
+
+function festiveLines(t: UI): { text: string; className: string }[] {
   const now = new Date();
   const year = newYear(now);
   const days = daysUntilNewYear(now);
   return [
-    { text: `→ git commit -m "feliz ${year}"`, className: "text-yellow-300" },
-    {
-      text: days > 0 ? `  faltam ${days} ${days === 1 ? "dia" : "dias"} para ${year}` : `  🎆 ${year} chegou!`,
-      className: "text-red-400",
-    },
+    { text: `→ git commit -m "${t.hero.commitMsg(year)}"`, className: "text-yellow-300" },
+    { text: days > 0 ? t.hero.daysLeft(days, year) : t.hero.yearArrived(year), className: "text-red-400" },
     { text: " ", className: "text-neutral-500" },
   ];
 }
@@ -74,7 +80,10 @@ export function Hero() {
   const isLarge = useMediaQuery("(min-width: 1024px)");
   const closePreview = useCallback(() => setCvPreview(null), []);
   const { enabled: festive } = useFestive();
-  const lines = festive ? [...terminalLines, ...festiveLines()] : terminalLines;
+  const { lang, t } = useLang();
+  const lines = festive ? [...terminalLines(t), ...festiveLines(t)] : terminalLines(t);
+  // Com o site em inglês, o currículo em inglês vem primeiro.
+  const orderedResumes = lang === "en" ? [...resumes].reverse() : resumes;
 
   const { unlock } = useAchievements();
   const celebrate = (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -110,19 +119,19 @@ export function Hero() {
           {festive ? (
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-red-500/40 bg-red-500/10 mb-6 shadow-sm shadow-red-500/10">
               <PixelTree className="w-4 h-5" />
-              <span className="text-sm font-medium text-red-600 dark:text-red-400">Boas festas e um {newYear()} cheio de código!</span>
+              <span className="text-sm font-medium text-red-600 dark:text-red-400">{t.hero.festiveBadge(newYear())}</span>
             </div>
           ) : (
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-green-500/40 bg-green-500/10 mb-6 shadow-sm shadow-green-500/10">
               <span className="w-2.5 h-2.5 rounded-full bg-green-600 animate-pulse shadow-lg shadow-green-400/50" />
-              <span className="text-sm font-medium text-green-600 dark:text-green-400">Transformando desafios em código!</span>
+              <span className="text-sm font-medium text-green-600 dark:text-green-400">{t.hero.badge}</span>
             </div>
           )}
 
           <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.1]" aria-label="Hello World! Maria Julia Felix">
             <span className="block" aria-hidden="true">
               {festive ? (
-                <button type="button" tabIndex={-1} onClick={celebrate} className="cursor-pointer" title="Clique para soltar fogos 🎆">
+                <button type="button" tabIndex={-1} onClick={celebrate} className="cursor-pointer" title={t.hero.fireworksTitle}>
                   <HyperText text="Hello World!" duration={1000} />
                 </button>
               ) : (
@@ -133,7 +142,7 @@ export function Hero() {
           </h1>
 
           <p className="mt-5 max-w-md text-base md:text-lg text-foreground/60">
-            Desenvolvedora Full-Stack apaixonada por IA. Crio interfaces em Next.js e treino modelos de visão computacional que resolvem problemas reais.
+            {t.hero.summary}
           </p>
 
           <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 mt-8">
@@ -161,13 +170,13 @@ export function Hero() {
                 className="group relative w-full sm:w-auto flex items-center justify-center gap-2.5 rounded-xl overflow-hidden transition-all duration-300 hover:scale-105 active:scale-95 px-6 py-3 shadow-lg shadow-brand-500/25 hover:shadow-xl hover:shadow-brand-500/30 bg-gradient-to-r from-brand2-500 to-brand-500"
               >
                 <FileText className="w-5 h-5 text-white" aria-hidden="true" />
-                <span className="font-medium text-white text-sm">Currículo</span>
+                <span className="font-medium text-white text-sm">{t.hero.resume}</span>
                 <ChevronDown className={`w-4 h-4 text-white transition-transform duration-200 ${cvOpen ? "rotate-180" : ""}`} aria-hidden="true" />
               </button>
 
               {cvOpen && (
                 <div role="menu" className="absolute bottom-full mb-2 sm:bottom-auto sm:top-full sm:mt-2 left-0 right-0 sm:right-auto sm:min-w-[170px] rounded-xl border border-border/50 bg-card/95 backdrop-blur-md shadow-2xl shadow-brand-500/10 overflow-hidden z-50">
-                  {resumes.map((resume) => (
+                  {orderedResumes.map((resume) => (
                     <button
                       key={resume.lang}
                       role="menuitem"
@@ -188,12 +197,12 @@ export function Hero() {
         <FadeIn className="flex-1 w-full flex justify-center md:justify-end relative z-10" direction="right" delay={0.3} duration={0.8}>
           <div className="relative sm:pr-28 lg:pr-36">
             <div className="w-[300px] sm:w-[320px] lg:w-[400px]">
-              <Terminal key={festive ? "festive" : "default"} className="border-brand-500/20 shadow-2xl shadow-brand-500/5">
+              <Terminal key={`${festive ? "festive" : "default"}-${lang}`} className="border-brand-500/20 shadow-2xl shadow-brand-500/5">
                 <TypingAnimation className="text-green-400">{`maria@dev:~$`}</TypingAnimation>
                 {lines.map((line, i) => (
                   <AnimatedSpan key={i} className={line.className}>{line.text}</AnimatedSpan>
                 ))}
-                <TypingAnimation className="text-green-400">{`→ Prazer em te conhecer! `}</TypingAnimation>
+                <TypingAnimation className="text-green-400">{t.hero.terminalBye}</TypingAnimation>
               </Terminal>
             </div>
 

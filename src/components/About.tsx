@@ -1,7 +1,10 @@
+"use client";
+
 import { Briefcase, GraduationCap, type LucideIcon } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 import { Testimonials } from "./Testimonials";
 import { education, experiences } from "@/data/experience";
+import { useLang } from "@/i18n/LanguageProvider";
 
 type TimelineItem = { period: string; title: string; subtitle: string; description?: string };
 
@@ -55,30 +58,31 @@ function TimelineCard({ title, icon: Icon, color, items }: {
 }
 
 export function About() {
+  const { lang, t } = useLang();
   return (
     <section id="about" className="relative py-20 md:py-28 px-4 overflow-hidden scroll-mt-16">
       <div aria-hidden="true" className="absolute top-1/2 left-0 w-[300px] h-[300px] bg-brand-500/5 rounded-full blur-3xl" />
 
       <div className="max-w-6xl mx-auto relative">
         <SectionHeading
-          title="Sobre"
-          highlight="Mim"
-          description="Minha trajetória até aqui e o que dizem as pessoas que trabalharam comigo."
+          title={t.about.title}
+          highlight={t.about.highlight}
+          description={t.about.description}
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-6">
             <TimelineCard
-              title="Experiência"
+              title={t.about.experience}
               icon={Briefcase}
               color="blue"
-              items={experiences.map((e) => ({ period: e.period, title: e.title, subtitle: e.company, description: e.description }))}
+              items={experiences.map((e) => ({ period: e.period[lang], title: e.title[lang], subtitle: e.company, description: e.description[lang] }))}
             />
             <TimelineCard
-              title="Formação"
+              title={t.about.education}
               icon={GraduationCap}
               color="cyan"
-              items={education.map((e) => ({ period: e.period, title: e.title, subtitle: e.institution }))}
+              items={education.map((e) => ({ period: e.period[lang], title: e.title[lang], subtitle: e.institution[lang] }))}
             />
           </div>
 
