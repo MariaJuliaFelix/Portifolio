@@ -7,18 +7,12 @@ import { FadeIn } from "./ui/motion-wrapper";
 import { SectionHeading } from "./SectionHeading";
 import { GithubIcon, LinkedinIcon } from "./icons";
 import { social } from "@/data/site";
+import { useLang } from "@/i18n/LanguageProvider";
 
 type Status = "idle" | "loading" | "success" | "error";
 
 const inputClass =
   "w-full px-4 py-3 rounded-xl border border-border/50 bg-background/50 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500/50 transition placeholder:text-foreground/30";
-
-const buttonLabel: Record<Status, string> = {
-  idle: "Enviar mensagem",
-  loading: "Enviando...",
-  success: "Enviado com sucesso!",
-  error: "Erro ao enviar. Tente novamente.",
-};
 
 const orbitItemClass =
   "w-12 h-12 rounded-full bg-card border border-border/50 flex items-center justify-center hover:scale-110 hover:border-brand-500/50 transition-all shadow-md";
@@ -27,6 +21,7 @@ export function Contact() {
   const [formData, setFormData] = useState({ name: "", email: "", message: "", website: "" });
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const { lang, t } = useLang();
 
   const update = (field: keyof typeof formData) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setFormData((prev) => ({ ...prev, [field]: e.target.value }));
@@ -44,7 +39,7 @@ export function Contact() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, lang }),
       });
 
       if (res.ok) {
@@ -68,31 +63,31 @@ export function Contact() {
 
       <div className="max-w-6xl mx-auto relative">
         <SectionHeading
-          title="Vamos"
-          highlight="conversar"
-          suffix="?"
-          description="Tem um projeto ou só quer trocar uma ideia? Me chama!"
+          title={t.contact.title}
+          highlight={t.contact.highlight}
+          suffix={t.contact.suffix}
+          description={t.contact.description}
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
           <FadeIn direction="left" delay={0.2}>
             <form onSubmit={handleSubmit} className="space-y-4 p-6 rounded-2xl border border-border/50 bg-card/50 backdrop-blur-sm">
               <div>
-                <label htmlFor="name" className="block text-sm font-medium mb-2">Nome</label>
-                <input type="text" id="name" name="name" autoComplete="name" required maxLength={100} value={formData.name} onChange={update("name")} className={inputClass} placeholder="Seu nome" />
+                <label htmlFor="name" className="block text-sm font-medium mb-2">{t.contact.name}</label>
+                <input type="text" id="name" name="name" autoComplete="name" required maxLength={100} value={formData.name} onChange={update("name")} className={inputClass} placeholder={t.contact.namePlaceholder} />
               </div>
               <div>
-                <label htmlFor="email" className="block text-sm font-medium mb-2">E-mail</label>
-                <input type="email" id="email" name="email" autoComplete="email" required maxLength={200} value={formData.email} onChange={update("email")} className={inputClass} placeholder="seu@email.com" />
+                <label htmlFor="email" className="block text-sm font-medium mb-2">{t.contact.email}</label>
+                <input type="email" id="email" name="email" autoComplete="email" required maxLength={200} value={formData.email} onChange={update("email")} className={inputClass} placeholder={t.contact.emailPlaceholder} />
               </div>
               <div>
-                <label htmlFor="message" className="block text-sm font-medium mb-2">Mensagem</label>
-                <textarea id="message" name="message" required rows={4} maxLength={5000} value={formData.message} onChange={update("message")} className={`${inputClass} resize-none`} placeholder="Me conta sobre sua ideia ou oportunidade..." />
+                <label htmlFor="message" className="block text-sm font-medium mb-2">{t.contact.message}</label>
+                <textarea id="message" name="message" required rows={4} maxLength={5000} value={formData.message} onChange={update("message")} className={`${inputClass} resize-none`} placeholder={t.contact.messagePlaceholder} />
               </div>
 
               {/* Honeypot anti-spam: invisível para pessoas */}
               <div className="hidden" aria-hidden="true">
-                <label htmlFor="website">Não preencha este campo</label>
+                <label htmlFor="website">{t.contact.honeypot}</label>
                 <input type="text" id="website" name="website" tabIndex={-1} autoComplete="off" value={formData.website} onChange={update("website")} />
               </div>
 
@@ -102,11 +97,11 @@ export function Contact() {
                 className="w-full py-3 px-4 bg-gradient-to-r from-brand-500 to-brand2-500 text-white rounded-xl font-medium text-sm hover:opacity-90 hover:shadow-lg hover:shadow-brand-500/20 transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 {status === "loading" ? <Loader2 className="w-4 h-4 animate-spin" /> : status === "success" ? <CheckCircle className="w-4 h-4" /> : <Send className="w-4 h-4" />}
-                {buttonLabel[status]}
+                {t.contact.status[status]}
               </button>
 
               <p role="status" aria-live="polite" className="text-xs text-center min-h-4 text-foreground/60">
-                {status === "error" && (errorMessage || <>Se preferir, escreva direto para <a className="text-brand-500 underline" href={`mailto:${social.email}`}>{social.email}</a>.</>)}
+                {status === "error" && (errorMessage || <>{t.contact.writeDirectly} <a className="text-brand-500 underline" href={`mailto:${social.email}`}>{social.email}</a>.</>)}
               </p>
             </form>
           </FadeIn>
@@ -128,7 +123,7 @@ export function Contact() {
               </div>
 
               <OrbitingCircles radius={90} duration={18} delay={0}>
-                <a href={`mailto:${social.email}`} className={orbitItemClass} aria-label="Enviar e-mail">
+                <a href={`mailto:${social.email}`} className={orbitItemClass} aria-label={t.contact.sendEmail}>
                   <Mail className="w-5 h-5 text-brand-500" aria-hidden="true" />
                 </a>
               </OrbitingCircles>
@@ -143,9 +138,9 @@ export function Contact() {
                 </a>
               </OrbitingCircles>
               <OrbitingCircles radius={160} duration={25} delay={18.5} reverse>
-                <div className={orbitItemClass} title="Garça/SP — Brasil">
+                <div className={orbitItemClass} title={t.contact.location}>
                   <MapPin className="w-5 h-5 text-brand2-500" aria-hidden="true" />
-                  <span className="sr-only">Garça/SP — Brasil</span>
+                  <span className="sr-only">{t.contact.location}</span>
                 </div>
               </OrbitingCircles>
             </div>

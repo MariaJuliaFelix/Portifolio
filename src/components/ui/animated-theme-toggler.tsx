@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { Moon, Sun } from "lucide-react"
+import { useLang } from "@/i18n/LanguageProvider"
 
 const clipPaths: Record<string, (x: number, y: number, r: number) => string> = {
   circle: (x, y, r) => `circle(${r}px at ${x}px ${y}px)`,
@@ -30,6 +31,7 @@ interface AnimatedThemeTogglerProps {
 export function AnimatedThemeToggler({ variant = "star" }: AnimatedThemeTogglerProps) {
   const [dark, setDark] = useState(true)
   const buttonRef = useRef<HTMLButtonElement>(null)
+  const { t } = useLang()
 
   useEffect(() => {
     const stored = localStorage.getItem("theme")
@@ -98,8 +100,8 @@ export function AnimatedThemeToggler({ variant = "star" }: AnimatedThemeTogglerP
     <button
       ref={buttonRef}
       onClick={toggle}
-      aria-label={dark ? "Ativar modo claro" : "Ativar modo escuro"}
-      className="relative p-2 rounded-xl hover:bg-card border border-transparent hover:border-border/50 transition-all duration-200 hover:scale-110 active:scale-95"
+      aria-label={dark ? t.theme.toLight : t.theme.toDark}
+      className="relative p-1.5 sm:p-2 rounded-xl hover:bg-card border border-transparent hover:border-border/50 transition-all duration-200 hover:scale-110 active:scale-95"
     >
       <Sun className={`w-[18px] h-[18px] transition-all duration-300 ${dark ? "rotate-90 scale-0 absolute inset-0 m-auto" : "rotate-0 scale-100"}`} />
       <Moon className={`w-[18px] h-[18px] transition-all duration-300 ${dark ? "rotate-0 scale-100" : "-rotate-90 scale-0 absolute inset-0 m-auto"}`} />

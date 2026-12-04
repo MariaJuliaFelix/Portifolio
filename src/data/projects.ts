@@ -1,10 +1,15 @@
 import { SITE_URL } from "./site";
+import type { Text } from "@/i18n/LanguageProvider";
 
 export type ProjectAccent = "blue" | "orange" | "green" | "purple" | "cyan" | "pink" | "amber" | "brand";
 
+/**
+ * Todo texto que aparece no site fica nas duas línguas: { pt: "...", en: "..." }.
+ * Ao mudar um texto em português, lembre de atualizar o inglês logo abaixo.
+ */
 export type Project = {
   title: string;
-  description: string;
+  description: Text;
   tags: string[];
   github: string;
   /** Link do projeto publicado. Deixe vazio se não houver deploy. */
@@ -17,21 +22,21 @@ export type Project = {
   details: ProjectDetails;
 };
 
-export type ProjectShot = { src: string; alt: string; caption?: string };
+export type ProjectShot = { src: string; alt: Text; caption?: Text };
 
 export type ProjectDetails = {
   /** Usado no link direto: seusite.com/#projeto-<slug> */
   slug: string;
   /** Ex.: "Projeto pessoal", "Projeto em equipe" */
-  context: string;
+  context: Text;
   /** OBJETIVO: o problema que o projeto resolve. */
-  mission: string;
+  mission: Text;
   /** O QUE EU FIZ: entregas concretas, uma por item. */
-  built: string[];
+  built: Text[];
   /** BOSS FIGHTS: desafios e como foram resolvidos. */
-  challenges: { problem: string; solution: string }[];
+  challenges: { problem: Text; solution: Text }[];
   /** RECOMPENSA: resultado e aprendizados. */
-  results: string[];
+  results: Text[];
   /** Prints da galeria (a primeira aparece grande). */
   gallery: ProjectShot[];
   /**
@@ -44,44 +49,86 @@ export type ProjectDetails = {
 export const projects: Project[] = [
   {
     title: "Plate Detection",
-    description:
-      "Sistema de detecção e registro de placas veiculares em tempo real usando visão computacional. Arquitetura Server-Client com comunicação via gRPC/Protobuf.",
+    description: {
+      pt: "Sistema de detecção e registro de placas veiculares em tempo real usando visão computacional. Arquitetura Server-Client com comunicação via gRPC/Protobuf.",
+      en: "Real-time license plate detection and logging system built with computer vision. Client-server architecture communicating over gRPC/Protobuf.",
+    },
     tags: ["Python", "EasyOCR", "Protobuf", "OpenCV", "gRPC"],
     github: "https://github.com/MariaJuliaFelix/Plate_Detection",
     image: "/projects/plate.png",
     accent: "purple",
     details: {
       slug: "plate-detection",
-      context: "Projeto em equipe · Visão computacional",
-      mission:
-        "Identificar e registrar placas de veículos direto do vídeo de uma câmera, em tempo real, sem ninguém precisando olhar a tela. Cada carro que passa vira um registro com a placa lida, o tipo da placa e o horário.",
+      context: { pt: "Projeto em equipe · Visão computacional", en: "Team project · Computer vision" },
+      mission: {
+        pt: "Identificar e registrar placas de veículos direto do vídeo de uma câmera, em tempo real, sem ninguém precisando olhar a tela. Cada carro que passa vira um registro com a placa lida, o tipo da placa e o horário.",
+        en: "Identify and log vehicle license plates straight from a camera feed, in real time, with no one having to watch the screen. Every car that drives by becomes a record with the plate number, the plate type and the timestamp.",
+      },
       built: [
-        "Treino de um modelo YOLO para encontrar placas, com um dataset próprio coletado e anotado em ângulos e iluminações diferentes.",
-        "Arquitetura cliente-servidor com gRPC: o cliente captura os frames da câmera (ou de um stream RTSP) e envia compactados em Protocol Buffers.",
-        "No servidor, a placa é detectada, recortada e lida com EasyOCR, e o tipo de placa é validado.",
-        "Cada leitura gera um registro em JSON com caracteres, tipo, horário e o caminho das imagens salvas (frame inteiro e recorte da placa).",
+        {
+          pt: "Treino de um modelo YOLO para encontrar placas, com um dataset próprio coletado e anotado em ângulos e iluminações diferentes.",
+          en: "Trained a YOLO model to find license plates, using a custom dataset collected and labeled across different angles and lighting conditions.",
+        },
+        {
+          pt: "Arquitetura cliente-servidor com gRPC: o cliente captura os frames da câmera (ou de um stream RTSP) e envia compactados em Protocol Buffers.",
+          en: "Client-server architecture with gRPC: the client captures frames from the camera (or an RTSP stream) and sends them compressed as Protocol Buffers.",
+        },
+        {
+          pt: "No servidor, a placa é detectada, recortada e lida com EasyOCR, e o tipo de placa é validado.",
+          en: "On the server, the plate is detected, cropped and read with EasyOCR, and the plate type is validated.",
+        },
+        {
+          pt: "Cada leitura gera um registro em JSON com caracteres, tipo, horário e o caminho das imagens salvas (frame inteiro e recorte da placa).",
+          en: "Each reading produces a JSON record with the characters, type, timestamp and the paths of the saved images (full frame and plate crop).",
+        },
       ],
       challenges: [
         {
-          problem: "O OCR erra muito em placas inclinadas, borradas ou com pouca luz.",
-          solution:
-            "O OCR roda só no recorte da placa, não no frame inteiro, e o dataset de treino foi montado com ângulos e iluminações variados.",
+          problem: {
+            pt: "O OCR erra muito em placas inclinadas, borradas ou com pouca luz.",
+            en: "OCR makes a lot of mistakes on tilted, blurry or poorly lit plates.",
+          },
+          solution: {
+            pt: "O OCR roda só no recorte da placa, não no frame inteiro, e o dataset de treino foi montado com ângulos e iluminações variados.",
+            en: "OCR runs only on the plate crop, not the whole frame, and the training dataset was built with varied angles and lighting.",
+          },
         },
         {
-          problem: "Mandar vídeo pela rede sem travar o processamento.",
-          solution: "Frames comprimidos e serializados em Protobuf via gRPC, bem mais leve que enviar imagens em JSON por REST.",
+          problem: {
+            pt: "Mandar vídeo pela rede sem travar o processamento.",
+            en: "Sending video over the network without stalling processing.",
+          },
+          solution: {
+            pt: "Frames comprimidos e serializados em Protobuf via gRPC, bem mais leve que enviar imagens em JSON por REST.",
+            en: "Frames are compressed and serialized with Protobuf over gRPC, much lighter than sending images as JSON over REST.",
+          },
         },
       ],
       results: [
-        "Pipeline completo de visão computacional, do dataset à resposta do servidor.",
-        "A detecção do modelo leva cerca de 20 ms por frame (medido no terminal do servidor).",
-        "Imagens e registros salvos para conferir depois cada placa lida.",
+        {
+          pt: "Pipeline completo de visão computacional, do dataset à resposta do servidor.",
+          en: "A complete computer vision pipeline, from the dataset to the server response.",
+        },
+        {
+          pt: "A detecção do modelo leva cerca de 20 ms por frame (medido no terminal do servidor).",
+          en: "Model detection takes about 20 ms per frame (measured in the server terminal).",
+        },
+        {
+          pt: "Imagens e registros salvos para conferir depois cada placa lida.",
+          en: "Saved images and records make it possible to review every plate that was read.",
+        },
       ],
       gallery: [
         {
           src: "/projects/plate.png",
-          alt: "Servidor do Plate Detection detectando a placa de um carro, com o log do OCR no terminal",
-          caption: "Servidor rodando: caixa verde na placa detectada e o resultado do OCR no terminal.",
+          alt: {
+            pt: "Servidor do Plate Detection detectando a placa de um carro, com o log do OCR no terminal",
+            en: "Plate Detection server detecting a car's license plate, with the OCR log in the terminal",
+          },
+          caption: {
+            pt: "Servidor rodando: caixa verde na placa detectada e o resultado do OCR no terminal.",
+            en: "Server running: green box on the detected plate and the OCR result in the terminal.",
+          },
         },
       ],
       video: "",
@@ -89,8 +136,10 @@ export const projects: Project[] = [
   },
   {
     title: "Burg Go",
-    description:
-      "Aplicação completa de cardápio digital com sistema de pedidos, carrinho de compras, interface responsiva e painel administrativo para o restaurante.",
+    description: {
+      pt: "Aplicação completa de cardápio digital com sistema de pedidos, carrinho de compras, interface responsiva e painel administrativo para o restaurante.",
+      en: "Complete digital menu app with ordering, a shopping cart, a responsive interface and an admin panel for the restaurant.",
+    },
     tags: ["HTML", "CSS/SASS", "API REST"],
     github: "https://github.com/MariaJuliaFelix/BurgGo",
     site: "https://mariajuliafelix.github.io/BurgGo/",
@@ -98,42 +147,92 @@ export const projects: Project[] = [
     accent: "orange",
     details: {
       slug: "burg-go",
-      context: "Projeto pessoal · Front-end",
-      mission:
-        "Simular a experiência real de pedir um lanche online, do cardápio até acompanhar o pedido, usando só JavaScript puro, sem framework, para dominar de verdade a base do front-end.",
+      context: { pt: "Projeto pessoal · Front-end", en: "Personal project · Front-end" },
+      mission: {
+        pt: "Simular a experiência real de pedir um lanche online, do cardápio até acompanhar o pedido, usando só JavaScript puro, sem framework, para dominar de verdade a base do front-end.",
+        en: "Recreate the real experience of ordering food online, from the menu to tracking the order, using only vanilla JavaScript with no framework, to truly master front-end fundamentals.",
+      },
       built: [
-        "Cardápio carregado de uma API REST de lanches, com os produtos montados dinamicamente na tela.",
-        "Carrinho, finalização da compra com modais de entrega e pagamento, e acompanhamento do status do pedido.",
-        "CSS organizado em SASS com partials, variáveis e mixins, importados por um arquivo principal.",
-        "JavaScript dividido em módulos: manipulação do DOM, requisições à API e controle do estado do pedido.",
+        {
+          pt: "Cardápio carregado de uma API REST de lanches, com os produtos montados dinamicamente na tela.",
+          en: "Menu loaded from a burger REST API, with products rendered dynamically on the page.",
+        },
+        {
+          pt: "Carrinho, finalização da compra com modais de entrega e pagamento, e acompanhamento do status do pedido.",
+          en: "Cart, checkout with delivery and payment modals, and order status tracking.",
+        },
+        {
+          pt: "CSS organizado em SASS com partials, variáveis e mixins, importados por um arquivo principal.",
+          en: "CSS organized in SASS with partials, variables and mixins, imported by a main file.",
+        },
+        {
+          pt: "JavaScript dividido em módulos: manipulação do DOM, requisições à API e controle do estado do pedido.",
+          en: "JavaScript split into modules: DOM manipulation, API requests and order state management.",
+        },
       ],
       challenges: [
         {
-          problem: "Manter carrinho, pedido e tela sincronizados sem React ou outro framework.",
-          solution: "Separei o estado do pedido da parte que desenha a tela, então toda mudança passa por um só lugar e a interface é atualizada a partir dele.",
+          problem: {
+            pt: "Manter carrinho, pedido e tela sincronizados sem React ou outro framework.",
+            en: "Keeping the cart, the order and the UI in sync without React or any other framework.",
+          },
+          solution: {
+            pt: "Separei o estado do pedido da parte que desenha a tela, então toda mudança passa por um só lugar e a interface é atualizada a partir dele.",
+            en: "I separated the order state from the rendering code, so every change goes through a single place and the UI is updated from it.",
+          },
         },
         {
-          problem: "Os modais e a página quebravam em telas pequenas.",
-          solution: "Refiz o layout responsivo para celular e tablet, incluindo os modais de entrega e pagamento.",
+          problem: {
+            pt: "Os modais e a página quebravam em telas pequenas.",
+            en: "The modals and the page broke on small screens.",
+          },
+          solution: {
+            pt: "Refiz o layout responsivo para celular e tablet, incluindo os modais de entrega e pagamento.",
+            en: "I rebuilt the responsive layout for phones and tablets, including the delivery and payment modals.",
+          },
         },
       ],
       results: [
-        "Fluxo de compra completo funcionando no navegador e publicado no GitHub Pages.",
-        "Base sólida de JavaScript puro, consumo de API e organização de CSS com SASS.",
+        {
+          pt: "Fluxo de compra completo funcionando no navegador e publicado no GitHub Pages.",
+          en: "A complete checkout flow running in the browser and deployed on GitHub Pages.",
+        },
+        {
+          pt: "Base sólida de JavaScript puro, consumo de API e organização de CSS com SASS.",
+          en: "A solid foundation in vanilla JavaScript, API consumption and CSS organization with SASS.",
+        },
       ],
       gallery: [
-        { src: "/projects/cases/burggo-pagamento.jpg", alt: "Modal de pagamento do Burg Go no computador", caption: "Finalização do pedido: modal de pagamento." },
-        { src: "/projects/cases/burggo-tablet.jpg", alt: "Página inicial do Burg Go no tablet", caption: "Versão para tablet." },
-        { src: "/projects/cases/burggo-celular.jpg", alt: "Cardápio do Burg Go no celular", caption: "Cardápio no celular." },
-        { src: "/projects/cases/burggo-entrega.jpg", alt: "Modal de entrega do Burg Go no celular", caption: "Modal de entrega no celular." },
+        {
+          src: "/projects/cases/burggo-pagamento.jpg",
+          alt: { pt: "Modal de pagamento do Burg Go no computador", en: "Burg Go payment modal on desktop" },
+          caption: { pt: "Finalização do pedido: modal de pagamento.", en: "Checkout: payment modal." },
+        },
+        {
+          src: "/projects/cases/burggo-tablet.jpg",
+          alt: { pt: "Página inicial do Burg Go no tablet", en: "Burg Go home page on a tablet" },
+          caption: { pt: "Versão para tablet.", en: "Tablet version." },
+        },
+        {
+          src: "/projects/cases/burggo-celular.jpg",
+          alt: { pt: "Cardápio do Burg Go no celular", en: "Burg Go menu on a phone" },
+          caption: { pt: "Cardápio no celular.", en: "Menu on a phone." },
+        },
+        {
+          src: "/projects/cases/burggo-entrega.jpg",
+          alt: { pt: "Modal de entrega do Burg Go no celular", en: "Burg Go delivery modal on a phone" },
+          caption: { pt: "Modal de entrega no celular.", en: "Delivery modal on a phone." },
+        },
       ],
       video: "",
     },
   },
   {
     title: "Partida",
-    description:
-      "Landing page de um app gamificado para aprender placas de trânsito e passar na prova teórica do Detran, com seção de parcerias para autoescolas. Responsiva, acessível e com SEO/Open Graph.",
+    description: {
+      pt: "Landing page de um app gamificado para aprender placas de trânsito e passar na prova teórica do Detran, com seção de parcerias para autoescolas. Responsiva, acessível e com SEO/Open Graph.",
+      en: "Landing page for a gamified app that teaches traffic signs to help people pass Brazil's written driving test, with a partnership section for driving schools. Responsive, accessible and with SEO/Open Graph.",
+    },
     tags: ["Next.js", "React", "TypeScript", "TailwindCSS"],
     github: "https://github.com/MariaJuliaFelix/Partida",
     site: "https://partida-ten.vercel.app",
@@ -141,41 +240,90 @@ export const projects: Project[] = [
     accent: "amber",
     details: {
       slug: "partida",
-      context: "Projeto conceitual · Front-end",
-      mission:
-        "Muita gente reprova na prova teórica do Detran por decorar as placas sem entender. A Partida é a landing page de um app que ensina placas jogando, e ela precisa convencer dois públicos: quem vai tirar a carteira e as autoescolas que podem virar parceiras.",
+      context: { pt: "Projeto conceitual · Front-end", en: "Concept project · Front-end" },
+      mission: {
+        pt: "Muita gente reprova na prova teórica do Detran por decorar as placas sem entender. A Partida é a landing page de um app que ensina placas jogando, e ela precisa convencer dois públicos: quem vai tirar a carteira e as autoescolas que podem virar parceiras.",
+        en: "Many people fail Brazil's written driving test because they memorize traffic signs without understanding them. Partida is the landing page for an app that teaches signs through play, and it has to win over two audiences: people getting their license and the driving schools that could become partners.",
+      },
       built: [
-        "Landing page com 8 seções: hero com mock do app, problema, solução, passo a passo, diferenciais, depoimentos, área para autoescolas e chamada final.",
-        "Next.js 16 com App Router e Server Components, React 19, TypeScript e Tailwind CSS.",
-        "Componentes reutilizáveis e tipados (InfoCard e InfoCardHorizontal) para não repetir layout entre as seções.",
-        "Metadados de SEO e Open Graph, com next/font e next/image para carregar rápido.",
+        {
+          pt: "Landing page com 8 seções: hero com mock do app, problema, solução, passo a passo, diferenciais, depoimentos, área para autoescolas e chamada final.",
+          en: "Landing page with 8 sections: hero with an app mockup, problem, solution, step by step, highlights, testimonials, a driving school area and a final call to action.",
+        },
+        {
+          pt: "Next.js 16 com App Router e Server Components, React 19, TypeScript e Tailwind CSS.",
+          en: "Next.js 16 with App Router and Server Components, React 19, TypeScript and Tailwind CSS.",
+        },
+        {
+          pt: "Componentes reutilizáveis e tipados (InfoCard e InfoCardHorizontal) para não repetir layout entre as seções.",
+          en: "Reusable, typed components (InfoCard and InfoCardHorizontal) to avoid repeating layout across sections.",
+        },
+        {
+          pt: "Metadados de SEO e Open Graph, com next/font e next/image para carregar rápido.",
+          en: "SEO and Open Graph metadata, with next/font and next/image for fast loading.",
+        },
       ],
       challenges: [
         {
-          problem: "O menu mobile precisa funcionar para quem usa leitor de tela ou teclado.",
-          solution: "Menu com aria-expanded e aria-label, que fecha sozinho ao escolher uma seção.",
+          problem: {
+            pt: "O menu mobile precisa funcionar para quem usa leitor de tela ou teclado.",
+            en: "The mobile menu has to work for screen reader and keyboard users.",
+          },
+          solution: {
+            pt: "Menu com aria-expanded e aria-label, que fecha sozinho ao escolher uma seção.",
+            en: "A menu with aria-expanded and aria-label that closes on its own when a section is chosen.",
+          },
         },
         {
-          problem: "Com o header fixo, os links de âncora escondiam o título da seção.",
-          solution: "Rolagem suave com compensação da altura do header, então cada seção para no lugar certo.",
+          problem: {
+            pt: "Com o header fixo, os links de âncora escondiam o título da seção.",
+            en: "With a fixed header, anchor links hid the section titles.",
+          },
+          solution: {
+            pt: "Rolagem suave com compensação da altura do header, então cada seção para no lugar certo.",
+            en: "Smooth scrolling that offsets the header height, so each section stops in the right place.",
+          },
         },
       ],
       results: [
-        "Página publicada na Vercel, responsiva no celular, no tablet e no computador.",
-        "Os números e depoimentos da página são fictícios: o foco do projeto é design, copy e código.",
+        {
+          pt: "Página publicada na Vercel, responsiva no celular, no tablet e no computador.",
+          en: "Page deployed on Vercel, responsive on phones, tablets and desktops.",
+        },
+        {
+          pt: "Os números e depoimentos da página são fictícios: o foco do projeto é design, copy e código.",
+          en: "The numbers and testimonials on the page are fictional: the project focuses on design, copy and code.",
+        },
       ],
       gallery: [
-        { src: "/projects/cases/partida-hero.jpg", alt: "Topo da landing page da Partida no computador", caption: "Hero com a chamada principal e o mock do app." },
-        { src: "/projects/cases/partida-autoescolas.jpg", alt: "Seção para autoescolas da Partida", caption: "Seção para autoescolas, com painel de acompanhamento da turma." },
-        { src: "/projects/cases/partida-celular.jpg", alt: "Seção Como funciona da Partida no celular", caption: "\"Como funciona\" no celular." },
+        {
+          src: "/projects/cases/partida-hero.jpg",
+          alt: { pt: "Topo da landing page da Partida no computador", en: "Top of the Partida landing page on desktop" },
+          caption: { pt: "Hero com a chamada principal e o mock do app.", en: "Hero with the main headline and the app mockup." },
+        },
+        {
+          src: "/projects/cases/partida-autoescolas.jpg",
+          alt: { pt: "Seção para autoescolas da Partida", en: "Partida's driving school section" },
+          caption: {
+            pt: "Seção para autoescolas, com painel de acompanhamento da turma.",
+            en: "Driving school section, with a dashboard to track the class.",
+          },
+        },
+        {
+          src: "/projects/cases/partida-celular.jpg",
+          alt: { pt: "Seção Como funciona da Partida no celular", en: "Partida's How it works section on a phone" },
+          caption: { pt: "\"Como funciona\" no celular.", en: "\"How it works\" on a phone." },
+        },
       ],
       video: "",
     },
   },
   {
     title: "Portfólio",
-    description:
-      "Este site! Portfólio pessoal com animações, tema claro/escuro e formulário de contato que envia e-mail por uma API Route do Next.js.",
+    description: {
+      pt: "Este site! Portfólio pessoal com animações, tema claro/escuro e formulário de contato que envia e-mail por uma API Route do Next.js.",
+      en: "This website! Personal portfolio with animations, light/dark theme, Portuguese and English versions, and a contact form that sends email through a Next.js API Route.",
+    },
     tags: ["Next.js", "TypeScript", "TailwindCSS", "Motion"],
     github: "https://github.com/MariaJuliaFelix/Portifolio",
     site: SITE_URL,
@@ -183,35 +331,82 @@ export const projects: Project[] = [
     accent: "brand",
     details: {
       slug: "portfolio",
-      context: "Projeto pessoal · Front-end",
-      mission:
-        "Criar um portfólio que não parecesse template: que mostrasse quem eu sou (games e visão computacional), apresentasse meus projetos com detalhes e facilitasse o contato de recrutadores.",
+      context: { pt: "Projeto pessoal · Front-end", en: "Personal project · Front-end" },
+      mission: {
+        pt: "Criar um portfólio que não parecesse template: que mostrasse quem eu sou (games e visão computacional), apresentasse meus projetos com detalhes e facilitasse o contato de recrutadores.",
+        en: "Build a portfolio that didn't look like a template: one that shows who I am (games and computer vision), presents my projects in detail and makes it easy for recruiters to reach me.",
+      },
       built: [
-        "Next.js 14, TypeScript, Tailwind CSS e Motion para as animações, com tema claro e escuro.",
-        "Projetos como fases de um jogo: moldura de HUD, caixa de detecção no estilo YOLO, fase bloqueada e este modal de detalhes.",
-        "Sistema de conquistas que destrava enquanto a pessoa explora o site (tem até código secreto).",
-        "Formulário de contato que envia e-mail por uma API Route do Next.js com Nodemailer, e currículo em PT e EN.",
-        "Tema de fim de ano automático em dezembro, com neve em pixel art, pisca-pisca e fogos.",
+        {
+          pt: "Next.js 14, TypeScript, Tailwind CSS e Motion para as animações, com tema claro e escuro.",
+          en: "Next.js 14, TypeScript, Tailwind CSS and Motion for animations, with light and dark themes.",
+        },
+        {
+          pt: "Projetos como fases de um jogo: moldura de HUD, caixa de detecção no estilo YOLO, fase bloqueada e este modal de detalhes.",
+          en: "Projects as video game levels: HUD frame, YOLO-style detection box, a locked level and this details modal.",
+        },
+        {
+          pt: "Sistema de conquistas que destrava enquanto a pessoa explora o site (tem até código secreto).",
+          en: "An achievement system that unlocks as visitors explore the site (there's even a secret code).",
+        },
+        {
+          pt: "Formulário de contato que envia e-mail por uma API Route do Next.js com Nodemailer, e currículo em PT e EN.",
+          en: "Contact form that sends email through a Next.js API Route with Nodemailer, plus a resume in Portuguese and English.",
+        },
+        {
+          pt: "Site inteiro em português e inglês, com a escolha de idioma salva para a próxima visita.",
+          en: "The whole site in Portuguese and English, with the language choice saved for the next visit.",
+        },
+        {
+          pt: "Tema de fim de ano automático em dezembro, com neve em pixel art, pisca-pisca e fogos.",
+          en: "Automatic holiday theme in December, with pixel art snow, string lights and fireworks.",
+        },
       ],
       challenges: [
         {
-          problem: "Muita animação pode pesar ou incomodar.",
-          solution: "Tudo respeita o prefers-reduced-motion: quem pede menos movimento no sistema vê o site sem as animações.",
+          problem: { pt: "Muita animação pode pesar ou incomodar.", en: "Lots of animation can feel heavy or distracting." },
+          solution: {
+            pt: "Tudo respeita o prefers-reduced-motion: quem pede menos movimento no sistema vê o site sem as animações.",
+            en: "Everything respects prefers-reduced-motion: people who ask their system for less motion see the site without animations.",
+          },
         },
         {
-          problem: "Enviar e-mail sem expor senha e sem virar alvo de spam.",
-          solution:
-            "As credenciais ficam só no servidor (API Route). Os campos são validados e escapados, e um campo invisível (honeypot) barra bots.",
+          problem: {
+            pt: "Enviar e-mail sem expor senha e sem virar alvo de spam.",
+            en: "Sending email without exposing passwords or becoming a spam target.",
+          },
+          solution: {
+            pt: "As credenciais ficam só no servidor (API Route). Os campos são validados e escapados, e um campo invisível (honeypot) barra bots.",
+            en: "Credentials stay on the server only (API Route). Fields are validated and escaped, and an invisible field (honeypot) blocks bots.",
+          },
         },
       ],
       results: [
-        "Site publicado na Vercel e responsivo do celular ao computador.",
-        "Um lugar para mostrar não só o resultado, mas como cada projeto foi feito.",
+        {
+          pt: "Site publicado na Vercel e responsivo do celular ao computador.",
+          en: "Site deployed on Vercel and responsive from phone to desktop.",
+        },
+        {
+          pt: "Um lugar para mostrar não só o resultado, mas como cada projeto foi feito.",
+          en: "A place to show not just the result, but how each project was built.",
+        },
       ],
       gallery: [
-        { src: "/projects/cases/portfolio-inicio.jpg", alt: "Início do portfólio no computador", caption: "Início do site." },
-        { src: "/projects/cases/portfolio-projetos.jpg", alt: "Seção de projetos do portfólio com os cards de fases", caption: "Projetos como fases de jogo." },
-        { src: "/projects/cases/portfolio-celular.jpg", alt: "Portfólio aberto no celular", caption: "Versão para celular." },
+        {
+          src: "/projects/cases/portfolio-inicio.jpg",
+          alt: { pt: "Início do portfólio no computador", en: "Portfolio home on desktop" },
+          caption: { pt: "Início do site.", en: "Home section." },
+        },
+        {
+          src: "/projects/cases/portfolio-projetos.jpg",
+          alt: { pt: "Seção de projetos do portfólio com os cards de fases", en: "Portfolio projects section with the level cards" },
+          caption: { pt: "Projetos como fases de jogo.", en: "Projects as game levels." },
+        },
+        {
+          src: "/projects/cases/portfolio-celular.jpg",
+          alt: { pt: "Portfólio aberto no celular", en: "Portfolio on a phone" },
+          caption: { pt: "Versão para celular.", en: "Mobile version." },
+        },
       ],
       video: "",
     },
@@ -222,14 +417,20 @@ export type LockedProject = {
   /** Nome que aparece no cartucho. Use "???" para manter segredo. */
   title: string;
   /** Dica curta do que vem por aí. */
-  hint: string;
+  hint: Text;
   /** Tecnologias já reveladas (opcional). */
-  tags?: string[];
+  tags?: Text[];
 };
 
 /** Projeto em desenvolvimento: aparece como uma fase bloqueada. Remova (null) quando não houver. */
 export const lockedProject: LockedProject | null = {
   title: "???",
-  hint: "Projeto em desenvolvimento. Esta fase ainda não foi desbloqueada.",
-  tags: ["IA", "???"],
+  hint: {
+    pt: "Projeto em desenvolvimento. Esta fase ainda não foi desbloqueada.",
+    en: "Project in development. This level hasn't been unlocked yet.",
+  },
+  tags: [
+    { pt: "IA", en: "AI" },
+    { pt: "???", en: "???" },
+  ],
 };

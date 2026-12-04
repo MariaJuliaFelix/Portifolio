@@ -5,6 +5,7 @@ import { SITE_URL } from "@/data/site";
 import { FestiveProvider } from "@/components/festive/FestiveProvider";
 import { PixelSnow } from "@/components/festive/PixelSnow";
 import { AchievementsProvider } from "@/components/achievements/AchievementsProvider";
+import { LanguageProvider, languageBootScript } from "@/i18n/LanguageProvider";
 
 const inter = Inter({ subsets: ["latin"] });
 /** Fonte pixel usada só em detalhes de interface (HUD, rótulos, conquistas). */
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
     description,
     url: SITE_URL,
     locale: "pt_BR",
+    alternateLocale: ["en_US"],
     type: "website",
     images: ["/projects/portifolio.png"],
   },
@@ -45,14 +47,17 @@ export default function RootLayout({
             }
           })();
         `}} />
+        <script dangerouslySetInnerHTML={{ __html: languageBootScript }} />
       </head>
       <body className={`${inter.className} ${pixel.variable} antialiased`}>
-        <FestiveProvider>
-          <AchievementsProvider>
-            {children}
-            <PixelSnow />
-          </AchievementsProvider>
-        </FestiveProvider>
+        <LanguageProvider>
+          <FestiveProvider>
+            <AchievementsProvider>
+              {children}
+              <PixelSnow />
+            </AchievementsProvider>
+          </FestiveProvider>
+        </LanguageProvider>
       </body>
     </html>
   );
