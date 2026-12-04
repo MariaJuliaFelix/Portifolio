@@ -2,10 +2,12 @@ export type Testimonial = {
   name: string;
   /** Relação com a Maria (ex.: "Líder de equipe"). */
   relation: string;
-  /** Empresa ou instituição. */
-  organization: string;
-  image: string;
-  linkedin: string;
+  /** Empresa ou instituição (opcional). */
+  organization?: string;
+  /** Foto (opcional). Sem foto, aparecem as iniciais do nome. */
+  image?: string;
+  /** Perfil no LinkedIn (opcional). */
+  linkedin?: string;
   text: string;
 };
 
@@ -41,5 +43,10 @@ export const testimonials: Testimonial[] = [
     image: "/testimonials/poliana.png",
     linkedin: "https://www.linkedin.com/in/poliana-petrel-b7093218a/",
     text: "Maria Júlia é inteligente, dedicada e determinada, e demonstra empenho constante em suas atividades, buscando sempre alcançar seus objetivos. Menina de bom coração, é comunicativa, carinhosa, delicada e mantém uma relação de cooperação e respeito com todos que a cercam. Está sempre disposta a aprender e enfrentar novos desafios.",
+  },
+  {
+    name: "Duda Oliveira",
+    relation: "Colega de projetos",
+    text: "Foi muito bom ter a oportunidade de trabalhar com a Maju, desenvolver projetos juntas e compartilhar conhecimentos ao longo dessa jornada. Além de construir soluções e enfrentar desafios, foi uma experiência de muito aprendizado, troca de ideias e crescimento profissional. Sou muito grata pela parceria! 🥰",
   },
 ];

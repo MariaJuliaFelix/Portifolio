@@ -1,5 +1,5 @@
 
-/** Escala de cor lida das variáveis CSS (--brand-500 etc.), para o seletor de cor trocar o tema em tempo real. */
+/** Escala de cor lida das variáveis CSS (--brand-500 etc.), definidas em globals.css. */
 const scale = (name: string) =>
   Object.fromEntries(
     ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"].map((k) => [k, `rgb(var(--${name}-${k}) / <alpha-value>)`]),
@@ -18,7 +18,7 @@ const config: Config = {
         pixel: ["var(--font-pixel)", "monospace"],
       },
       colors: {
-        /** Cor de destaque do site (azul, rosa ou vinho), definida em globals.css. */
+        /** Cor de destaque do site (rosa quente). */
         brand: scale("brand"),
         /** Cor de apoio usada nos degradês junto com a principal. */
         brand2: scale("brand2"),
