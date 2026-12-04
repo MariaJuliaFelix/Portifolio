@@ -72,10 +72,9 @@
 }
 
 
-/* Cor de destaque do site, trocada pelo seletor no header (data-accent no <html>). */
+/* Cor de destaque do site (rosa quente + pink nos degradês). Troque estes valores para mudar o tema inteiro. */
 @layer base {
-  :root,
-  [data-accent="rosa"] {
+  :root {
     --brand-50: 255 241 242;
     --brand-100: 255 228 230;
     --brand-200: 254 205 211;
@@ -98,54 +97,6 @@
     --brand2-800: 157 23 77;
     --brand2-900: 131 24 67;
     --brand2-950: 80 7 36;
-  }
-  [data-accent="azul"] {
-    --brand-50: 239 246 255;
-    --brand-100: 219 234 254;
-    --brand-200: 191 219 254;
-    --brand-300: 147 197 253;
-    --brand-400: 96 165 250;
-    --brand-500: 59 130 246;
-    --brand-600: 37 99 235;
-    --brand-700: 29 78 216;
-    --brand-800: 30 64 175;
-    --brand-900: 30 58 138;
-    --brand-950: 23 37 84;
-    --brand2-50: 236 254 255;
-    --brand2-100: 207 250 254;
-    --brand2-200: 165 243 252;
-    --brand2-300: 103 232 249;
-    --brand2-400: 34 211 238;
-    --brand2-500: 6 182 212;
-    --brand2-600: 8 145 178;
-    --brand2-700: 14 116 144;
-    --brand2-800: 21 94 117;
-    --brand2-900: 22 78 99;
-    --brand2-950: 8 51 68;
-  }
-  [data-accent="vinho"] {
-    --brand-50: 251 238 242;
-    --brand-100: 247 222 228;
-    --brand-200: 239 189 202;
-    --brand-300: 228 139 161;
-    --brand-400: 214 81 115;
-    --brand-500: 182 43 77;
-    --brand-600: 149 35 63;
-    --brand-700: 124 29 53;
-    --brand-800: 103 24 44;
-    --brand-900: 83 19 35;
-    --brand-950: 45 11 19;
-    --brand2-50: 250 240 246;
-    --brand2-100: 245 224 236;
-    --brand2-200: 235 194 218;
-    --brand2-300: 219 148 190;
-    --brand2-400: 201 94 157;
-    --brand2-500: 168 56 122;
-    --brand2-600: 138 46 99;
-    --brand2-700: 115 38 83;
-    --brand2-800: 96 32 69;
-    --brand2-900: 77 25 55;
-    --brand2-950: 42 14 30;
   }
 }
 

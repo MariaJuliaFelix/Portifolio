@@ -119,7 +119,7 @@ export function Hero() {
             </div>
           )}
 
-          <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.1]" aria-label="Hello World! Eu sou a Maria Felix">
+          <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.1]" aria-label="Hello World! Maria Julia Felix">
             <span className="block" aria-hidden="true">
               {festive ? (
                 <button type="button" tabIndex={-1} onClick={celebrate} className="cursor-pointer" title="Clique para soltar fogos 🎆">
@@ -129,11 +129,11 @@ export function Hero() {
                 <HyperText text="Hello World!" duration={1000} />
               )}
             </span>
-            <span className="block gradient-text glow-text" aria-hidden="true">Eu sou a Maria Felix</span>
+            <span className="block gradient-text glow-text" aria-hidden="true">Maria Julia Felix</span>
           </h1>
 
           <p className="mt-5 max-w-md text-base md:text-lg text-foreground/60">
-            Desenvolvedora Full-Stack com foco em Inteligência Artificial: de interfaces em Next.js a modelos de visão computacional.
+            Desenvolvedora Full-Stack apaixonada por IA. Crio interfaces em Next.js e treino modelos de visão computacional que resolvem problemas reais.
           </p>
 
           <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 mt-8">

@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import { AnimatedThemeToggler } from "./ui/animated-theme-toggler";
 import { navItems } from "@/data/site";
 import { FestiveToggle } from "./festive/FestiveToggle";
-import { AccentPicker } from "./AccentPicker";
 import { ChristmasLights } from "./festive/ChristmasLights";
 
 export function Header() {
@@ -54,7 +53,6 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <FestiveToggle />
-          <AccentPicker />
           <AnimatedThemeToggler variant="star" />
           {/* Mobile toggle */}
           <button

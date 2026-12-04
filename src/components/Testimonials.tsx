@@ -8,6 +8,26 @@ import { LinkedinIcon } from "./icons";
 import { testimonials, type Testimonial } from "@/data/testimonials";
 import { useAchievements } from "./achievements/AchievementsProvider";
 
+/** Foto da pessoa ou, se não houver, as iniciais do nome num círculo rosa. */
+function Avatar({ name, image, size, className }: { name: string; image?: string; size: number; className: string }) {
+  if (image) return <Image src={image} alt="" width={size} height={size} className={`${className} object-cover`} />;
+  const initials = name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join("");
+  return (
+    <span
+      aria-hidden="true"
+      style={{ fontSize: size * 0.38 }}
+      className={`${className} items-center justify-center bg-gradient-to-br from-brand-500 to-brand2-500 font-semibold text-white`}
+    >
+      {initials}
+    </span>
+  );
+}
+
 function TestimonialCard({ testimonial, onOpen }: { testimonial: Testimonial; onOpen: () => void }) {
   const { name, relation, organization, image, linkedin, text } = testimonial;
   return (
@@ -19,11 +39,11 @@ function TestimonialCard({ testimonial, onOpen }: { testimonial: Testimonial; on
         aria-label={`Ler depoimento completo de ${name}`}
       >
         <div className="flex flex-row items-start gap-2.5">
-          <Image src={image} alt="" width={32} height={32} className="w-8 h-8 rounded-full object-cover hidden sm:block shrink-0 mt-0.5" />
+          <Avatar name={name} image={image} size={32} className="w-8 h-8 rounded-full hidden sm:flex shrink-0 mt-0.5" />
           <div className="flex flex-col min-w-0">
             <figcaption className="text-xs sm:text-sm font-medium leading-tight">{name}</figcaption>
             <p className="text-[10px] sm:text-xs text-foreground/50 mt-0.5">{relation}</p>
-            <p className="text-[10px] sm:text-xs text-foreground/40">{organization}</p>
+            {organization && <p className="text-[10px] sm:text-xs text-foreground/40">{organization}</p>}
           </div>
         </div>
         <blockquote className="mt-2 text-xs sm:text-sm text-foreground/70 leading-relaxed line-clamp-5 sm:line-clamp-6">
@@ -31,15 +51,17 @@ function TestimonialCard({ testimonial, onOpen }: { testimonial: Testimonial; on
         </blockquote>
         <span className="mt-1.5 inline-block text-[10px] sm:text-xs text-brand-500 font-medium">Ler mais →</span>
       </button>
-      <a
-        href={linkedin}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="absolute top-3 right-3 hidden sm:inline-flex p-1 rounded text-brand-500 hover:text-brand-400 transition-colors"
-        aria-label={`LinkedIn de ${name}`}
-      >
-        <LinkedinIcon size={14} />
-      </a>
+      {linkedin && (
+        <a
+          href={linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="absolute top-3 right-3 hidden sm:inline-flex p-1 rounded text-brand-500 hover:text-brand-400 transition-colors"
+          aria-label={`LinkedIn de ${name}`}
+        >
+          <LinkedinIcon size={14} />
+        </a>
+      )}
     </figure>
   );
 }
@@ -85,19 +107,21 @@ function TestimonialModal({ testimonial, onClose, onNext, onPrev }: {
         </button>
 
         <div className="flex items-center gap-4 mb-5">
-          <Image src={testimonial.image} alt="" width={56} height={56} className="w-14 h-14 rounded-full object-cover border-2 border-brand-500/30" />
+          <Avatar name={testimonial.name} image={testimonial.image} size={56} className="flex w-14 h-14 rounded-full border-2 border-brand-500/30" />
           <div>
             <h3 className="font-semibold text-lg leading-tight">{testimonial.name}</h3>
-            <p className="text-sm text-foreground/50 mt-0.5">{testimonial.relation} · {testimonial.organization}</p>
-            <a
-              href={testimonial.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex mt-1 items-center gap-1 text-xs text-brand-500 hover:text-brand-400 transition-colors"
-            >
-              <LinkedinIcon size={14} />
-              Ver LinkedIn
-            </a>
+            <p className="text-sm text-foreground/50 mt-0.5">{[testimonial.relation, testimonial.organization].filter(Boolean).join(" · ")}</p>
+            {testimonial.linkedin && (
+              <a
+                href={testimonial.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex mt-1 items-center gap-1 text-xs text-brand-500 hover:text-brand-400 transition-colors"
+              >
+                <LinkedinIcon size={14} />
+                Ver LinkedIn
+              </a>
+            )}
           </div>
         </div>
 
