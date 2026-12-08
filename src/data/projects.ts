@@ -518,6 +518,11 @@ export const projects: Project[] = [
       ],
       gallery: [
         {
+          src: "/projects/cases/segurancafacial-inicio.jpg",
+          alt: { pt: "Início da landing page do Segurança Facial, com fundo animado de rede", en: "Segurança Facial landing page hero, with an animated network background" },
+          caption: { pt: "Início do site.", en: "Site hero." },
+        },
+        {
           src: "/projects/cases/segurancafacial-planos.jpg",
           alt: { pt: "Seção de planos da landing page do Segurança Facial", en: "Pricing section of the Segurança Facial landing page" },
           caption: { pt: "Planos para escolas de tamanhos diferentes.", en: "Plans for schools of different sizes." },
@@ -526,6 +531,11 @@ export const projects: Project[] = [
           src: "/projects/cases/segurancafacial-beneficios.jpg",
           alt: { pt: "Cards de benefícios da landing page do Segurança Facial", en: "Benefit cards on the Segurança Facial landing page" },
           caption: { pt: "Benefícios do sistema para a escola e para os pais.", en: "What the system offers schools and parents." },
+        },
+        {
+          src: "/projects/cases/segurancafacial-celular.jpg",
+          alt: { pt: "Landing page do Segurança Facial no celular", en: "Segurança Facial landing page on a phone" },
+          caption: { pt: "Versão para celular.", en: "Mobile version." },
         },
       ],
       video: "",
@@ -596,6 +606,11 @@ export const projects: Project[] = [
           src: "/projects/cases/janelasegura-planos.jpg",
           alt: { pt: "Seção de planos do Janela Segura", en: "Janela Segura pricing section" },
           caption: { pt: "Planos do aplicativo e do dispositivo.", en: "App and device plans." },
+        },
+        {
+          src: "/projects/cases/janelasegura-celular.jpg",
+          alt: { pt: "Landing page do Janela Segura no celular", en: "Janela Segura landing page on a phone" },
+          caption: { pt: "Versão para celular.", en: "Mobile version." },
         },
       ],
       video: "",
