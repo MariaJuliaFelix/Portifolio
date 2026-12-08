@@ -554,6 +554,10 @@ export const projects: Project[] = [
           en: "The product's marketing landing page, in HTML, CSS and JavaScript, with benefits, testimonials, pricing, an app download area and an FAQ.",
         },
         {
+          pt: "O layout do aplicativo: a tela de abrir e fechar a janela e as abas Início, Histórico e Código.",
+          en: "The app layout: the open and close window screen and the Home, History and Code tabs.",
+        },
+        {
           pt: "Um chatbot integrado ao site com o Chatbase, para responder às dúvidas mais comuns.",
           en: "A chatbot embedded in the site with Chatbase, to answer the most common questions.",
         },
