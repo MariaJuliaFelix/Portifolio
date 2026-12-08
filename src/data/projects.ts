@@ -534,7 +534,7 @@ export const projects: Project[] = [
       pt: "Landing page do TCC do técnico em Informática: uma janela que fecha sozinha quando começa a chover, com Arduino, sensor de chuva e um aplicativo.",
       en: "Landing page for my IT technical school capstone: a window that closes by itself when it starts to rain, using Arduino, a rain sensor and an app.",
     },
-    tags: ["HTML", "CSS", "JavaScript", "Arduino", "MQTT"],
+    tags: ["Figma", "HTML", "CSS", "JavaScript", "Arduino", "MQTT"],
     github: "https://github.com/MariaJuliaFelix/JanelaSegura",
     image: "/projects/janelasegura.jpg",
     accent: "cyan",
@@ -554,8 +554,8 @@ export const projects: Project[] = [
           en: "The product's marketing landing page, in HTML, CSS and JavaScript, with benefits, testimonials, pricing, an app download area and an FAQ.",
         },
         {
-          pt: "O layout do aplicativo: a tela de abrir e fechar a janela e as abas Início, Histórico e Código.",
-          en: "The app layout: the open and close window screen and the Home, History and Code tabs.",
+          pt: "O design no Figma do site e do aplicativo, e o layout do app: a tela de abrir e fechar a janela e as abas Início, Histórico e Código.",
+          en: "The Figma design for the site and the app, and the app layout: the open and close window screen and the Home, History and Code tabs.",
         },
         {
           pt: "Um chatbot integrado ao site com o Chatbase, para responder às dúvidas mais comuns.",
