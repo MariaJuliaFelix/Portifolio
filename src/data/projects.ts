@@ -275,8 +275,8 @@ export const projects: Project[] = [
           en: "I converted the model to run on mobile, in the iOS app we were building at the time.",
         },
         {
-          pt: "Landing page com 8 seções (hero com mock do app, problema, solução, passo a passo, diferenciais, depoimentos, área para autoescolas e chamada final) em Next.js 16, React 19, TypeScript e Tailwind CSS.",
-          en: "Landing page with 8 sections (hero with an app mockup, problem, solution, step by step, highlights, testimonials, driving school area and final call to action) in Next.js 16, React 19, TypeScript and Tailwind CSS.",
+          pt: "Junto com a Cecilia Gloneki, fiz a landing page com 8 seções (hero com mock do app, problema, solução, passo a passo, diferenciais, depoimentos, área para autoescolas e chamada final) em Next.js 16, React 19, TypeScript e Tailwind CSS.",
+          en: "Together with Cecilia Gloneki, I built the landing page with 8 sections (hero with an app mockup, problem, solution, step by step, highlights, testimonials, driving school area and final call to action) in Next.js 16, React 19, TypeScript and Tailwind CSS.",
         },
         {
           pt: "Componentes reutilizáveis e tipados, metadados de SEO e Open Graph, e next/font e next/image para carregar rápido.",
