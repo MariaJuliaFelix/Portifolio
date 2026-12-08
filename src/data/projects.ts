@@ -482,11 +482,26 @@ export const projects: Project[] = [
           en: "Benefits, pricing, FAQ and contact sections, plus a chatbot written in plain JavaScript.",
         },
         {
+          pt: "Fui responsável por decidir como seria o reconhecimento facial: fiz vários testes, com pessoas diferentes, até chegarmos à decisão final.",
+          en: "I was in charge of deciding how face recognition would work: I ran many tests, with different people, until we reached the final decision.",
+        },
+        {
           pt: "Projeto feito em grupo com Vinicius Donato e Lucas Miliozzi.",
           en: "Built as a team with Vinicius Donato and Lucas Miliozzi.",
         },
       ],
-      challenges: [],
+      challenges: [
+        {
+          problem: {
+            pt: "Escolher um reconhecimento facial confiável para liberar a saída das crianças.",
+            en: "Choosing face recognition reliable enough to release children at pickup.",
+          },
+          solution: {
+            pt: "Testei com várias pessoas diferentes antes de decidir. A solução final usa face_recognition com dlib e OpenCV.",
+            en: "I tested with many different people before deciding. The final solution uses face_recognition with dlib and OpenCV.",
+          },
+        },
+      ],
       results: [
         {
           pt: "Um sistema completo de TCC: site de divulgação, painel de gestão e serviço de IA conversando por API REST.",
