@@ -20,6 +20,11 @@ export type Project = {
   accent: ProjectAccent;
   /** Detalhes que aparecem no modal ao clicar no card. */
   details: ProjectDetails;
+  /**
+   * Projeto antigo (TCC do técnico): aparece no "Mundo 0", depois das fases atuais.
+   * Deixe os projetos antigos sempre no fim da lista.
+   */
+  legacy?: boolean;
 };
 
 export type ProjectShot = { src: string; alt: Text; caption?: Text };
@@ -33,7 +38,7 @@ export type ProjectDetails = {
   mission: Text;
   /** O QUE EU FIZ: entregas concretas, uma por item. */
   built: Text[];
-  /** BOSS FIGHTS: desafios e como foram resolvidos. */
+  /** BOSS FIGHTS: desafios e como foram resolvidos (lista vazia esconde a seção). */
   challenges: { problem: Text; solution: Text }[];
   /** RECOMPENSA: resultado e aprendizados. */
   results: Text[];
@@ -445,7 +450,142 @@ export const projects: Project[] = [
       video: "",
     },
   },
+  {
+    title: "Segurança Facial",
+    legacy: true,
+    description: {
+      pt: "Landing page do TCC do técnico em Desenvolvimento de Sistemas: um sistema de reconhecimento facial para liberar a saída de alunos só com responsáveis autorizados.",
+      en: "Landing page for my Systems Development technical school capstone: a face recognition system that only lets authorized guardians pick students up.",
+    },
+    tags: ["HTML", "CSS", "JavaScript", "PHP", "Python"],
+    github: "https://github.com/MariaJuliaFelix/SegurancaFacial",
+    site: "https://mariajuliafelix.github.io/SegurancaFacial/",
+    image: "/projects/segurancafacial.jpg",
+    accent: "blue",
+    details: {
+      slug: "seguranca-facial",
+      context: {
+        pt: "TCC do técnico em Desenvolvimento de Sistemas · Em grupo",
+        en: "Systems Development technical school capstone · Team project",
+      },
+      mission: {
+        pt: "Trocar o controle manual ou o crachá na saída da escola por reconhecimento facial, para que só responsáveis autorizados possam retirar as crianças. O sistema tem um painel web de gestão em PHP e MySQL e um serviço de IA em Python que compara os rostos.",
+        en: "Replace manual checks or ID badges at school pickup with face recognition, so only authorized guardians can take the children home. The system has a PHP and MySQL web dashboard and a Python AI service that compares faces.",
+      },
+      built: [
+        {
+          pt: "A landing page de divulgação do produto, em HTML, CSS e JavaScript, com modo claro e escuro, animações (AOS.js) e carrossel de depoimentos (Swiper.js).",
+          en: "The product's marketing landing page, in HTML, CSS and JavaScript, with light and dark mode, animations (AOS.js) and a testimonials carousel (Swiper.js).",
+        },
+        {
+          pt: "Seções de benefícios, planos, dúvidas frequentes e contato, e um chatbot feito em JavaScript puro.",
+          en: "Benefits, pricing, FAQ and contact sections, plus a chatbot written in plain JavaScript.",
+        },
+        {
+          pt: "Projeto feito em grupo com Vinicius Donato e Lucas Miliozzi.",
+          en: "Built as a team with Vinicius Donato and Lucas Miliozzi.",
+        },
+      ],
+      challenges: [],
+      results: [
+        {
+          pt: "Um sistema completo de TCC: site de divulgação, painel de gestão e serviço de IA conversando por API REST.",
+          en: "A complete capstone system: marketing site, management dashboard and AI service talking over a REST API.",
+        },
+        {
+          pt: "Reconhecimento facial com face_recognition, dlib e OpenCV, guardando só os encodings dos rostos (.npy) em vez das fotos.",
+          en: "Face recognition with face_recognition, dlib and OpenCV, storing only face encodings (.npy) instead of the photos.",
+        },
+      ],
+      gallery: [
+        {
+          src: "/projects/cases/segurancafacial-planos.jpg",
+          alt: { pt: "Seção de planos da landing page do Segurança Facial", en: "Pricing section of the Segurança Facial landing page" },
+          caption: { pt: "Planos para escolas de tamanhos diferentes.", en: "Plans for schools of different sizes." },
+        },
+        {
+          src: "/projects/cases/segurancafacial-beneficios.jpg",
+          alt: { pt: "Cards de benefícios da landing page do Segurança Facial", en: "Benefit cards on the Segurança Facial landing page" },
+          caption: { pt: "Benefícios do sistema para a escola e para os pais.", en: "What the system offers schools and parents." },
+        },
+      ],
+      video: "",
+    },
+  },
+  {
+    title: "Janela Segura",
+    legacy: true,
+    description: {
+      pt: "Landing page do TCC do técnico em Informática: uma janela que fecha sozinha quando começa a chover, com Arduino, sensor de chuva e um aplicativo.",
+      en: "Landing page for my IT technical school capstone: a window that closes by itself when it starts to rain, using Arduino, a rain sensor and an app.",
+    },
+    tags: ["HTML", "CSS", "JavaScript", "Arduino", "MQTT"],
+    github: "https://github.com/MariaJuliaFelix/JanelaSegura",
+    image: "/projects/janelasegura.jpg",
+    accent: "cyan",
+    details: {
+      slug: "janela-segura",
+      context: {
+        pt: "TCC do técnico em Informática · Em grupo",
+        en: "IT technical school capstone · Team project",
+      },
+      mission: {
+        pt: "Poder sair de casa sem se preocupar com o tempo. Um sensor de chuva avisa o Arduino, que fecha a janela com servo motores, e um aplicativo permite abrir e fechar a janela de longe pelo protocolo MQTT.",
+        en: "Leave home without worrying about the weather. A rain sensor tells the Arduino to close the window with servo motors, and an app lets you open and close it remotely over MQTT.",
+      },
+      built: [
+        {
+          pt: "A landing page de divulgação do produto, em HTML, CSS e JavaScript, com benefícios, depoimentos, planos, área de download do app e dúvidas frequentes.",
+          en: "The product's marketing landing page, in HTML, CSS and JavaScript, with benefits, testimonials, pricing, an app download area and an FAQ.",
+        },
+        {
+          pt: "Um chatbot integrado ao site com o Chatbase, para responder às dúvidas mais comuns.",
+          en: "A chatbot embedded in the site with Chatbase, to answer the most common questions.",
+        },
+        {
+          pt: "Projeto feito em grupo com Vinicius Donato, Yasmin Kashimura e Rebeca Corrêa.",
+          en: "Built as a team with Vinicius Donato, Yasmin Kashimura and Rebeca Corrêa.",
+        },
+      ],
+      challenges: [],
+      results: [
+        {
+          pt: "Um projeto que junta hardware e software: sensor, Arduino, aplicativo e site.",
+          en: "A project that brings hardware and software together: sensor, Arduino, app and website.",
+        },
+        {
+          pt: "Prática com eletrônica básica, programação embarcada, MQTT e criação de landing page de produto.",
+          en: "Hands-on practice with basic electronics, embedded programming, MQTT and building a product landing page.",
+        },
+      ],
+      gallery: [
+        {
+          src: "/projects/cases/janelasegura-inicio.jpg",
+          alt: { pt: "Início da landing page do Janela Segura com o aplicativo em dois celulares", en: "Janela Segura landing page hero with the app on two phones" },
+          caption: { pt: "Início do site, com as telas do aplicativo.", en: "Site hero, showing the app screens." },
+        },
+        {
+          src: "/projects/cases/janelasegura-app.jpg",
+          alt: { pt: "Seção de download do aplicativo Janela Segura", en: "Janela Segura app download section" },
+          caption: { pt: "Área de download do aplicativo.", en: "App download area." },
+        },
+        {
+          src: "/projects/cases/janelasegura-planos.jpg",
+          alt: { pt: "Seção de planos do Janela Segura", en: "Janela Segura pricing section" },
+          caption: { pt: "Planos do aplicativo e do dispositivo.", en: "App and device plans." },
+        },
+      ],
+      video: "",
+    },
+  },
 ];
+
+/** Rótulo da fase: "1-3" para os projetos atuais, "0-1" para os antigos (Mundo 0). */
+export function levelOf(index: number): string {
+  const p = projects[index];
+  const list = projects.filter((x) => !!x.legacy === !!p.legacy);
+  return `${p.legacy ? 0 : 1}-${list.indexOf(p) + 1}`;
+}
 
 export type LockedProject = {
   /** Nome que aparece no cartucho. Use "???" para manter segredo. */
