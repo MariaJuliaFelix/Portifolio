@@ -11,20 +11,24 @@ const inter = Inter({ subsets: ["latin"] });
 /** Fonte pixel usada só em detalhes de interface (HUD, rótulos, conquistas). */
 const pixel = Press_Start_2P({ weight: "400", subsets: ["latin"], variable: "--font-pixel" });
 
-const description = "Portfólio de Maria Julia Felix — Desenvolvedora Full-Stack e IA.";
+const description = "Portfólio de Maria Julia Felix — Desenvolvedora Full-Stack | IA.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Maria Julia Felix | Desenvolvedora Full-Stack & IA",
+  title: "Maria Julia Felix — Desenvolvedora Full-Stack | IA",
   description,
   openGraph: {
-    title: "Maria Julia Felix | Desenvolvedora Full-Stack & IA",
+    title: "Maria Julia Felix — Desenvolvedora Full-Stack | IA",
     description,
     url: SITE_URL,
     locale: "pt_BR",
     alternateLocale: ["en_US"],
     type: "website",
-    images: ["/projects/portifolio.png"],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Início do portfólio de Maria Julia Felix" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/og.jpg"],
   },
   keywords: ["desenvolvedora", "full-stack", "inteligência artificial", "react", "next.js", "python", "yolo", "opencv", "maria julia felix"],
 };
