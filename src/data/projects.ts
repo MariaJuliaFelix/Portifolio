@@ -150,8 +150,8 @@ export const projects: Project[] = [
   {
     title: "Burg Go",
     description: {
-      pt: "Aplicação completa de cardápio digital com sistema de pedidos, interface responsiva e painel administrativo para o restaurante.",
-      en: "Complete digital menu app with ordering, a responsive interface and an admin panel for the restaurant.",
+      pt: "Cardápio digital em JavaScript puro, com sistema de pedidos, modais de entrega e pagamento e interface responsiva.",
+      en: "Digital menu in vanilla JavaScript, with ordering, delivery and payment modals and a responsive interface.",
     },
     tags: ["HTML", "CSS/SASS", "API REST"],
     github: "https://github.com/MariaJuliaFelix/BurgGo",
