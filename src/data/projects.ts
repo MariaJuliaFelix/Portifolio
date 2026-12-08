@@ -457,7 +457,7 @@ export const projects: Project[] = [
       pt: "Landing page do TCC do técnico em Desenvolvimento de Sistemas: um sistema de reconhecimento facial para liberar a saída de alunos só com responsáveis autorizados.",
       en: "Landing page for my Systems Development technical school capstone: a face recognition system that only lets authorized guardians pick students up.",
     },
-    tags: ["HTML", "CSS", "JavaScript", "PHP", "Python"],
+    tags: ["Figma", "HTML", "CSS", "JavaScript", "PHP", "Python"],
     github: "https://github.com/MariaJuliaFelix/SegurancaFacial",
     site: "https://mariajuliafelix.github.io/SegurancaFacial/",
     image: "/projects/segurancafacial.jpg",
@@ -473,6 +473,10 @@ export const projects: Project[] = [
         en: "Replace manual checks or ID badges at school pickup with face recognition, so only authorized guardians can take the children home. The system has a PHP and MySQL web dashboard and a Python AI service that compares faces.",
       },
       built: [
+        {
+          pt: "O design no Figma, feito junto com os meus colegas de grupo.",
+          en: "The Figma design, made together with my teammates.",
+        },
         {
           pt: "A landing page de divulgação do produto, em HTML, CSS e JavaScript, com modo claro e escuro, animações (AOS.js) e carrossel de depoimentos (Swiper.js).",
           en: "The product's marketing landing page, in HTML, CSS and JavaScript, with light and dark mode, animations (AOS.js) and a testimonials carousel (Swiper.js).",
