@@ -9,7 +9,7 @@ import { DetectionBox } from "./ui/detection-box";
 import { GithubIcon, LinkedinIcon } from "./icons";
 import { accent } from "./project-accent";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { levelOf, type Project } from "@/data/projects";
+import type { Project } from "@/data/projects";
 import { useLang } from "@/i18n/LanguageProvider";
 
 /** Converte o link do vídeo em algo que dá para embutir (YouTube, Vimeo, Loom ou arquivo de vídeo). */
@@ -215,7 +215,7 @@ export function ProjectModal({ projects, index, onChange, onClose }: Props) {
               {/* Barra superior estilo HUD */}
               <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border/50 py-2 pl-0 pr-3">
                 <div className="flex min-w-0 items-center gap-3">
-                  <span className={`hud-tag px-3 py-2 font-pixel text-[9px] ${s.fg ?? "text-white"} ${s.label}`}>{t.projects.level} {levelOf(index)}</span>
+                  <span className={`hud-tag px-3 py-2 font-pixel text-[9px] ${s.fg ?? "text-white"} ${s.label}`}>{t.projects.level} 1-{index + 1}</span>
                   <span className="truncate font-pixel text-[9px] text-foreground/60">{t.modal.briefing}</span>
                 </div>
                 <div className="flex items-center gap-2">

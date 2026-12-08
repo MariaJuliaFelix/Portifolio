@@ -91,8 +91,6 @@ const pt = {
     lockedAria: (level: number, hint: string) => `Fase ${level} bloqueada: ${hint}`,
     stillLocked: ["FASE AINDA BLOQUEADA!", "VOLTE EM BREVE"],
     inDevelopment: "EM DESENVOLVIMENTO",
-    world0: "MUNDO 0 · FASES ANTIGAS",
-    world0Description: "Landing pages dos meus TCCs do ensino técnico.",
   },
   modal: {
     briefing: "BRIEFING DA FASE",
@@ -237,8 +235,6 @@ const en: UI = {
     lockedAria: (level: number, hint: string) => `Level ${level} locked: ${hint}`,
     stillLocked: ["LEVEL STILL LOCKED!", "COME BACK SOON"],
     inDevelopment: "IN DEVELOPMENT",
-    world0: "WORLD 0 · OLD LEVELS",
-    world0Description: "Landing pages from my technical school capstone projects.",
   },
   modal: {
     briefing: "MISSION BRIEFING",

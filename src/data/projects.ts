@@ -20,11 +20,6 @@ export type Project = {
   accent: ProjectAccent;
   /** Detalhes que aparecem no modal ao clicar no card. */
   details: ProjectDetails;
-  /**
-   * Projeto antigo (TCC do técnico): aparece no "Mundo 0", depois das fases atuais.
-   * Deixe os projetos antigos sempre no fim da lista.
-   */
-  legacy?: boolean;
 };
 
 export type ProjectShot = { src: string; alt: Text; caption?: Text };
@@ -452,7 +447,6 @@ export const projects: Project[] = [
   },
   {
     title: "Segurança Facial",
-    legacy: true,
     description: {
       pt: "Landing page do TCC do técnico em Desenvolvimento de Sistemas: um sistema de reconhecimento facial para liberar a saída de alunos só com responsáveis autorizados.",
       en: "Landing page for my Systems Development technical school capstone: a face recognition system that only lets authorized guardians pick students up.",
@@ -543,7 +537,6 @@ export const projects: Project[] = [
   },
   {
     title: "Janela Segura",
-    legacy: true,
     description: {
       pt: "Landing page do TCC do técnico em Informática: uma janela que fecha sozinha quando começa a chover, com Arduino, sensor de chuva e um aplicativo.",
       en: "Landing page for my IT technical school capstone: a window that closes by itself when it starts to rain, using Arduino, a rain sensor and an app.",
@@ -617,13 +610,6 @@ export const projects: Project[] = [
     },
   },
 ];
-
-/** Rótulo da fase: "1-3" para os projetos atuais, "0-1" para os antigos (Mundo 0). */
-export function levelOf(index: number): string {
-  const p = projects[index];
-  const list = projects.filter((x) => !!x.legacy === !!p.legacy);
-  return `${p.legacy ? 0 : 1}-${list.indexOf(p) + 1}`;
-}
 
 export type LockedProject = {
   /** Nome que aparece no cartucho. Use "???" para manter segredo. */
