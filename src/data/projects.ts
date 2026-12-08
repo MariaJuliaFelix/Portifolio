@@ -150,8 +150,8 @@ export const projects: Project[] = [
   {
     title: "Burg Go",
     description: {
-      pt: "Aplicação completa de cardápio digital com sistema de pedidos, carrinho de compras, interface responsiva e painel administrativo para o restaurante.",
-      en: "Complete digital menu app with ordering, a shopping cart, a responsive interface and an admin panel for the restaurant.",
+      pt: "Cardápio digital em JavaScript puro, com sistema de pedidos, modais de entrega e pagamento e interface responsiva.",
+      en: "Digital menu in vanilla JavaScript, with ordering, delivery and payment modals and a responsive interface.",
     },
     tags: ["HTML", "CSS/SASS", "API REST"],
     github: "https://github.com/MariaJuliaFelix/BurgGo",
@@ -171,8 +171,8 @@ export const projects: Project[] = [
           en: "Menu loaded from a burger REST API, with products rendered dynamically on the page.",
         },
         {
-          pt: "Carrinho, finalização da compra com modais de entrega e pagamento, e acompanhamento do status do pedido.",
-          en: "Cart, checkout with delivery and payment modals, and order status tracking.",
+          pt: "Finalização do pedido com modais de entrega e pagamento, e acompanhamento do status do pedido.",
+          en: "Checkout with delivery and payment modals, and order status tracking.",
         },
         {
           pt: "CSS organizado em SASS com partials, variáveis e mixins, importados por um arquivo principal.",
@@ -186,8 +186,8 @@ export const projects: Project[] = [
       challenges: [
         {
           problem: {
-            pt: "Manter carrinho, pedido e tela sincronizados sem React ou outro framework.",
-            en: "Keeping the cart, the order and the UI in sync without React or any other framework.",
+            pt: "Manter o pedido e a tela sincronizados sem React ou outro framework.",
+            en: "Keeping the order and the UI in sync without React or any other framework.",
           },
           solution: {
             pt: "Separei o estado do pedido da parte que desenha a tela, então toda mudança passa por um só lugar e a interface é atualizada a partir dele.",
