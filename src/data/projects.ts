@@ -59,30 +59,43 @@ export const projects: Project[] = [
     accent: "purple",
     details: {
       slug: "plate-detection",
-      context: { pt: "Projeto em equipe · Visão computacional", en: "Team project · Computer vision" },
+      context: {
+        pt: "Projeto em dupla no estágio · Meu primeiro back-end",
+        en: "Internship pair project · My first back-end",
+      },
       mission: {
         pt: "Identificar e registrar placas de veículos direto do vídeo de uma câmera, em tempo real, sem ninguém precisando olhar a tela. Cada carro que passa vira um registro com a placa lida, o tipo da placa e o horário.",
         en: "Identify and log vehicle license plates straight from a camera feed, in real time, with no one having to watch the screen. Every car that drives by becomes a record with the plate number, the plate type and the timestamp.",
       },
       built: [
         {
-          pt: "Treino de um modelo YOLO para encontrar placas, com um dataset próprio coletado e anotado em ângulos e iluminações diferentes.",
-          en: "Trained a YOLO model to find license plates, using a custom dataset collected and labeled across different angles and lighting conditions.",
+          pt: "Fiz o servidor, e minha colega de estágio Maria Eduarda Oliveira fez o cliente. Testamos juntas e decidimos juntas as bibliotecas do projeto.",
+          en: "I built the server, and my internship colleague Maria Eduarda Oliveira built the client. We tested together and chose the project's libraries together.",
         },
         {
-          pt: "Arquitetura cliente-servidor com gRPC: o cliente captura os frames da câmera (ou de um stream RTSP) e envia compactados em Protocol Buffers.",
-          en: "Client-server architecture with gRPC: the client captures frames from the camera (or an RTSP stream) and sends them compressed as Protocol Buffers.",
+          pt: "No servidor: recebo os frames por gRPC, detecto a placa com um modelo YOLO, recorto, leio os caracteres com EasyOCR e valido o tipo da placa.",
+          en: "On the server: I receive the frames over gRPC, detect the plate with a YOLO model, crop it, read the characters with EasyOCR and validate the plate type.",
         },
         {
-          pt: "No servidor, a placa é detectada, recortada e lida com EasyOCR, e o tipo de placa é validado.",
-          en: "On the server, the plate is detected, cropped and read with EasyOCR, and the plate type is validated.",
+          pt: "O servidor devolve o resultado ao cliente em Protocol Buffers e gera um registro em JSON com caracteres, tipo, horário e o caminho das imagens salvas (frame inteiro e recorte da placa).",
+          en: "The server sends the result back to the client as Protocol Buffers and writes a JSON record with the characters, type, timestamp and the paths of the saved images (full frame and plate crop).",
         },
         {
-          pt: "Cada leitura gera um registro em JSON com caracteres, tipo, horário e o caminho das imagens salvas (frame inteiro e recorte da placa).",
-          en: "Each reading produces a JSON record with the characters, type, timestamp and the paths of the saved images (full frame and plate crop).",
+          pt: "O modelo foi treinado com um dataset próprio, coletado e anotado em ângulos e iluminações diferentes.",
+          en: "The model was trained on a custom dataset, collected and labeled across different angles and lighting conditions.",
         },
       ],
       challenges: [
+        {
+          problem: {
+            pt: "Escolher a biblioteca de OCR certa para ler as placas.",
+            en: "Picking the right OCR library to read the plates.",
+          },
+          solution: {
+            pt: "Testamos o Tesseract e o EasyOCR com as nossas imagens. O EasyOCR se adaptou melhor a este projeto, então ficamos com ele.",
+            en: "We tested Tesseract and EasyOCR on our own images. EasyOCR handled this project better, so we went with it.",
+          },
+        },
         {
           problem: {
             pt: "O OCR erra muito em placas inclinadas, borradas ou com pouca luz.",
@@ -110,8 +123,8 @@ export const projects: Project[] = [
           en: "A complete computer vision pipeline, from the dataset to the server response.",
         },
         {
-          pt: "A detecção do modelo leva cerca de 20 ms por frame (medido no terminal do servidor).",
-          en: "Model detection takes about 20 ms per frame (measured in the server terminal).",
+          pt: "Meu primeiro projeto back-end, e a primeira vez trabalhando em dupla do começo ao fim.",
+          en: "My first back-end project, and my first time working as a pair from start to finish.",
         },
         {
           pt: "Imagens e registros salvos para conferir depois cada placa lida.",
@@ -233,66 +246,87 @@ export const projects: Project[] = [
       pt: "Landing page de um app gamificado para aprender placas de trânsito e passar na prova teórica do Detran, com seção de parcerias para autoescolas. Responsiva, acessível e com SEO/Open Graph.",
       en: "Landing page for a gamified app that teaches traffic signs to help people pass Brazil's written driving test, with a partnership section for driving schools. Responsive, accessible and with SEO/Open Graph.",
     },
-    tags: ["Next.js", "React", "TypeScript", "TailwindCSS"],
+    tags: ["YOLO", "Next.js", "React", "TypeScript", "TailwindCSS"],
     github: "https://github.com/MariaJuliaFelix/Partida",
     site: "https://partida-ten.vercel.app",
     image: "/projects/partida.png",
     accent: "amber",
     details: {
       slug: "partida",
-      context: { pt: "Projeto conceitual · Front-end", en: "Concept project · Front-end" },
+      context: {
+        pt: "Projeto da faculdade (Projetos Ágeis) · IA + Front-end",
+        en: "University project (Agile Projects course) · AI + Front-end",
+      },
       mission: {
-        pt: "Muita gente reprova na prova teórica do Detran por decorar as placas sem entender. A Partida é a landing page de um app que ensina placas jogando, e ela precisa convencer dois públicos: quem vai tirar a carteira e as autoescolas que podem virar parceiras.",
-        en: "Many people fail Brazil's written driving test because they memorize traffic signs without understanding them. Partida is the landing page for an app that teaches signs through play, and it has to win over two audiences: people getting their license and the driving schools that could become partners.",
+        pt: "Na matéria de Projetos Ágeis, criamos o Partida com base no desafio de uma empresa: um app que ensina placas de trânsito jogando, para quem vai fazer a prova teórica do Detran. O app reconhece placas com inteligência artificial, e a landing page apresenta o produto para alunos e autoescolas.",
+        en: "In our Agile Projects course, we built Partida around a company's challenge: an app that teaches traffic signs through play, for people preparing for Brazil's written driving test. The app recognizes signs with AI, and the landing page presents the product to students and driving schools.",
       },
       built: [
         {
-          pt: "Landing page com 8 seções: hero com mock do app, problema, solução, passo a passo, diferenciais, depoimentos, área para autoescolas e chamada final.",
-          en: "Landing page with 8 sections: hero with an app mockup, problem, solution, step by step, highlights, testimonials, a driving school area and a final call to action.",
+          pt: "Criei o dataset de placas de trânsito e marquei as imagens no Yolo_mark.",
+          en: "I built the traffic sign dataset and labeled the images in Yolo_mark.",
         },
         {
-          pt: "Next.js 16 com App Router e Server Components, React 19, TypeScript e Tailwind CSS.",
-          en: "Next.js 16 with App Router and Server Components, React 19, TypeScript and Tailwind CSS.",
+          pt: "Treinei e testei o modelo YOLO de detecção de placas.",
+          en: "I trained and tested the YOLO model that detects the signs.",
         },
         {
-          pt: "Componentes reutilizáveis e tipados (InfoCard e InfoCardHorizontal) para não repetir layout entre as seções.",
-          en: "Reusable, typed components (InfoCard and InfoCardHorizontal) to avoid repeating layout across sections.",
+          pt: "Converti o modelo para rodar no celular, no app iOS que estávamos desenvolvendo na época.",
+          en: "I converted the model to run on mobile, in the iOS app we were building at the time.",
         },
         {
-          pt: "Metadados de SEO e Open Graph, com next/font e next/image para carregar rápido.",
-          en: "SEO and Open Graph metadata, with next/font and next/image for fast loading.",
+          pt: "Junto com a Cecilia Gloneki, fiz a landing page com 8 seções (hero com mock do app, problema, solução, passo a passo, diferenciais, depoimentos, área para autoescolas e chamada final) em Next.js 16, React 19, TypeScript e Tailwind CSS.",
+          en: "Together with Cecilia Gloneki, I built the landing page with 8 sections (hero with an app mockup, problem, solution, step by step, highlights, testimonials, driving school area and final call to action) in Next.js 16, React 19, TypeScript and Tailwind CSS.",
+        },
+        {
+          pt: "Componentes reutilizáveis e tipados, metadados de SEO e Open Graph, e next/font e next/image para carregar rápido.",
+          en: "Reusable, typed components, SEO and Open Graph metadata, and next/font and next/image for fast loading.",
         },
       ],
       challenges: [
         {
           problem: {
-            pt: "O menu mobile precisa funcionar para quem usa leitor de tela ou teclado.",
-            en: "The mobile menu has to work for screen reader and keyboard users.",
+            pt: "Não havia um dataset pronto das placas que o app precisava reconhecer.",
+            en: "There was no ready-made dataset of the signs the app needed to recognize.",
+          },
+          solution: {
+            pt: "Montei o dataset do zero e anotei cada imagem no Yolo_mark antes de treinar o modelo.",
+            en: "I built the dataset from scratch and labeled every image in Yolo_mark before training the model.",
+          },
+        },
+        {
+          problem: {
+            pt: "Um modelo treinado no computador não roda direto num app de celular.",
+            en: "A model trained on a computer doesn't run as-is inside a phone app.",
+          },
+          solution: {
+            pt: "Depois de treinar e testar, converti o modelo para o formato do app iOS.",
+            en: "After training and testing it, I converted the model to the iOS app's format.",
+          },
+        },
+        {
+          problem: {
+            pt: "O menu mobile da landing page precisa funcionar para quem usa leitor de tela ou teclado.",
+            en: "The landing page's mobile menu has to work for screen reader and keyboard users.",
           },
           solution: {
             pt: "Menu com aria-expanded e aria-label, que fecha sozinho ao escolher uma seção.",
             en: "A menu with aria-expanded and aria-label that closes on its own when a section is chosen.",
           },
         },
-        {
-          problem: {
-            pt: "Com o header fixo, os links de âncora escondiam o título da seção.",
-            en: "With a fixed header, anchor links hid the section titles.",
-          },
-          solution: {
-            pt: "Rolagem suave com compensação da altura do header, então cada seção para no lugar certo.",
-            en: "Smooth scrolling that offsets the header height, so each section stops in the right place.",
-          },
-        },
       ],
       results: [
         {
-          pt: "Página publicada na Vercel, responsiva no celular, no tablet e no computador.",
-          en: "Page deployed on Vercel, responsive on phones, tablets and desktops.",
+          pt: "Pipeline completo de IA feito por mim: dataset, anotação, treino, testes e conversão para iOS.",
+          en: "A full AI pipeline I built myself: dataset, labeling, training, testing and conversion for iOS.",
         },
         {
-          pt: "Os números e depoimentos da página são fictícios: o foco do projeto é design, copy e código.",
-          en: "The numbers and testimonials on the page are fictional: the project focuses on design, copy and code.",
+          pt: "Landing page publicada na Vercel, responsiva no celular, no tablet e no computador.",
+          en: "Landing page deployed on Vercel, responsive on phones, tablets and desktops.",
+        },
+        {
+          pt: "Os números e depoimentos da landing page são fictícios: servem para ilustrar o design.",
+          en: "The numbers and testimonials on the landing page are fictional: they illustrate the design.",
         },
       ],
       gallery: [
