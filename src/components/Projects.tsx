@@ -10,7 +10,7 @@ import { SectionHeading } from "./SectionHeading";
 import { GithubIcon, LinkedinIcon } from "./icons";
 import { useAchievements, UnlockOnView } from "./achievements/AchievementsProvider";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { levelOf, lockedProject, projects, type LockedProject, type Project } from "@/data/projects";
+import { lockedProject, projects, type LockedProject, type Project } from "@/data/projects";
 import { accent } from "./project-accent";
 import { ProjectModal } from "./ProjectModal";
 import { useLang } from "@/i18n/LanguageProvider";
@@ -98,7 +98,7 @@ function ProjectCartridge({ project, index, onOpen }: { project: Project; index:
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <span className={`hud-tag absolute left-0 bottom-0 px-2.5 py-1.5 font-pixel text-[8px] ${s.fg ?? "text-white"} ${s.label}`}>
-                {t.projects.level} {levelOf(index)}
+                {t.projects.level} 1-{index + 1}
               </span>
               {/* "Press start" ao passar o mouse */}
               <span
@@ -306,10 +306,6 @@ export function Projects() {
     return () => window.removeEventListener("hashchange", fromHash);
   }, []);
 
-  const indexed = projects.map((project, i) => ({ project, i }));
-  const current = indexed.filter(({ project }) => !project.legacy);
-  const legacy = indexed.filter(({ project }) => project.legacy);
-
   return (
     <section id="projects" className="relative py-20 md:py-28 px-4 overflow-hidden scroll-mt-16">
       <FlickeringGrid squareSize={4} gridGap={6} flickerChance={0.15} color="rgb(244, 63, 94)" maxOpacity={0.12} />
@@ -323,32 +319,14 @@ export function Projects() {
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {current.map(({ project, i }) => (
+          {projects.map((project, i) => (
             <ProjectCartridge key={project.title} project={project} index={i} onOpen={() => show(i)} />
           ))}
           {lockedProject && (
-            <LockedCartridge project={lockedProject} level={current.length} wide={current.length % 2 === 0} />
+            <LockedCartridge project={lockedProject} level={projects.length} wide={projects.length % 2 === 0} />
           )}
         </div>
 
-        {/* Mundo 0: projetos antigos (TCCs do técnico), depois das fases atuais */}
-        {legacy.length > 0 && (
-          <div className="mt-16 md:mt-20">
-            <div className="mb-8 flex items-center gap-4">
-              <span className="h-px flex-1 bg-border" aria-hidden="true" />
-              <div className="text-center">
-                <h3 className="font-pixel text-[10px] md:text-xs tracking-wide text-foreground/80">{t.projects.world0}</h3>
-                <p className="mt-2 text-sm text-foreground/60">{t.projects.world0Description}</p>
-              </div>
-              <span className="h-px flex-1 bg-border" aria-hidden="true" />
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-              {legacy.map(({ project, i }) => (
-                <ProjectCartridge key={project.title} project={project} index={i} onOpen={() => show(i)} />
-              ))}
-            </div>
-          </div>
-        )}
       </div>
 
       <ProjectModal projects={projects} index={open} onChange={show} onClose={close} />
