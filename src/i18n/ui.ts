@@ -4,7 +4,7 @@
  */
 const pt = {
   meta: {
-    title: "Maria Julia Felix | Desenvolvedora Full-Stack & IA",
+    title: "Maria Julia Felix — Desenvolvedora Full-Stack | IA",
   },
   lang: {
     label: "Idioma",
@@ -34,7 +34,7 @@ const pt = {
     resume: "Currículo",
     terminal: [
       "→ whoami",
-      "  Full-Stack Developer & AI",
+      "  Dev Full-Stack | IA",
       " ",
       "→ Formação",
       "  Téc. em Informática",
@@ -150,7 +150,7 @@ export type UI = typeof pt;
 
 const en: UI = {
   meta: {
-    title: "Maria Julia Felix | Full-Stack & AI Developer",
+    title: "Maria Julia Felix — Full-Stack Developer | AI",
   },
   lang: {
     label: "Language",
@@ -180,7 +180,7 @@ const en: UI = {
     resume: "Resume",
     terminal: [
       "→ whoami",
-      "  Full-Stack Developer & AI",
+      "  Full-Stack Dev | AI",
       " ",
       "→ Education",
       "  IT Technician",
