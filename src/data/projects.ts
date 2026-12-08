@@ -59,30 +59,43 @@ export const projects: Project[] = [
     accent: "purple",
     details: {
       slug: "plate-detection",
-      context: { pt: "Projeto em equipe · Visão computacional", en: "Team project · Computer vision" },
+      context: {
+        pt: "Projeto em dupla no estágio · Meu primeiro back-end",
+        en: "Internship pair project · My first back-end",
+      },
       mission: {
         pt: "Identificar e registrar placas de veículos direto do vídeo de uma câmera, em tempo real, sem ninguém precisando olhar a tela. Cada carro que passa vira um registro com a placa lida, o tipo da placa e o horário.",
         en: "Identify and log vehicle license plates straight from a camera feed, in real time, with no one having to watch the screen. Every car that drives by becomes a record with the plate number, the plate type and the timestamp.",
       },
       built: [
         {
-          pt: "Treino de um modelo YOLO para encontrar placas, com um dataset próprio coletado e anotado em ângulos e iluminações diferentes.",
-          en: "Trained a YOLO model to find license plates, using a custom dataset collected and labeled across different angles and lighting conditions.",
+          pt: "Fiz o servidor, e minha colega de estágio Maria Eduarda Oliveira fez o cliente. Testamos juntas e decidimos juntas as bibliotecas do projeto.",
+          en: "I built the server, and my internship colleague Maria Eduarda Oliveira built the client. We tested together and chose the project's libraries together.",
         },
         {
-          pt: "Arquitetura cliente-servidor com gRPC: o cliente captura os frames da câmera (ou de um stream RTSP) e envia compactados em Protocol Buffers.",
-          en: "Client-server architecture with gRPC: the client captures frames from the camera (or an RTSP stream) and sends them compressed as Protocol Buffers.",
+          pt: "No servidor: recebo os frames por gRPC, detecto a placa com um modelo YOLO, recorto, leio os caracteres com EasyOCR e valido o tipo da placa.",
+          en: "On the server: I receive the frames over gRPC, detect the plate with a YOLO model, crop it, read the characters with EasyOCR and validate the plate type.",
         },
         {
-          pt: "No servidor, a placa é detectada, recortada e lida com EasyOCR, e o tipo de placa é validado.",
-          en: "On the server, the plate is detected, cropped and read with EasyOCR, and the plate type is validated.",
+          pt: "O servidor devolve o resultado ao cliente em Protocol Buffers e gera um registro em JSON com caracteres, tipo, horário e o caminho das imagens salvas (frame inteiro e recorte da placa).",
+          en: "The server sends the result back to the client as Protocol Buffers and writes a JSON record with the characters, type, timestamp and the paths of the saved images (full frame and plate crop).",
         },
         {
-          pt: "Cada leitura gera um registro em JSON com caracteres, tipo, horário e o caminho das imagens salvas (frame inteiro e recorte da placa).",
-          en: "Each reading produces a JSON record with the characters, type, timestamp and the paths of the saved images (full frame and plate crop).",
+          pt: "O modelo foi treinado com um dataset próprio, coletado e anotado em ângulos e iluminações diferentes.",
+          en: "The model was trained on a custom dataset, collected and labeled across different angles and lighting conditions.",
         },
       ],
       challenges: [
+        {
+          problem: {
+            pt: "Escolher a biblioteca de OCR certa para ler as placas.",
+            en: "Picking the right OCR library to read the plates.",
+          },
+          solution: {
+            pt: "Testamos o Tesseract e o EasyOCR com as nossas imagens. O EasyOCR se adaptou melhor a este projeto, então ficamos com ele.",
+            en: "We tested Tesseract and EasyOCR on our own images. EasyOCR handled this project better, so we went with it.",
+          },
+        },
         {
           problem: {
             pt: "O OCR erra muito em placas inclinadas, borradas ou com pouca luz.",
@@ -110,8 +123,8 @@ export const projects: Project[] = [
           en: "A complete computer vision pipeline, from the dataset to the server response.",
         },
         {
-          pt: "A detecção do modelo leva cerca de 20 ms por frame (medido no terminal do servidor).",
-          en: "Model detection takes about 20 ms per frame (measured in the server terminal).",
+          pt: "Meu primeiro projeto back-end, e a primeira vez trabalhando em dupla do começo ao fim.",
+          en: "My first back-end project, and my first time working as a pair from start to finish.",
         },
         {
           pt: "Imagens e registros salvos para conferir depois cada placa lida.",
