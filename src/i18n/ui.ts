@@ -130,6 +130,7 @@ const pt = {
     },
     writeDirectly: "Se preferir, escreva direto para",
     sendEmail: "Enviar e-mail",
+    orEmail: "Ou me escreva direto:",
     location: "Garça/SP — Brasil",
   },
   achievements: {
@@ -274,6 +275,7 @@ const en: UI = {
     },
     writeDirectly: "If you prefer, email me directly at",
     sendEmail: "Send email",
+    orEmail: "Or email me directly:",
     location: "Garça/SP — Brazil",
   },
   achievements: {

@@ -1,6 +1,6 @@
 import {
-  Brain, Camera, Code, Container, Database, Eye, FileCode, GitBranch, Globe,
-  Link, Palette, PenTool, Plug, Search, Server, Terminal, Triangle, Wind,
+  Brain, Camera, Code, Database, Eye, FileCode, FolderGit2, GitBranch, Globe,
+  Link, Palette, PenTool, Plug, Search, Server, Triangle, Wind,
   Wrench, Zap, type LucideIcon,
 } from "lucide-react";
 import type { Text } from "@/i18n/LanguageProvider";
@@ -53,9 +53,8 @@ export const skillGroups: SkillGroup[] = [
     icon: Wrench,
     color: "teal",
     skills: [
-      { name: "Git/GitHub", icon: GitBranch },
-      { name: "Docker", icon: Container },
-      { name: "Linux", icon: Terminal },
+      { name: "Git", icon: GitBranch },
+      { name: "GitHub", icon: FolderGit2 },
       { name: "Figma", icon: PenTool },
     ],
   },
@@ -64,6 +63,6 @@ export const skillGroups: SkillGroup[] = [
 /** Slugs do https://simpleicons.org usados na nuvem de ícones. */
 export const iconCloudSlugs = [
   "typescript", "javascript", "react", "nextdotjs", "html5", "css3", "python",
-  "tailwindcss", "mongodb", "docker", "git", "github", "figma", "linux",
+  "tailwindcss", "mongodb", "git", "github", "figma",
   "opencv", "fastapi",
 ];

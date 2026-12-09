@@ -53,7 +53,7 @@ export const projects: Project[] = [
       pt: "Sistema de detecção e registro de placas veiculares em tempo real usando visão computacional. Arquitetura Server-Client com comunicação via gRPC/Protobuf.",
       en: "Real-time license plate detection and logging system built with computer vision. Client-server architecture communicating over gRPC/Protobuf.",
     },
-    tags: ["Python", "EasyOCR", "Protobuf", "OpenCV", "gRPC"],
+    tags: ["Python", "YOLO", "EasyOCR", "OpenCV", "gRPC", "Protobuf"],
     github: "https://github.com/MariaJuliaFelix/Plate_Detection",
     image: "/projects/plate.png",
     accent: "purple",
@@ -153,7 +153,7 @@ export const projects: Project[] = [
       pt: "Cardápio digital em JavaScript puro, com sistema de pedidos, modais de entrega e pagamento e interface responsiva.",
       en: "Digital menu in vanilla JavaScript, with ordering, delivery and payment modals and a responsive interface.",
     },
-    tags: ["HTML", "CSS/SASS", "API REST"],
+    tags: ["JavaScript", "HTML", "CSS/SASS", "API REST"],
     github: "https://github.com/MariaJuliaFelix/BurgGo",
     site: "https://mariajuliafelix.github.io/BurgGo/",
     image: "/projects/burggo.png",
@@ -355,7 +355,7 @@ export const projects: Project[] = [
   {
     title: "Portfólio",
     description: {
-      pt: "Este site! Portfólio pessoal com animações, tema claro/escuro e formulário de contato que envia e-mail por uma API Route do Next.js.",
+      pt: "Este site! Portfólio pessoal com animações, tema claro/escuro, versões em português e inglês e formulário de contato que envia e-mail por uma API Route do Next.js.",
       en: "This website! Personal portfolio with animations, light/dark theme, Portuguese and English versions, and a contact form that sends email through a Next.js API Route.",
     },
     tags: ["Next.js", "TypeScript", "TailwindCSS", "Motion"],
