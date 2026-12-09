@@ -195,7 +195,7 @@ export function Hero() {
 
         {/* Terminal + foto */}
         <FadeIn className="flex-1 w-full flex justify-center md:justify-end relative z-10" direction="right" delay={0.3} duration={0.8}>
-          <div className="relative sm:pr-28 lg:pr-36">
+          <div className="relative flex flex-col items-center sm:block sm:pr-28 lg:pr-36">
             <div className="w-[300px] sm:w-[320px] lg:w-[400px]">
               <Terminal key={`${festive ? "festive" : "default"}-${lang}`} className="border-brand-500/20 shadow-2xl shadow-brand-500/5">
                 <TypingAnimation className="text-green-400">{`maria@dev:~$`}</TypingAnimation>
@@ -206,8 +206,8 @@ export function Hero() {
               </Terminal>
             </div>
 
-            {/* Foto sobreposta ao terminal; fica dentro da coluna para não ser cortada */}
-            <DetectionBox label="maria_julia" confidence={0.99} className="absolute -top-14 right-0 lg:-top-20 hidden sm:block" inset={-6}>
+            {/* No celular a foto fica acima do terminal; a partir de sm ela se sobrepõe ao terminal, dentro da coluna para não ser cortada */}
+            <DetectionBox label="maria_julia" confidence={0.99} className="order-first mt-4 mb-8 sm:order-none sm:m-0 sm:absolute sm:-top-14 sm:right-0 lg:-top-20" inset={-6}>
               <div className="rounded-2xl overflow-hidden border-2 border-zinc-800/30 bg-zinc-600/50 shadow-2xl shadow-black/40">
                 <PixelatedCanvas
                   key={isLarge ? "lg" : "sm"}

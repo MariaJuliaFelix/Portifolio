@@ -104,6 +104,14 @@ export function Contact() {
                 {status === "error" && (errorMessage || <>{t.contact.writeDirectly} <a className="text-brand-500 underline" href={`mailto:${social.email}`}>{social.email}</a>.</>)}
               </p>
             </form>
+
+            <p className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-foreground/60">
+              <Mail className="w-4 h-4 text-brand-500" aria-hidden="true" />
+              {t.contact.orEmail}
+              <a href={`mailto:${social.email}`} className="font-medium text-brand-500 underline-offset-4 hover:underline break-all">
+                {social.email}
+              </a>
+            </p>
           </FadeIn>
 
           {/* Órbita de contatos */}
