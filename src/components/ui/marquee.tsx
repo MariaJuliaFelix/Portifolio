@@ -1,4 +1,4 @@
-import { type ComponentPropsWithoutRef } from "react"
+import { createContext, useContext, type ComponentPropsWithoutRef } from "react"
 
 import { cn } from "@/lib/utils"
 
@@ -33,6 +33,14 @@ interface MarqueeProps extends ComponentPropsWithoutRef<"div"> {
   repeat?: number
 }
 
+/**
+ * true dentro das cópias extras (só existem para o loop infinito).
+ * Os itens usam isso para sair da navegação por teclado (tabIndex -1),
+ * mas continuam clicáveis com mouse e toque.
+ */
+const MarqueeCopyContext = createContext(false)
+export const useIsMarqueeCopy = () => useContext(MarqueeCopyContext)
+
 export function Marquee({
   className,
   reverse = false,
@@ -59,9 +67,10 @@ export function Marquee({
         .map((_, i) => (
           <div
             key={i}
-            // As cópias existem só para o loop infinito: leitores de tela leem apenas a primeira
+            // As cópias existem só para o loop infinito: leitores de tela leem apenas a primeira.
+            // Não usar "inert" aqui: ele bloqueia o clique e, como as cópias passam na tela
+            // o tempo todo, metade dos cards parava de abrir.
             aria-hidden={i > 0 || undefined}
-            inert={i > 0 ? ("" as unknown as boolean) : undefined}
             className={cn("flex shrink-0 justify-around gap-[var(--gap)]", {
               "animate-marquee flex-row": !vertical,
               "animate-marquee-vertical flex-col": vertical,
@@ -69,7 +78,7 @@ export function Marquee({
               "[animation-direction:reverse]": reverse,
             })}
           >
-            {children}
+            <MarqueeCopyContext.Provider value={i > 0}>{children}</MarqueeCopyContext.Provider>
           </div>
         ))}
     </div>

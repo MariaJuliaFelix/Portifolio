@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { Marquee } from "./ui/marquee";
+import { Marquee, useIsMarqueeCopy } from "./ui/marquee";
 import { LinkedinIcon } from "./icons";
 import { testimonials, type Testimonial } from "@/data/testimonials";
 import { useAchievements } from "./achievements/AchievementsProvider";
@@ -32,11 +32,14 @@ function Avatar({ name, image, size, className }: { name: string; image?: string
 function TestimonialCard({ testimonial, onOpen }: { testimonial: Testimonial; onOpen: () => void }) {
   const { name, relation, organization, image, linkedin, text } = testimonial;
   const { lang, t } = useLang();
+  // Nas cópias do carrossel: clicável, mas fora do Tab (senão o teclado passaria 4x por cada card)
+  const tabIndex = useIsMarqueeCopy() ? -1 : undefined;
   return (
     <figure className="relative w-full overflow-hidden rounded-xl border border-border/50 bg-card/80 hover:bg-card hover:border-brand-500/40 transition-colors">
       <button
         type="button"
         onClick={onOpen}
+        tabIndex={tabIndex}
         className="block w-full text-left p-3 sm:p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50 rounded-xl"
         aria-label={t.testimonials.readFull(name)}
       >
@@ -58,6 +61,7 @@ function TestimonialCard({ testimonial, onOpen }: { testimonial: Testimonial; on
           href={linkedin}
           target="_blank"
           rel="noopener noreferrer"
+          tabIndex={tabIndex}
           className="absolute top-3 right-3 hidden sm:inline-flex p-1 rounded text-brand-500 hover:text-brand-400 transition-colors"
           aria-label={t.testimonials.linkedinOf(name)}
         >
