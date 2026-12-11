@@ -6,7 +6,7 @@ import { Mail, MapPin, Send, Loader2, CheckCircle } from "lucide-react";
 import { FadeIn } from "./ui/motion-wrapper";
 import { SectionHeading } from "./SectionHeading";
 import { GithubIcon, LinkedinIcon } from "./icons";
-import { social } from "@/data/site";
+import { social, WEB3FORMS_KEY } from "@/data/site";
 import { useLang } from "@/i18n/LanguageProvider";
 
 type Status = "idle" | "loading" | "success" | "error";
@@ -36,11 +36,25 @@ export function Contact() {
     setStatus("loading");
 
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...formData, lang }),
-      });
+      const res = WEB3FORMS_KEY
+        ? await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              access_key: WEB3FORMS_KEY,
+              subject: `Contato via Portfólio - ${formData.name}`,
+              from_name: "Portfólio",
+              name: formData.name,
+              email: formData.email,
+              message: formData.message,
+              botcheck: formData.website, // honeypot: bots preenchem e o Web3Forms descarta
+            }),
+          })
+        : await fetch("/api/contact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ ...formData, lang }),
+          });
 
       if (res.ok) {
         setFormData({ name: "", email: "", message: "", website: "" });

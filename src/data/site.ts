@@ -1,5 +1,12 @@
 export const SITE_URL = "https://portifolio-dusky-chi-39.vercel.app";
 
+/**
+ * Chave do Web3Forms (https://web3forms.com): é pública e pode ficar no código.
+ * Com ela preenchida, o formulário envia direto pelo Web3Forms, sem senha do Gmail na Vercel.
+ * Vazia, o formulário usa a rota /api/contact (Gmail com EMAIL_USER e EMAIL_PASS).
+ */
+export const WEB3FORMS_KEY = "";
+
 export const social = {
   email: "mariajuliaf160@gmail.com",
   github: "https://github.com/MariaJuliaFelix",
