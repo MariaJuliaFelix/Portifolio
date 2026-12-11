@@ -65,6 +65,8 @@ export const testimonials: Testimonial[] = [
   {
     name: "Duda Oliveira",
     relation: { pt: "Colega de projetos", en: "Project partner" },
+    image: "/testimonials/duda.png",
+    linkedin: "https://www.linkedin.com/in/maria-eduarda-oliveira-a2696720a/",
     text: {
       pt: "Foi muito bom ter a oportunidade de trabalhar com a Maju, desenvolver projetos juntas e compartilhar conhecimentos ao longo dessa jornada. Além de construir soluções e enfrentar desafios, foi uma experiência de muito aprendizado, troca de ideias e crescimento profissional. Sou muito grata pela parceria! 🥰",
       en: "It was great to have the chance to work with Maju, build projects together and share knowledge along the way. Beyond building solutions and tackling challenges, it was an experience full of learning, exchanging ideas and professional growth. I'm very grateful for the partnership! 🥰",
