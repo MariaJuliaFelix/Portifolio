@@ -546,6 +546,7 @@ export const projects: Project[] = [
     },
     tags: ["Figma", "HTML", "CSS", "JavaScript", "Arduino", "MQTT"],
     github: "https://github.com/MariaJuliaFelix/JanelaSegura",
+    site: "https://janelasegura.vercel.app",
     linkedin: "https://lnkd.in/p/dvCSfc2X",
     image: "/projects/janelasegura.jpg",
     accent: "cyan",
