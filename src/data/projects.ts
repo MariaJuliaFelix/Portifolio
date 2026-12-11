@@ -55,6 +55,7 @@ export const projects: Project[] = [
     },
     tags: ["Python", "YOLO", "EasyOCR", "OpenCV", "gRPC", "Protobuf"],
     github: "https://github.com/MariaJuliaFelix/Plate_Detection",
+    linkedin: "https://lnkd.in/p/d9sQ4GVw",
     image: "/projects/plate.png",
     accent: "purple",
     details: {
@@ -155,6 +156,7 @@ export const projects: Project[] = [
     },
     tags: ["JavaScript", "HTML", "CSS/SASS", "API REST"],
     github: "https://github.com/MariaJuliaFelix/BurgGo",
+    linkedin: "https://lnkd.in/p/deP5DRBn",
     site: "https://mariajuliafelix.github.io/BurgGo/",
     image: "/projects/burggo.png",
     accent: "orange",
@@ -453,6 +455,7 @@ export const projects: Project[] = [
     },
     tags: ["Figma", "HTML", "CSS", "JavaScript", "PHP", "Python"],
     github: "https://github.com/MariaJuliaFelix/SegurancaFacial",
+    linkedin: "https://lnkd.in/p/d-TcyBkW",
     site: "https://mariajuliafelix.github.io/SegurancaFacial/",
     image: "/projects/segurancafacial.jpg",
     accent: "blue",
@@ -543,6 +546,7 @@ export const projects: Project[] = [
     },
     tags: ["Figma", "HTML", "CSS", "JavaScript", "Arduino", "MQTT"],
     github: "https://github.com/MariaJuliaFelix/JanelaSegura",
+    linkedin: "https://lnkd.in/p/dvCSfc2X",
     image: "/projects/janelasegura.jpg",
     accent: "cyan",
     details: {
